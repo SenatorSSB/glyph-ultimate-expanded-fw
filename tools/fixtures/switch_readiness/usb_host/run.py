@@ -31,7 +31,7 @@ def main():
         raise ValueError("Expected the Arduino-Pico 3.6.3 Adafruit TinyUSB source set")
     sources += [root / path for path in (
         "lib/TUCompositeHID/src/TUCompositeHID.cpp", "HAL/pico/src/comms/NintendoSwitchBackend.cpp",
-        "src/core/CommunicationBackend.cpp", "src/core/InputSource.cpp")]
+        "HAL/pico/src/comms/RoutedUsbSession.cpp", "src/core/CommunicationBackend.cpp", "src/core/InputSource.cpp")]
     sources.append(fixture / "enumeration.cpp")
     with tempfile.TemporaryDirectory() as temp:
         objects = []

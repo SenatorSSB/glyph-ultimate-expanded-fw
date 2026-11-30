@@ -52,7 +52,7 @@ void check_configuration(bool expect_hid) {
 
 void set_configuration() {
     request(0, TUSB_REQ_SET_CONFIGURATION, 1, 0);
-    assert(tud_mounted());
+    assert(tud_mounted() && routed_usb_session() != 0);
 }
 
 class NeutralPad : public NintendoSwitchBackend {
@@ -118,7 +118,11 @@ int main(int argc, char **argv) {
     if (early) {
         // Repeating the same SET_CONFIGURATION after registration does not reopen for
         // a configured host. An identity-only host has not even selected a config.
-        if (early_configured) set_configuration();
+        if (early_configured) {
+            const auto epoch = routed_usb_session();
+            set_configuration();
+            assert(routed_usb_session() == epoch);
+        }
         assert(!TUCompositeHID::_usb_hid.ready());
         pad.SendReport();
         assert(last_input.empty());
@@ -130,6 +134,7 @@ int main(int argc, char **argv) {
     assert(std::memcmp(final_device.data() + 8, hori_id.data(), 4) == 0);
     check_configuration(true);
     set_configuration();
+    assert(routed_usb_session() == (early_configured ? 2u : 1u));
     assert((opened == std::vector<uint8_t>{0x81, 0x01, 0x82, 0x83}));
     request(0x81, TUSB_REQ_GET_DESCRIPTOR, HID_DESC_TYPE_REPORT << 8, 128, 2);
     // Exact descriptor from the physically tested GOPT binary.
@@ -168,7 +173,6 @@ void tud_event_hook_cb(uint8_t, uint32_t, bool) {}
 void tud_hid_report_complete_cb(uint8_t, const uint8_t *, uint16_t) {}
 bool tud_hid_set_idle_cb(uint8_t, uint8_t) { return true; }
 void tud_hid_set_protocol_cb(uint8_t, uint8_t) {}
-void tud_mount_cb() {}
 void tud_resume_cb() {}
 void tud_suspend_cb(bool) {}
 void tud_umount_cb() {}
