@@ -18,6 +18,8 @@ their own time. The public entry points above do not require that archaeology.
 [Architecture](ARCHITECTURE.md) owns repository/system relationships;
 [development](DEVELOPMENT.md) owns build, validation and contribution rules.
 
+The [layer-specific stick routing and SOCD design report](architecture/ROUTED_STICK_SOCD_DESIGN.md) records the owner’s direction rules, accepted-firmware traces and proposed implementation.
+
 ## Compact glossary
 
 | Term | Meaning |
