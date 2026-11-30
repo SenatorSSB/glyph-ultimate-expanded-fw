@@ -19,7 +19,7 @@ def main():
             out = Path(folder)
             # The production host gate owns compiler flags, protobuf generation,
             # ABI layout, warnings and Nanopb object selection.
-            _, _, flags, objects = native.compile_runner(out, default=default)
+            _, _, flags, objects = native.compile_runner(out, default=default, metrics=not default)
             for path in ("pico/stdlib.h", "hardware/pio.h", "hardware/timer.h"):
                 shim = out / path
                 shim.parent.mkdir(exist_ok=True)
@@ -36,7 +36,11 @@ def main():
             nr["axisPolicies"]["lsHorizontal"] = "lastNoReactivation"
             nr_wire = out / "nr.pb"
             nr_wire.write_bytes(routed.wrap(routed.compile_body(nr)))
-            subprocess.run([exe, HERE / "rf1-lt3.pb", nr_wire], check=True)
+            command = [exe, HERE / "rf1-lt3.pb", nr_wire]
+            subprocess.run(command, check=True)
+            if not default:
+                for case in ("entry", "view", "session", "detached", "reattach", "direct", "unsupported", "bracket"):
+                    subprocess.run([*command, case], check=True)
 
 
 if __name__ == "__main__":

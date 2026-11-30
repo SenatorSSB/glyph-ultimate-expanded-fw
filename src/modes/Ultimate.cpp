@@ -1,7 +1,6 @@
 /* Ultimate profile by Taker */
 #include "modes/Ultimate.hpp"
 #include "core/RoutedGameplayStream.hpp"
-#include "core/NativeTargetMetrics.hpp"
 #include "modes/UltimateProfileConfig.hpp"
 #include "modes/UltimateNativeEvaluator.hpp"
 #include "modes/UltimateProfileEvaluator.hpp"
@@ -804,6 +803,15 @@ void Ultimate::SetConfig(GameModeConfig &config, const UltimateProfile *profile,
     } else _profile = profile;
 }
 
+void Ultimate::UpdateOutputs(const InputState &inputs, OutputState &outputs, CommunicationBackendId backend) {
+    if (UsesRoutedStream()) {
+        // A direct call has no gameplay attachment and owns no measured frame.
+        ultimate_native::Neutral(outputs);
+        return;
+    }
+    ControllerMode::UpdateOutputs(inputs, outputs, backend);
+}
+
 void Ultimate::UpdatePreprocessedOutputs(const ResolvedInputContext &context, OutputState &outputs, CommunicationBackendId backend) {
     // An ABI2 invocation requires an explicit gameplay stream owner.
     if (_engine == Engine::NativeUnavailable || _engine == Engine::NativeAbi2) { ultimate_native::Neutral(outputs); return; }
@@ -824,9 +832,6 @@ void Ultimate::UpdateRoutedOutputs(const InputState &inputs, OutputState &output
         return;
     }
     if (stream.activation != activation) stream.Retire();
-#if GLYPH_NATIVE_TARGET_METRICS
-    const uint32_t begin = native_metrics::Now();
-#endif
     InputState remapped = inputs;
     HandleRemap(inputs, remapped);
     // Routed admission excludes generic SOCD pairs. The untouched Nunchuk
@@ -840,9 +845,6 @@ void Ultimate::UpdateRoutedOutputs(const InputState &inputs, OutputState &output
         stream.Retire();
         ultimate_native::Neutral(outputs);
     }
-#if GLYPH_NATIVE_TARGET_METRICS
-    native_metrics::RecordFrame(begin, native_metrics::Now(), generation, DiagnosticNativeGeneration());
-#endif
 }
 
 void Ultimate::UpdateDigitalOutputs(const InputState &inputs, OutputState &outputs) {

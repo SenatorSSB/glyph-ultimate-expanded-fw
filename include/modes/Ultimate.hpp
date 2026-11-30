@@ -13,6 +13,7 @@ class Ultimate : public ControllerMode {
     Engine ActiveEngine() const { return _engine; }
     bool HasNativeEngine() const { return _engine == Engine::NativeAbi1 || _engine == Engine::NativeAbi2; }
     bool UsesRoutedStream() const override { return _engine == Engine::NativeAbi2; }
+    void UpdateOutputs(const InputState &, OutputState &, CommunicationBackendId) override;
     void UpdateRoutedOutputs(const InputState &, OutputState &, RoutedGameplayStream &) override;
     uint32_t DiagnosticNativeGeneration() const override {
         return HasNativeEngine() && _native && _native->valid && _native->published &&

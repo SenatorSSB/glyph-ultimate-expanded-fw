@@ -1,6 +1,7 @@
 #include "comms/GamecubeBackend.hpp"
 #include "comms/RoutedUsbSession.hpp"
 #include "modes/Ultimate.hpp"
+#include "core/NativeTargetMetrics.hpp"
 #include <cstdlib>
 #include <fstream>
 #include <iostream>
@@ -24,7 +25,18 @@ class UsbBackend : public CommunicationBackend {
     using CommunicationBackend::CommunicationBackend;
     CommunicationBackendId BackendId() override { return COMMS_BACKEND_XINPUT; }
     bool SupportsRoutedGameplay() const override { return true; }
-    uint32_t RoutedSession() const override { return routed_usb_session(); }
+#if GLYPH_NATIVE_TARGET_METRICS
+    mutable unsigned session_reads = 0;
+    bool measure_session = false;
+#endif
+    uint32_t RoutedSession() const override {
+#if GLYPH_NATIVE_TARGET_METRICS
+        if (measure_session && ++session_reads == 2) {
+            for (unsigned i = 0; i < 10; ++i) native_metrics::Now();
+        }
+#endif
+        return routed_usb_session();
+    }
     void SendReport() override { UpdateOutputs(); }
 };
 class UnqualifiedBackend : public CommunicationBackend {
@@ -37,10 +49,18 @@ class UnqualifiedBackend : public CommunicationBackend {
 class SessionFaultMode : public Ultimate {
   public:
     bool replace_session = false;
+#if GLYPH_NATIVE_TARGET_METRICS
+    uint32_t *replace_generation = nullptr;
+    CommunicationBackend *reattach = nullptr;
+#endif
     void UpdateDirections(bool l, bool r, bool d, bool u, bool rl, bool rr, bool rd, bool ru,
                           uint8_t lo, uint8_t mid, uint8_t hi, OutputState &out) override {
         ControllerMode::UpdateDirections(l,r,d,u,rl,rr,rd,ru,lo,mid,hi,out);
         if (replace_session) { replace_session = false; tud_mount_cb(); }
+#if GLYPH_NATIVE_TARGET_METRICS
+        if (replace_generation) ++*replace_generation;
+        if (reattach) reattach->SetGameMode(this);
+#endif
     }
 };
 void expect(CommunicationBackend &backend, uint64_t held, uint8_t x, bool a) {
@@ -53,7 +73,7 @@ void expect(CommunicationBackend &backend, uint64_t held, uint8_t x, bool a) {
 }
 }
 int main(int argc, char **argv) {
-    require(argc == 3, "expected Last and NR standalone RF1/LT3 profiles");
+    require(argc == 3 || argc == 4, "expected Last and NR standalone RF1/LT3 profiles");
     std::ifstream input(argv[1], std::ios::binary);
     const std::vector<uint8_t> wire{std::istreambuf_iterator<char>(input), {}};
     UltimateProfile profile{};
@@ -80,6 +100,48 @@ int main(int argc, char **argv) {
     UsbBackend usb(usb_in, nullptr, 0);
     InputState unsupported_in{};
     UnqualifiedBackend unsupported(unsupported_in, nullptr, 0);
+#if GLYPH_NATIVE_TARGET_METRICS
+    if (argc == 4) {
+        const std::string fault = argv[3];
+        native_metrics::Calibrate();
+        native_metrics::RecordActivation(0, 1, 1, true, false);
+        usb.SetGameMode(&mode);
+        mounted = true;
+        tud_mount_cb();
+        expect(usb, right, 228, false);
+        uint32_t flags = 0, count = 1;
+        if (fault == "unsupported") {
+            unsupported.SetGameMode(&mode);
+            expect(unsupported, right, 128, false);
+        } else if (fault == "direct") {
+            OutputState out{};
+            mode.UpdateOutputs(usb_in, out, COMMS_BACKEND_XINPUT);
+            require(!out.buttons && out.leftStickX == 128, "unattached timing control");
+        } else if (fault == "bracket") {
+            usb.measure_session = true;
+            expect(usb, right, 228, false);
+            count = 2;
+        } else {
+            flags = 0x80; // refused frame
+            if (fault == "entry") ++published.view.generation;
+            else if (fault == "view") mode.replace_generation = &published.view.generation;
+            else if (fault == "session") mode.replace_session = true;
+            else if (fault == "detached") mounted = false;
+            else if (fault == "reattach") mode.reattach = &usb;
+            else require(false, "unknown timing control");
+            if (fault == "entry" || fault == "view") flags |= 0x100;
+            expect(usb, right, 128, false);
+        }
+        const auto *response = native_metrics::Snapshot(0, mode.DiagnosticNativeGeneration());
+        auto word = [&](unsigned i) { return uint32_t(response[i]) | (uint32_t(response[i+1]) << 8) |
+                                             (uint32_t(response[i+2]) << 16) | (uint32_t(response[i+3]) << 24); };
+        require(word(48) == count && (response[154] | (uint32_t(response[155]) << 8)) == flags,
+                "accepted frame count/refusal flags");
+        if (fault == "bracket") require(word(56) >= 10, "timer excludes backend commit check");
+        std::cout << "PASS routed timing " << fault << '\n';
+        return 0;
+    }
+#endif
     unsupported.SetGameMode(&mode);
     expect(unsupported, right, 128, false);
     require(!unsupported.SupportsRoutedGameplay() && gc.SupportsRoutedGameplay(), "backend capability");
