@@ -53,7 +53,7 @@ class NamespaceReader {
     virtual bool Rgb(const char *config_path, size_t index, uint8_t sha[32]) = 0;
     // Source Prepare/ContextMatches + exact row/RGB semantic predicates.
     virtual bool Native(const char *config_path, size_t row, const uint8_t *record, size_t bytes) = 0;
-    virtual bool LegacyProfile(const uint8_t *body, size_t bytes) = 0;
+    virtual bool Profile(const uint8_t *body, size_t bytes, bool managed) = 0;
     // Exact append-only preceding rows/RGB and unrelated fields/presence/order.
     virtual bool AppendConfig(const char *baseline, const char *current) = 0;
     // Verify bounded edits against both canonical Config files. Non-production

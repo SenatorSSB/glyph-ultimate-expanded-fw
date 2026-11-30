@@ -1147,9 +1147,12 @@ int ProfileStore::Find(uint32_t id) const {
 }
 
 // End validation-error scratch before record encoding/storage begins.
-__attribute__((noinline)) bool ProfileStore::ValidateProfile(const UltimateProfile &p) const {
+__attribute__((noinline)) bool ProfileStore::ValidateProfile(const UltimateProfile &p, bool managed) const {
     ConfigValidationError e;
-    return validate_ultimate_profile_semantics(p, e);
+    if (!validate_ultimate_profile_semantics(p, e)) return false;
+    // Only managed records own a context-bound row and refuse a previous revision.
+    return managed || p.schema_version != ultimate_native::kSchema ||
+           ultimate_native::CandidateView().engine_abi == ultimate_native::kEngineAbi;
 }
 
 void ProfileStore::ResetDiagnostic() {
@@ -1320,7 +1323,7 @@ bool ProfileStore::ReadProfile(
             !package_storage::RecordSlotsMatch(wire, entry.owned_row1, entry.owned_rgb1,
                                               _directory->compaction_sequence)) return false;
         out = UltimateProfile_init_default;
-        const bool valid=ultimate_native::DecodeProfile(wire + 128, Get32(wire + 20), out, read_lease) && ValidateProfile(out);
+        const bool valid=ultimate_native::DecodeProfile(wire + 128, Get32(wire + 20), out, read_lease) && ValidateProfile(out, true);
         if(valid && rich) {
             package_storage::RecordPayloadView payload;
             if(!package_storage::SplitRecordPayload(wire,n,payload))return false;

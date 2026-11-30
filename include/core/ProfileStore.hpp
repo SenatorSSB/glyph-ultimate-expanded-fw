@@ -312,7 +312,7 @@ class ProfileStore {
     Status PrepareImportedLegacyRecord(LegacyReader,void *,size_t);
     bool FinishImportedLegacyRecord(size_t,uint32_t *);
     bool PrepareProfileWrite(uint32_t id, uint32_t revision, const UltimateProfile &profile);
-    bool ValidateProfile(const UltimateProfile &profile) const;
+    bool ValidateProfile(const UltimateProfile &profile, bool managed = false) const;
     int Find(uint32_t id) const;
     TransactionResult BeginMutation(uint32_t token, uint32_t digest) const;
     void Finish(TransactionResult *result, uint32_t id, uint32_t revision) const;

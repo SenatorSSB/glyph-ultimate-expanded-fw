@@ -327,21 +327,15 @@ __attribute__((noinline)) bool GlyphPackageSourceReader::Rgb(const char *path,si
 __attribute__((noinline)) void GlyphPackageSourceReader::ClearProfileLease(){
     _store._candidate_profile.native_payload={};_profile_lease.Release();
 }
-__attribute__((noinline)) bool GlyphPackageSourceReader::ValidateCandidateProfile(){
-    ConfigValidationError error;
-    // Source schema5 path calls ultimate_native::ValidProfile -> Prepare ->
-    // CopyProgram into the existing CandidateWorkspace. No new PreparedView.
-    return validate_ultimate_profile_semantics(_store._candidate_profile,error);
-}
 __attribute__((noinline)) bool GlyphPackageSourceReader::CanonicalCandidateProfile(const uint8_t *bytes,size_t size){
     ProfileComparison comparison{bytes,size,0};pb_ostream_t stream{};
     stream.callback=CompareProfile;stream.state=&comparison;stream.max_size=size;
     return pb_encode(&stream,UltimateProfile_fields,&_store._candidate_profile)&&comparison.offset==size;
 }
-__attribute__((noinline)) bool GlyphPackageSourceReader::LegacyProfile(const uint8_t *body,size_t bytes){
+__attribute__((noinline)) bool GlyphPackageSourceReader::Profile(const uint8_t *body,size_t bytes,bool managed){
     ClearProfileLease();
     const bool valid=ultimate_native::DecodeProfile(body,bytes,_store._candidate_profile,_profile_lease)&&
-        ValidateCandidateProfile()&&CanonicalCandidateProfile(body,bytes);
+        _store.ValidateProfile(_store._candidate_profile,managed)&&CanonicalCandidateProfile(body,bytes);
     ClearProfileLease();return valid;
 }
 __attribute__((noinline)) bool GlyphPackageSourceReader::Native(const char *path,size_t index,const uint8_t *record,size_t bytes){
@@ -359,7 +353,7 @@ __attribute__((noinline)) bool GlyphPackageSourceReader::ValidateMaterializedNat
     const auto &row=config.game_mode_configs[index];
     if(!ProfileStoreNameValid(row.name,sizeof(row.name))||row.mode_id!=MODE_ULTIMATE||row.ultimate_profile_id!=Get32(record+12)||row.ultimate_profile_engine!=1||row.managed_format!=1||row.ultimate_profile_config||row.custom_mode_config||row.keyboard_mode_config)return false;
     const bool valid=ultimate_native::DecodeProfile(record+128,Get32(record+20),_store._candidate_profile,_profile_lease)&&
-        _store._candidate_profile.schema_version==ultimate_native::kSchema&&ValidateCandidateProfile()&&
+        _store._candidate_profile.schema_version==ultimate_native::kSchema&&_store.ValidateProfile(_store._candidate_profile,true)&&
         ultimate_native::ContextMatches(ultimate_native::CandidateView(),row)&&CanonicalCandidateProfile(record+128,Get32(record+20));
     ClearProfileLease();return valid;
 }

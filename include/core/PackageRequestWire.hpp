@@ -13,6 +13,9 @@
 // A successful wire decode is not admission: source Config/native/context
 // validation and materialization remain mandatory before persistent mutation.
 namespace glyph_package {
+// PackageResponse.capability_bits, available with both package envelope versions.
+constexpr uint32_t kRoutedStickSocdAbi2 = 1u << 10;
+constexpr uint32_t kPackageCapabilityBits = 1023u | kRoutedStickSocdAbi2;
 constexpr size_t SafeFrameCap(size_t raw) { return raw+3+(raw+1)/254; }
 static_assert(SafeFrameCap(4938)==4960 && SafeFrameCap(4954)==4976 &&
               SafeFrameCap(57)==60 && SafeFrameCap(250)==253 && SafeFrameCap(262)==266 &&
