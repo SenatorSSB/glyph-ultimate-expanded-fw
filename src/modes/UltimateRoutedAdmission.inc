@@ -1,4 +1,9 @@
 // Included by the native codec so standalone host builds exercise target admission.
+#if defined(__arm__) && defined(__GNUC__) && !defined(__clang__)
+// Admission runs on publication. Keep the bounded token checks compact on Mk6.
+#pragma GCC push_options
+#pragma GCC optimize ("Os")
+#endif
 namespace {
 constexpr uint8_t kMenuInput = 49;
 struct RoutedInputs {
@@ -132,3 +137,6 @@ __attribute__((noinline)) bool RoutedAdmission(const PreparedView &v, const Game
     return RoutedGroups(v, row, inputs) && RoutedConsumers(v, inputs);
 }
 } // namespace
+#if defined(__arm__) && defined(__GNUC__) && !defined(__clang__)
+#pragma GCC pop_options
+#endif

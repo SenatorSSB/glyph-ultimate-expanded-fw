@@ -10,7 +10,7 @@ bool Value(uint16_t t,const ResolvedInputContext &c,const FrameState &f) {
         case 0: return (c.original.buttons & (uint64_t{1}<<(id-1)))!=0;
         case 0x1000: return (c.remapped.buttons & (uint64_t{1}<<(id-1)))!=0;
         case 0x2000: return (c.post.buttons & (uint64_t{1}<<(id-1)))!=0;
-        case 0x3000: return f.roles[id-1];
+        case 0x3000: return f.Role(id-1);
         case 0x4000: return f.cardinal_activations[id-1];
         case 0x5000: return (f.buttons & (uint32_t{1}<<(id-1)))!=0;
         default: return false; // Preparation rejects this vocabulary.
@@ -24,7 +24,8 @@ void Conditions(uint8_t first,uint8_t end,const ResolvedInputContext &c,FrameSta
         for(uint8_t j=0;j<v.any_counts[i];++j,p+=2) any=Value(Read16(p),c,f)||any;
         active=active&&(!v.any_counts[i]||any);
         for(uint8_t j=0;j<v.none_counts[i];++j,p+=2) active=!Value(Read16(p),c,f)&&active;
-        f.roles[i]=active;
+        // Each topologically ordered role is evaluated once per zeroed frame.
+        if (active) f.ActivateRole(i);
     }
 }
 void Source(uint8_t id,const ResolvedInputContext &c,const FrameState &f,bool out[4]) {
@@ -39,6 +40,10 @@ bool Filter(uint8_t winner,const FrameState &f) {return winner==255||winner==f.s
 }
 void Neutral(OutputState &o) { o.buttons=0;o.leftStickX=o.leftStickY=o.rightStickX=o.rightStickY=128;o.triggerLAnalog=o.triggerRAnalog=0; }
 namespace {
+#if defined(__arm__) && defined(__GNUC__) && !defined(__clang__)
+// Keep the four bounded axis transitions in one small Mk6 frame.
+__attribute__((optimize("Os"), noinline))
+#endif
 void SelectRoutedActions(const PreparedView &v, const ResolvedInputContext &c, FrameState &f,
                          const ultimate_routed::AxisState (&axes)[4],
                          ultimate_routed::AxisState (&next)[4]) {
@@ -51,7 +56,7 @@ void SelectRoutedActions(const PreparedView &v, const ResolvedInputContext &c, F
         if (c.original.buttons & (uint64_t{1} << (id-1))) {
             uint8_t action = group[1];
             for (unsigned j = 0; j < count; ++j) {
-                if (f.roles[alternative[2*j]]) {
+                if (f.Role(alternative[2*j])) {
                     action = alternative[2*j+1];
                     break;
                 }

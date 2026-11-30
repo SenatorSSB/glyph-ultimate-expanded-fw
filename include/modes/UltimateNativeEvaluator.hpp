@@ -9,7 +9,13 @@ namespace ultimate_native {
 struct FrameState {
     const PreparedView *program;
     uint32_t generation;
-    bool roles[96] = {};
+    uint32_t role_bits[3] = {};
+    bool Role(unsigned index) const {
+        return (role_bits[index / 32] & (uint32_t{1} << (index % 32))) != 0;
+    }
+    void ActivateRole(unsigned index) {
+        role_bits[index / 32] |= uint32_t{1} << (index % 32);
+    }
     bool cardinal_activations[8] = {};
     int8_t x=0,y=0,cx=0,cy=0;
     uint32_t buttons=0;
