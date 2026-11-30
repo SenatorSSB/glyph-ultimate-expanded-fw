@@ -66,3 +66,50 @@ extern "C" size_t encode_rf1_fixture(const uint8_t *authored_digest, uint8_t *ou
     std::copy(bytes.begin(), bytes.end(), out);
     return bytes.size();
 }
+
+#include "modes/UltimateNativeEvaluator.hpp"
+
+namespace {
+class DirectionProbe : public ControllerMode {
+ public:
+    ultimate_native::PreparedView *invalidate = nullptr;
+    void UpdateDirections(bool l, bool r, bool d, bool u, bool rl, bool rr, bool rd, bool ru,
+                          uint8_t low, uint8_t center, uint8_t high, OutputState &out) override {
+        ControllerMode::UpdateDirections(l,r,d,u,rl,rr,rd,ru,low,center,high,out);
+        // Deterministic publication replacement after speculative selection.
+        if (invalidate) ++invalidate->generation;
+    }
+ private:
+    void UpdateDigitalOutputs(const InputState &, OutputState &) override {}
+    void UpdateAnalogOutputs(const InputState &, OutputState &, CommunicationBackendId) override {}
+};
+}
+
+// Independent calls retain only the four bytes explicitly passed back by the host.
+extern "C" bool evaluate_sample(const uint8_t *body, unsigned size, uint8_t *history,
+                                uint64_t buttons, uint64_t remapped, uint8_t tail,
+                                int8_t nx, int8_t ny, uint8_t fault, uint32_t *mask, uint8_t *coords) {
+    ultimate_native::PreparedView prepared{};
+    ultimate_native::OwnedProgram program{};
+    if (!ultimate_native::Prepare(body,size,37,prepared) ||
+        !ultimate_native::CopyProgram(prepared,program,37,true)) return false;
+    DirectionProbe mode;
+    InputState original{}, pre{};
+    original.buttons = buttons;
+    pre.buttons = remapped;
+    pre.nunchuk_buttons = tail;
+    pre.nunchuk_x = nx;
+    pre.nunchuk_y = ny;
+    ResolvedInputContext input{original,pre,pre};
+    ultimate_routed::AxisState state[4];
+    for (unsigned i=0; i<4; ++i) state[i].bits = history[i];
+    if (fault == 1) program.view.valid = false;
+    if (fault == 2) mode.invalidate = &program.view;
+    OutputState out{};
+    out.buttons = 0xa0030000;
+    const bool ok = ultimate_native::EvaluateRouted(program.view,input,mode,out,state);
+    for (unsigned i=0; i<4; ++i) history[i] = state[i].bits;
+    *mask = out.buttons;
+    std::copy_n(out.analog_axes,6,coords);
+    return ok;
+}

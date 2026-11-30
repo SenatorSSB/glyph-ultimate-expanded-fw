@@ -389,13 +389,16 @@ def dispatch_tests(temp,pb,config,default=False):
 
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--default-enum',action='store_true');parser.add_argument('--metrics-enabled',action='store_true');a=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--default-enum',action='store_true');parser.add_argument('--metrics-enabled',action='store_true')
+    parser.add_argument('--differential-only',action='store_true',help='run all frozen output comparisons without unrelated storage and mutation controls')
+    a=parser.parse_args()
     import glyph_serial_config_tool as writer
     pb,jf,_=writer.load_runtime_proto_modules(ROOT)
     context=pb.GameModeConfig(mode_id=pb.MODE_ULTIMATE)
     with tempfile.TemporaryDirectory(prefix='native-ultimate-') as directory:
         temp=Path(directory);exe,negative,flags,objects=compile_runner(temp,a.default_enum,a.metrics_enabled)
-        rows=[json.loads(x) for x in (HOST/'independent_legacy/short-expected.jsonl').read_text().splitlines()]
+        layout = 'default' if a.default_enum else 'short'
+        rows=[json.loads(x) for x in (HOST/'independent_legacy'/f'{layout}-expected.jsonl').read_text().splitlines()]
         for row in rows:
             config=pb.Config();config.ParseFromString((HOST/'independent_legacy/corpus'/(row['id']+'.pb')).read_bytes())
             native,metadata=convert(config.ultimate_profiles[0],context,pb,'historical_compatibility')
@@ -404,17 +407,18 @@ def main():
             require(result==[row['buttons'],*map(str,row['axes'])],f"independent native mismatch {row['id']}: {result} expected {row}")
         print(f'PASS independent legacy/native full-output corpus={len(rows)}')
         config,_=writer.encode_artifact_payload(make_v3_artifact(),pb,jf)
-        native,_=convert(config.ultimate_profiles[0],context,pb,'historical_compatibility')
-        ordinary=temp/'ordinary.body';ordinary.write_bytes(native.native_payload)
-        print(run([str(negative),str(ordinary),str(ROOT/'docs/runtime_config/profile_native_ultimate/design_evidence/maximum-native.body')]),end='')
-        host_admission_tests(pb,config)
-        composition_tests(temp,exe,pb,config.ultimate_profiles[0])
-        store_tests(temp,flags,objects,pb,config)
+        if not a.differential_only:
+            native,_=convert(config.ultimate_profiles[0],context,pb,'historical_compatibility')
+            ordinary=temp/'ordinary.body';ordinary.write_bytes(native.native_payload)
+            print(run([str(negative),str(ordinary),str(ROOT/'docs/runtime_config/profile_native_ultimate/design_evidence/maximum-native.body')]),end='')
+            host_admission_tests(pb,config)
+            composition_tests(temp,exe,pb,config.ultimate_profiles[0])
+            store_tests(temp,flags,objects,pb,config)
+            custom_hook_tests(temp,flags,objects)
+            dispatch_tests(temp,pb,config,a.default_enum)
+            mutation_controls(temp,flags,objects,pb)
+            current_caller_tests(temp)
         full_frozen_replay(temp,flags,objects,pb,config)
-        custom_hook_tests(temp,flags,objects)
-        dispatch_tests(temp,pb,config,a.default_enum)
-        mutation_controls(temp,flags,objects,pb)
-        current_caller_tests(temp)
         for version in (1,2,3):
             sample=pb.Config();sample.CopyFrom(config)
             p=sample.ultimate_profiles[0];p.schema_version=version

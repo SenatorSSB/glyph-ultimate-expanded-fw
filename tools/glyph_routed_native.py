@@ -116,7 +116,10 @@ def normalize(profile):
                               checked_name(o['action'], ACTIONS, 'action')) for o in overrides)
         groups.append(Group(ident, checked_name(g['base'], ACTIONS, 'base action'), alternatives))
     require(sum(len(g.alternatives) for g in groups) <= 64, 'total override count')
-    source['directionSources'].sort(key=lambda s: s['name'])
+    # The two typed source IDs belong to the declared left and right sticks.
+    source_ids = [source['leftStickSource'], source['rightStickSource']]
+    require(len(set(source_ids)) == 2 and len(source['directionSources']) == 2, 'two distinct stick sources required')
+    source['directionSources'].sort(key=lambda entry: checked_name(entry['name'], source_ids, 'stick source'))
     source['tableRules'].sort(key=lambda r: r['priority'])
     for binding in source['digitalBindings']:
         binding['outputs'].sort()
