@@ -1,0 +1,1240 @@
+{
+  "CommunicationBackend::DiscardFailedGameplayFrame()": [
+    null,
+    [
+      24,
+      [
+        "__wrap___aeabi_memcpy",
+        "__wrap_memset"
+      ],
+      [],
+      []
+    ]
+  ],
+  "CommunicationBackend::RoutedSession() const": [
+    null,
+    [
+      0,
+      [],
+      [],
+      []
+    ]
+  ],
+  "CommunicationBackend::SupportsRoutedGameplay() const": [
+    null,
+    [
+      0,
+      [],
+      [],
+      []
+    ]
+  ],
+  "CommunicationBackend::UpdateAttachedRoutedOutputs(InputMode*)": [
+    null,
+    [
+      72,
+      [
+        "__wrap___aeabi_memcpy",
+        "__wrap_memset",
+        "native_metrics::Now()",
+        "native_metrics::RecordFrame(unsigned long, unsigned long, unsigned long, unsigned long)"
+      ],
+      [],
+      [
+        "blx\tr2",
+        "blx\tr3",
+        "blx\tr7"
+      ]
+    ]
+  ],
+  "CommunicationBackend::UpdateOutputs()": [
+    [
+      24,
+      [],
+      [],
+      [
+        "blx\tr1",
+        "blx\tr5"
+      ]
+    ],
+    [
+      40,
+      [
+        "CommunicationBackend::UpdateAttachedRoutedOutputs(InputMode*)",
+        "__wrap___aeabi_memcpy",
+        "__wrap_memset"
+      ],
+      [],
+      [
+        "blx\tr1",
+        "blx\tr2",
+        "blx\tr7"
+      ]
+    ]
+  ],
+  "ConfiguratorBackend::ReadPacket(unsigned char*, unsigned int)": [
+    [
+      40,
+      [
+        "delay",
+        "millis"
+      ],
+      [],
+      [
+        "blx\tr3"
+      ]
+    ],
+    [
+      48,
+      [
+        "delay",
+        "millis"
+      ],
+      [],
+      [
+        "blx\tr3"
+      ]
+    ]
+  ],
+  "ControllerMode::DiagnosticNativeGeneration() const": [
+    [
+      0,
+      [],
+      [],
+      []
+    ],
+    null
+  ],
+  "DInputBackend::RoutedSession() const": [
+    null,
+    [
+      8,
+      [
+        "routed_usb_session()"
+      ],
+      [],
+      []
+    ]
+  ],
+  "DInputBackend::SupportsRoutedGameplay() const": [
+    null,
+    [
+      0,
+      [],
+      [],
+      []
+    ]
+  ],
+  "GamecubeBackend::RoutedSession() const": [
+    null,
+    [
+      0,
+      [],
+      [],
+      []
+    ]
+  ],
+  "GamecubeBackend::SendReport()": [
+    [
+      24,
+      [
+        "GamecubeConsole::ResetAfterInvalidPoll()",
+        "GamecubeConsole::SendReport(gc_report_t*)",
+        "GamecubeConsole::WaitForPollEnd()",
+        "GamecubeConsole::WaitForPollStartBounded(unsigned long (*)())",
+        "___ZN20CommunicationBackend10ScanInputsE14InputScanSpeed_veneer",
+        "__multicore_fifo_push_blocking_veneer",
+        "mutex_enter_blocking",
+        "mutex_exit"
+      ],
+      [],
+      [
+        "blx\tr3"
+      ]
+    ],
+    [
+      24,
+      [
+        "GamecubeConsole::ResetAfterInvalidPoll()",
+        "GamecubeConsole::SendReport(gc_report_t*)",
+        "GamecubeConsole::WaitForPollEnd()",
+        "GamecubeConsole::WaitForPollStartBounded(unsigned long (*)())",
+        "___ZN20CommunicationBackend10ScanInputsE14InputScanSpeed_veneer",
+        "___ZN20CommunicationBackend26DiscardFailedGameplayFrameEv_veneer",
+        "__multicore_fifo_push_blocking_veneer",
+        "mutex_enter_blocking",
+        "mutex_exit"
+      ],
+      [],
+      [
+        "blx\tr3"
+      ]
+    ]
+  ],
+  "GamecubeBackend::SupportsRoutedGameplay() const": [
+    null,
+    [
+      0,
+      [],
+      [],
+      []
+    ]
+  ],
+  "GlyphPackageSourceReader::LegacyProfile(unsigned char const*, unsigned int)": [
+    [
+      16,
+      [
+        "GlyphPackageSourceReader::CanonicalCandidateProfile(unsigned char const*, unsigned int)",
+        "GlyphPackageSourceReader::ClearProfileLease()",
+        "GlyphPackageSourceReader::ValidateCandidateProfile()",
+        "ultimate_native::DecodeProfile(unsigned char const*, unsigned int, _UltimateProfile&, ultimate_native::PayloadLease&)"
+      ],
+      [],
+      []
+    ],
+    null
+  ],
+  "GlyphPackageSourceReader::Profile(unsigned char const*, unsigned int, bool)": [
+    null,
+    [
+      24,
+      [
+        "GlyphPackageSourceReader::CanonicalCandidateProfile(unsigned char const*, unsigned int)",
+        "GlyphPackageSourceReader::ClearProfileLease()",
+        "ProfileStore::ValidateProfile(_UltimateProfile const&, bool) const",
+        "ultimate_native::DecodeProfile(unsigned char const*, unsigned int, _UltimateProfile&, ultimate_native::PayloadLease&)"
+      ],
+      [],
+      []
+    ]
+  ],
+  "GlyphPackageSourceReader::ValidateCandidateProfile()": [
+    [
+      152,
+      [
+        "__wrap_memset",
+        "validate_ultimate_profile_semantics(_UltimateProfile const&, ConfigValidationError&)"
+      ],
+      [],
+      []
+    ],
+    null
+  ],
+  "GlyphPackageSourceReader::ValidateMaterializedNative()": [
+    [
+      56,
+      [
+        "GlyphPackageSourceReader::CanonicalCandidateProfile(unsigned char const*, unsigned int)",
+        "GlyphPackageSourceReader::ClearProfileLease()",
+        "GlyphPackageSourceReader::ValidateCandidateProfile()",
+        "Persistence::PackageConfigScratch()",
+        "package_storage::Get32(unsigned char const*)",
+        "ultimate_native::CandidateView()",
+        "ultimate_native::ContextMatches(ultimate_native::PreparedView const&, _GameModeConfig const&)",
+        "ultimate_native::DecodeProfile(unsigned char const*, unsigned int, _UltimateProfile&, ultimate_native::PayloadLease&)"
+      ],
+      [],
+      []
+    ],
+    [
+      56,
+      [
+        "GlyphPackageSourceReader::CanonicalCandidateProfile(unsigned char const*, unsigned int)",
+        "GlyphPackageSourceReader::ClearProfileLease()",
+        "Persistence::PackageConfigScratch()",
+        "ProfileStore::ValidateProfile(_UltimateProfile const&, bool) const",
+        "package_storage::Get32(unsigned char const*)",
+        "ultimate_native::CandidateView()",
+        "ultimate_native::ContextMatches(ultimate_native::PreparedView const&, _GameModeConfig const&)",
+        "ultimate_native::DecodeProfile(unsigned char const*, unsigned int, _UltimateProfile&, ultimate_native::PayloadLease&)"
+      ],
+      [],
+      []
+    ]
+  ],
+  "InputMode::DiagnosticNativeGeneration() const": [
+    null,
+    [
+      0,
+      [],
+      [],
+      []
+    ]
+  ],
+  "InputMode::UpdateRoutedOutputs(_InputState const&, _OutputState&, RoutedGameplayStream&)": [
+    null,
+    [
+      32,
+      [
+        "__wrap___aeabi_memcpy"
+      ],
+      [],
+      []
+    ]
+  ],
+  "InputMode::UsesRoutedStream() const": [
+    null,
+    [
+      0,
+      [],
+      [],
+      []
+    ]
+  ],
+  "NintendoSwitchBackend::RoutedSession() const": [
+    null,
+    [
+      8,
+      [
+        "routed_usb_session()"
+      ],
+      [],
+      []
+    ]
+  ],
+  "NintendoSwitchBackend::SupportsRoutedGameplay() const": [
+    null,
+    [
+      0,
+      [],
+      [],
+      []
+    ]
+  ],
+  "ProfileStore::ObservePackageTransaction(glyph_package::EnvelopePhase&, _PackageResponse&)": [
+    [
+      56,
+      [
+        "(anonymous namespace)::BeginClassifierOwner()",
+        "(anonymous namespace)::ClearPackageReceipt(_PackageResponse&)",
+        "(anonymous namespace)::DecodeDirectory(unsigned char const*, unsigned int, ProfileStore::Directory*, bool) [clone .constprop.0]",
+        "(anonymous namespace)::PackageCreateDigest(glyph_package::EnvelopePhase const&, unsigned char*) [clone .constprop.0]",
+        "(anonymous namespace)::QueryObservedPackage(package_storage::NamespaceReader&, package_storage::Classification const&, package_storage::ClassificationWorkspace const&, unsigned long long, unsigned char const*, unsigned long, _PackageResponse&) [clone .constprop.0]",
+        "(anonymous namespace)::ReleasePackageReader() [clone .part.0]",
+        "(anonymous namespace)::SelectedObservedRoot(package_storage::ClassificationWorkspace const&) [clone .constprop.0]",
+        "(anonymous namespace)::UnavailablePackageResponse(_PackageResponse&)",
+        "GlyphPackageSourceReader::GlyphPackageSourceReader(ProfileStore&, Persistence&, bool)",
+        "GlyphPackageSourceReader::~GlyphPackageSourceReader()",
+        "PackageStorageFence::Classify(PackageStorageFence::Classification)",
+        "PackageStorageFence::Fence()",
+        "PackageStorageFence::MutationFenced()",
+        "__memcmp_veneer",
+        "__wrap_memset",
+        "package_storage::ClassifyNamespaceInto(package_storage::NamespaceReader&, package_storage::ClassifierOwners const&)"
+      ],
+      [],
+      []
+    ],
+    [
+      56,
+      [
+        "(anonymous namespace)::BeginClassifierOwner()",
+        "(anonymous namespace)::DecodeDirectory(unsigned char const*, unsigned int, ProfileStore::Directory*, bool) [clone .constprop.0]",
+        "(anonymous namespace)::PackageCreateDigest(glyph_package::EnvelopePhase const&, unsigned char*) [clone .constprop.0]",
+        "(anonymous namespace)::QueryObservedPackage(package_storage::NamespaceReader&, package_storage::Classification const&, package_storage::ClassificationWorkspace const&, unsigned long long, unsigned char const*, unsigned long, _PackageResponse&) [clone .constprop.0]",
+        "(anonymous namespace)::ReleasePackageReader() [clone .part.0]",
+        "(anonymous namespace)::SelectedObservedRoot(package_storage::ClassificationWorkspace const&) [clone .constprop.0]",
+        "(anonymous namespace)::UnavailablePackageResponse(_PackageResponse&)",
+        "GlyphPackageSourceReader::GlyphPackageSourceReader(ProfileStore&, Persistence&, bool)",
+        "GlyphPackageSourceReader::~GlyphPackageSourceReader()",
+        "PackageStorageFence::Classify(PackageStorageFence::Classification)",
+        "PackageStorageFence::Fence()",
+        "PackageStorageFence::MutationFenced()",
+        "__memcmp_veneer",
+        "__wrap_memset",
+        "package_storage::ClassifyNamespaceInto(package_storage::NamespaceReader&, package_storage::ClassifierOwners const&)"
+      ],
+      [],
+      []
+    ]
+  ],
+  "ProfileStore::PrepareCreate()": [
+    [
+      48,
+      [
+        "PackageStorageFence::MutationFenced()",
+        "ProfileStore::ValidateProfile(_UltimateProfile const&) const",
+        "__wrap___aeabi_memcpy",
+        "pb_get_encoded_size",
+        "strlen"
+      ],
+      [],
+      []
+    ],
+    [
+      48,
+      [
+        "PackageStorageFence::MutationFenced()",
+        "ProfileStore::ValidateProfile(_UltimateProfile const&, bool) const",
+        "__wrap___aeabi_memcpy",
+        "pb_get_encoded_size",
+        "strlen"
+      ],
+      [],
+      []
+    ]
+  ],
+  "ProfileStore::PrepareImportedLegacyRecord(bool (*)(void*, unsigned int, _UltimateProfile&), void*, unsigned int)": [
+    [
+      16,
+      [
+        "ProfileStore::PrepareProfileWrite(unsigned long, unsigned long, _UltimateProfile const&)",
+        "ProfileStore::ValidateProfile(_UltimateProfile const&) const"
+      ],
+      [],
+      [
+        "blx\tr6"
+      ]
+    ],
+    [
+      16,
+      [
+        "ProfileStore::PrepareProfileWrite(unsigned long, unsigned long, _UltimateProfile const&)",
+        "ProfileStore::ValidateProfile(_UltimateProfile const&, bool) const"
+      ],
+      [],
+      [
+        "blx\tr6"
+      ]
+    ]
+  ],
+  "ProfileStore::PrepareLifecycleTransaction(glyph_package::EnvelopePhase&, _PackageResponse&)": [
+    [
+      216,
+      [
+        "(anonymous namespace)::AppendAuthoringPayload(glyph_package::EnvelopePhase const&)",
+        "(anonymous namespace)::ComputePackageAggregate(package_storage::NamespaceReader&, package_storage::ClassificationWorkspace&, _Config const&, unsigned long) [clone .constprop.0]",
+        "(anonymous namespace)::ConstructPackageIntent(package_storage::ClassificationWorkspace const&, package_storage::Classification const&, _PackageResponse const&, unsigned char const*, unsigned long) [clone .constprop.0]",
+        "(anonymous namespace)::EncodeDirectory(ProfileStore::Directory const&, unsigned char*)",
+        "(anonymous namespace)::FormatPreparedRecord(package_storage::RecordIdentity const&, unsigned int) [clone .constprop.0]",
+        "(anonymous namespace)::HashMessage(pb_msgdesc_s const*, void const*, unsigned char*)",
+        "(anonymous namespace)::HashRichReadRecord(unsigned char const*, unsigned int, unsigned char*)",
+        "(anonymous namespace)::LifecycleName(char const*) [clone .part.0]",
+        "(anonymous namespace)::PackageProtectedBytes(package_storage::NamespaceReader&, package_storage::ClassificationWorkspace&, unsigned long, unsigned long, unsigned long long&) [clone .constprop.0]",
+        "(anonymous namespace)::RecheckPackageBaselineRoots(package_storage::NamespaceReader&, package_storage::ClassificationWorkspace&) [clone .constprop.0]",
+        "(anonymous namespace)::ReleasePackageReader() [clone .part.0]",
+        "GlyphPackageSourceReader::Config(char const*, unsigned long, package_storage::ConfigFacts&)",
+        "GlyphPackageSourceReader::DescribeConfig(_Config const&, package_storage::ConfigFacts&)",
+        "GlyphPackageSourceReader::GlyphPackageSourceReader(ProfileStore&, Persistence&, bool)",
+        "GlyphPackageSourceReader::ObservationFailed() const",
+        "GlyphPackageSourceReader::~GlyphPackageSourceReader()",
+        "PackageStorageFence::Fence()",
+        "PackageStorageFence::MutationFenced()",
+        "Persistence::PackageConfigScratch()",
+        "ProfileStore::PrepareLifecycleTransaction(glyph_package::EnvelopePhase&, _PackageResponse&)::{lambda(_ProfileStoreStatus)#1}::operator()(_ProfileStoreStatus) const [clone .constprop.0]",
+        "ProfileStore::ValidateProfile(_UltimateProfile const&) const",
+        "__memcmp_veneer",
+        "__memmove_veneer",
+        "__wrap___aeabi_memcpy",
+        "__wrap_memset",
+        "glyph_package::DecodeCanonicalBody(glyph_package::EnvelopePhase&, _PackageBody&)",
+        "package_storage::AdmissionNeed(package_storage::AdmissionArithmetic const&, unsigned long long&)",
+        "package_storage::ExactGeometry(CheckedStorage::Geometry const&)",
+        "package_storage::IntentValid(unsigned char const*)",
+        "package_storage::RecordPath(char*, unsigned int, unsigned long, unsigned long, bool)",
+        "package_storage::RecordValid(unsigned char const*, unsigned int)",
+        "pb_encode",
+        "pb_ostream_from_buffer",
+        "strcmp",
+        "strlen",
+        "ultimate_native::Bind(_UltimateProfile&, ultimate_native::PayloadLease&)",
+        "ultimate_native::CandidateView()",
+        "ultimate_native::ContextMatches(ultimate_native::PreparedView const&, _GameModeConfig const&)"
+      ],
+      [],
+      [
+        "blx\tr3",
+        "blx\tr9"
+      ]
+    ],
+    [
+      216,
+      [
+        "(anonymous namespace)::AppendAuthoringPayload(glyph_package::EnvelopePhase const&)",
+        "(anonymous namespace)::ComputePackageAggregate(package_storage::NamespaceReader&, package_storage::ClassificationWorkspace&, _Config const&, unsigned long) [clone .constprop.0]",
+        "(anonymous namespace)::ConstructPackageIntent(package_storage::ClassificationWorkspace const&, package_storage::Classification const&, _PackageResponse const&, unsigned char const*, unsigned long) [clone .constprop.0]",
+        "(anonymous namespace)::EncodeDirectory(ProfileStore::Directory const&, unsigned char*)",
+        "(anonymous namespace)::FormatPreparedRecord(package_storage::RecordIdentity const&, unsigned int) [clone .constprop.0]",
+        "(anonymous namespace)::HashMessage(pb_msgdesc_s const*, void const*, unsigned char*)",
+        "(anonymous namespace)::HashRichReadRecord(unsigned char const*, unsigned int, unsigned char*)",
+        "(anonymous namespace)::LifecycleName(char const*) [clone .part.0]",
+        "(anonymous namespace)::PackageProtectedBytes(package_storage::NamespaceReader&, package_storage::ClassificationWorkspace&, unsigned long, unsigned long, unsigned long long&) [clone .constprop.0]",
+        "(anonymous namespace)::RecheckPackageBaselineRoots(package_storage::NamespaceReader&, package_storage::ClassificationWorkspace&) [clone .constprop.0]",
+        "(anonymous namespace)::ReleasePackageReader() [clone .part.0]",
+        "GlyphPackageSourceReader::Config(char const*, unsigned long, package_storage::ConfigFacts&)",
+        "GlyphPackageSourceReader::DescribeConfig(_Config const&, package_storage::ConfigFacts&)",
+        "GlyphPackageSourceReader::GlyphPackageSourceReader(ProfileStore&, Persistence&, bool)",
+        "GlyphPackageSourceReader::ObservationFailed() const",
+        "GlyphPackageSourceReader::~GlyphPackageSourceReader()",
+        "PackageStorageFence::Fence()",
+        "PackageStorageFence::MutationFenced()",
+        "Persistence::PackageConfigScratch()",
+        "ProfileStore::PrepareLifecycleTransaction(glyph_package::EnvelopePhase&, _PackageResponse&)::{lambda(_ProfileStoreStatus)#1}::operator()(_ProfileStoreStatus) const [clone .constprop.0]",
+        "ProfileStore::ValidateProfile(_UltimateProfile const&, bool) const",
+        "__memcmp_veneer",
+        "__memmove_veneer",
+        "__wrap___aeabi_memcpy",
+        "__wrap_memset",
+        "glyph_package::DecodeCanonicalBody(glyph_package::EnvelopePhase&, _PackageBody&)",
+        "package_storage::AdmissionNeed(package_storage::AdmissionArithmetic const&, unsigned long long&)",
+        "package_storage::ExactGeometry(CheckedStorage::Geometry const&)",
+        "package_storage::IntentValid(unsigned char const*)",
+        "package_storage::RecordPath(char*, unsigned int, unsigned long, unsigned long, bool)",
+        "package_storage::RecordValid(unsigned char const*, unsigned int)",
+        "pb_encode",
+        "pb_ostream_from_buffer",
+        "strcmp",
+        "strlen",
+        "ultimate_native::Bind(_UltimateProfile&, ultimate_native::PayloadLease&)",
+        "ultimate_native::CandidateView()",
+        "ultimate_native::ContextMatches(ultimate_native::PreparedView const&, _GameModeConfig const&)"
+      ],
+      [],
+      [
+        "blx\tr3",
+        "blx\tr9"
+      ]
+    ]
+  ],
+  "ProfileStore::PreparePackageTransaction(glyph_package::EnvelopePhase&, _PackageResponse&)": [
+    [
+      216,
+      [
+        "(anonymous namespace)::AppendAuthoringPayload(glyph_package::EnvelopePhase const&)",
+        "(anonymous namespace)::ClearPackageReceipt(_PackageResponse&)",
+        "(anonymous namespace)::ComputePackageAggregate(package_storage::NamespaceReader&, package_storage::ClassificationWorkspace&, _Config const&, unsigned long) [clone .constprop.0]",
+        "(anonymous namespace)::ConstructPackageIntent(package_storage::ClassificationWorkspace const&, package_storage::Classification const&, _PackageResponse const&, unsigned char const*, unsigned long) [clone .constprop.0]",
+        "(anonymous namespace)::EncodeDirectory(ProfileStore::Directory const&, unsigned char*)",
+        "(anonymous namespace)::FormatPreparedRecord(package_storage::RecordIdentity const&, unsigned int) [clone .constprop.0]",
+        "(anonymous namespace)::HashMessage(pb_msgdesc_s const*, void const*, unsigned char*)",
+        "(anonymous namespace)::HashRichReadRecord(unsigned char const*, unsigned int, unsigned char*)",
+        "(anonymous namespace)::PackageProtectedBytes(package_storage::NamespaceReader&, package_storage::ClassificationWorkspace&, unsigned long, unsigned long, unsigned long long&) [clone .constprop.0]",
+        "(anonymous namespace)::RecheckPackageBaselineRoots(package_storage::NamespaceReader&, package_storage::ClassificationWorkspace&) [clone .constprop.0]",
+        "(anonymous namespace)::ReleasePackageReader() [clone .part.0]",
+        "(anonymous namespace)::UnavailablePackageResponse(_PackageResponse&)",
+        "GlyphPackageSourceReader::Config(char const*, unsigned long, package_storage::ConfigFacts&)",
+        "GlyphPackageSourceReader::DescribeConfig(_Config const&, package_storage::ConfigFacts&)",
+        "GlyphPackageSourceReader::GlyphPackageSourceReader(ProfileStore&, Persistence&, bool)",
+        "GlyphPackageSourceReader::ObservationFailed() const",
+        "GlyphPackageSourceReader::~GlyphPackageSourceReader()",
+        "Persistence::PackageConfigScratch()",
+        "ProfileStore::ValidateProfile(_UltimateProfile const&) const",
+        "__memcmp_veneer",
+        "__wrap___aeabi_memcpy",
+        "__wrap_memset",
+        "package_storage::AdmissionNeed(package_storage::AdmissionArithmetic const&, unsigned long long&)",
+        "package_storage::ExactGeometry(CheckedStorage::Geometry const&)",
+        "package_storage::IntentValid(unsigned char const*)",
+        "package_storage::RecordPath(char*, unsigned int, unsigned long, unsigned long, bool)",
+        "pb_decode",
+        "pb_encode",
+        "pb_istream_from_buffer",
+        "pb_ostream_from_buffer",
+        "ultimate_native::Bind(_UltimateProfile&, ultimate_native::PayloadLease&)",
+        "ultimate_native::CandidateView()",
+        "ultimate_native::ContextMatches(ultimate_native::PreparedView const&, _GameModeConfig const&)"
+      ],
+      [],
+      [
+        "blx\tr3"
+      ]
+    ],
+    [
+      216,
+      [
+        "(anonymous namespace)::AppendAuthoringPayload(glyph_package::EnvelopePhase const&)",
+        "(anonymous namespace)::ClearPackageReceipt(_PackageResponse&)",
+        "(anonymous namespace)::ComputePackageAggregate(package_storage::NamespaceReader&, package_storage::ClassificationWorkspace&, _Config const&, unsigned long) [clone .constprop.0]",
+        "(anonymous namespace)::ConstructPackageIntent(package_storage::ClassificationWorkspace const&, package_storage::Classification const&, _PackageResponse const&, unsigned char const*, unsigned long) [clone .constprop.0]",
+        "(anonymous namespace)::EncodeDirectory(ProfileStore::Directory const&, unsigned char*)",
+        "(anonymous namespace)::FormatPreparedRecord(package_storage::RecordIdentity const&, unsigned int) [clone .constprop.0]",
+        "(anonymous namespace)::HashMessage(pb_msgdesc_s const*, void const*, unsigned char*)",
+        "(anonymous namespace)::HashRichReadRecord(unsigned char const*, unsigned int, unsigned char*)",
+        "(anonymous namespace)::PackageProtectedBytes(package_storage::NamespaceReader&, package_storage::ClassificationWorkspace&, unsigned long, unsigned long, unsigned long long&) [clone .constprop.0]",
+        "(anonymous namespace)::RecheckPackageBaselineRoots(package_storage::NamespaceReader&, package_storage::ClassificationWorkspace&) [clone .constprop.0]",
+        "(anonymous namespace)::ReleasePackageReader() [clone .part.0]",
+        "(anonymous namespace)::UnavailablePackageResponse(_PackageResponse&)",
+        "GlyphPackageSourceReader::Config(char const*, unsigned long, package_storage::ConfigFacts&)",
+        "GlyphPackageSourceReader::DescribeConfig(_Config const&, package_storage::ConfigFacts&)",
+        "GlyphPackageSourceReader::GlyphPackageSourceReader(ProfileStore&, Persistence&, bool)",
+        "GlyphPackageSourceReader::ObservationFailed() const",
+        "GlyphPackageSourceReader::~GlyphPackageSourceReader()",
+        "Persistence::PackageConfigScratch()",
+        "ProfileStore::ValidateProfile(_UltimateProfile const&, bool) const",
+        "__memcmp_veneer",
+        "__wrap___aeabi_memcpy",
+        "__wrap_memset",
+        "package_storage::AdmissionNeed(package_storage::AdmissionArithmetic const&, unsigned long long&)",
+        "package_storage::ExactGeometry(CheckedStorage::Geometry const&)",
+        "package_storage::IntentValid(unsigned char const*)",
+        "package_storage::RecordPath(char*, unsigned int, unsigned long, unsigned long, bool)",
+        "pb_decode",
+        "pb_encode",
+        "pb_istream_from_buffer",
+        "pb_ostream_from_buffer",
+        "ultimate_native::Bind(_UltimateProfile&, ultimate_native::PayloadLease&)",
+        "ultimate_native::CandidateView()",
+        "ultimate_native::ContextMatches(ultimate_native::PreparedView const&, _GameModeConfig const&)"
+      ],
+      [],
+      [
+        "blx\tr3"
+      ]
+    ]
+  ],
+  "ProfileStore::PrepareProfileWrite(unsigned long, unsigned long, _UltimateProfile const&)": [
+    [
+      72,
+      [
+        "ProfileStore::ValidateProfile(_UltimateProfile const&) const",
+        "__wrap_memset",
+        "pb_encode",
+        "pb_get_encoded_size",
+        "pb_ostream_from_buffer",
+        "sniprintf"
+      ],
+      [],
+      []
+    ],
+    [
+      72,
+      [
+        "ProfileStore::ValidateProfile(_UltimateProfile const&, bool) const",
+        "__wrap_memset",
+        "pb_encode",
+        "pb_get_encoded_size",
+        "pb_ostream_from_buffer",
+        "sniprintf"
+      ],
+      [],
+      []
+    ]
+  ],
+  "ProfileStore::PrepareUpdateRecord()": [
+    [
+      40,
+      [
+        "PackageStorageFence::MutationFenced()",
+        "ProfileStore::CollectGarbage()",
+        "ProfileStore::EvaluateAdmission(unsigned int, unsigned int)",
+        "ProfileStore::PrepareProfileWrite(unsigned long, unsigned long, _UltimateProfile const&)",
+        "ProfileStore::Start(ProfileStoreTransactionIdentity const&) const",
+        "ProfileStore::ValidateProfile(_UltimateProfile const&) const",
+        "pb_get_encoded_size"
+      ],
+      [],
+      []
+    ],
+    [
+      40,
+      [
+        "PackageStorageFence::MutationFenced()",
+        "ProfileStore::CollectGarbage()",
+        "ProfileStore::EvaluateAdmission(unsigned int, unsigned int)",
+        "ProfileStore::PrepareProfileWrite(unsigned long, unsigned long, _UltimateProfile const&)",
+        "ProfileStore::Start(ProfileStoreTransactionIdentity const&) const",
+        "ProfileStore::ValidateProfile(_UltimateProfile const&, bool) const",
+        "pb_get_encoded_size"
+      ],
+      [],
+      []
+    ]
+  ],
+  "ProfileStore::ReadProfile(unsigned long, unsigned long, _UltimateProfile&, bool*, ProfileStore::RichReadView*) const": [
+    [
+      128,
+      [
+        "(anonymous namespace)::HashRichReadRecord(unsigned char const*, unsigned int, unsigned char*)",
+        "PackageStorageFence::MutationFenced()",
+        "ProfileStore::ValidateProfile(_UltimateProfile const&) const",
+        "__wrap_memset",
+        "package_storage::RecordPath(char*, unsigned int, unsigned long, unsigned long, bool)",
+        "package_storage::RecordSlotsMatch(unsigned char const*, unsigned char, unsigned char, unsigned long)",
+        "package_storage::RecordValid(unsigned char const*, unsigned int)",
+        "package_storage::SplitRecordPayload(unsigned char const*, unsigned int, package_storage::RecordPayloadView&)",
+        "sniprintf",
+        "ultimate_native::DecodeProfile(unsigned char const*, unsigned int, _UltimateProfile&, ultimate_native::PayloadLease&)"
+      ],
+      [],
+      [
+        "blx\tfp",
+        "blx\tsl"
+      ]
+    ],
+    [
+      128,
+      [
+        "(anonymous namespace)::HashRichReadRecord(unsigned char const*, unsigned int, unsigned char*)",
+        "PackageStorageFence::MutationFenced()",
+        "ProfileStore::ValidateProfile(_UltimateProfile const&, bool) const",
+        "__wrap_memset",
+        "package_storage::RecordPath(char*, unsigned int, unsigned long, unsigned long, bool)",
+        "package_storage::RecordSlotsMatch(unsigned char const*, unsigned char, unsigned char, unsigned long)",
+        "package_storage::RecordValid(unsigned char const*, unsigned int)",
+        "package_storage::SplitRecordPayload(unsigned char const*, unsigned int, package_storage::RecordPayloadView&)",
+        "sniprintf",
+        "ultimate_native::DecodeProfile(unsigned char const*, unsigned int, _UltimateProfile&, ultimate_native::PayloadLease&)"
+      ],
+      [],
+      [
+        "blx\tfp",
+        "blx\tsl"
+      ]
+    ]
+  ],
+  "ProfileStore::ValidateProfile(_UltimateProfile const&) const": [
+    [
+      152,
+      [
+        "__wrap_memset",
+        "validate_ultimate_profile_semantics(_UltimateProfile const&, ConfigValidationError&)"
+      ],
+      [],
+      []
+    ],
+    null
+  ],
+  "ProfileStore::ValidateProfile(_UltimateProfile const&, bool) const": [
+    null,
+    [
+      152,
+      [
+        "__wrap_memset",
+        "ultimate_native::CandidateView()",
+        "validate_ultimate_profile_semantics(_UltimateProfile const&, ConfigValidationError&)"
+      ],
+      [],
+      []
+    ]
+  ],
+  "Ultimate::UpdateOutputs(_InputState const&, _OutputState&, _CommunicationBackendId)": [
+    null,
+    [
+      24,
+      [
+        "ControllerMode::UpdateOutputs(_InputState const&, _OutputState&, _CommunicationBackendId)",
+        "ultimate_native::Neutral(_OutputState&)"
+      ],
+      [],
+      [
+        "blx\tr2"
+      ]
+    ]
+  ],
+  "Ultimate::UpdateRoutedOutputs(_InputState const&, _OutputState&, RoutedGameplayStream&)": [
+    null,
+    [
+      80,
+      [
+        "__wrap___aeabi_memcpy",
+        "__wrap_memset",
+        "ultimate_native::EvaluateRouted(ultimate_native::PreparedView const&, ResolvedInputContext const&, ControllerMode&, _OutputState&, ultimate_routed::AxisState (&) [4])",
+        "ultimate_native::Neutral(_OutputState&)"
+      ],
+      [],
+      [
+        "blx\tr3"
+      ]
+    ]
+  ],
+  "Ultimate::UsesRoutedStream() const": [
+    null,
+    [
+      0,
+      [],
+      [],
+      []
+    ]
+  ],
+  "XInputBackend::RoutedSession() const": [
+    null,
+    [
+      8,
+      [
+        "routed_usb_session()"
+      ],
+      [],
+      []
+    ]
+  ],
+  "XInputBackend::SupportsRoutedGameplay() const": [
+    null,
+    [
+      0,
+      [],
+      [],
+      []
+    ]
+  ],
+  "___ZN20CommunicationBackend26DiscardFailedGameplayFrameEv_veneer": [
+    null,
+    [
+      4,
+      [],
+      [],
+      []
+    ]
+  ],
+  "package_storage::(anonymous namespace)::Classifier::Migration(package_storage::RootFacts const&, package_storage::ConfigFacts const&)": [
+    [
+      96,
+      [
+        "__memcmp_veneer",
+        "__wrap_memset",
+        "package_storage::(anonymous namespace)::Classifier::Hash(unsigned char const*, unsigned int, unsigned char*) [clone .isra.0]",
+        "package_storage::(anonymous namespace)::Classifier::LegacyRoot(char const*, bool)",
+        "package_storage::(anonymous namespace)::Classifier::MigrationReceipt(package_storage::RootFacts const&, package_storage::ConfigFacts const&)",
+        "package_storage::(anonymous namespace)::Classifier::RawHash(char const*, unsigned char*)",
+        "package_storage::Crc32(unsigned char const*, unsigned int)",
+        "package_storage::Get16(unsigned char const*)",
+        "package_storage::Get32(unsigned char const*)",
+        "package_storage::Put32(unsigned char*, unsigned long)",
+        "sniprintf"
+      ],
+      [],
+      [
+        "blx\tr3",
+        "blx\tr7"
+      ]
+    ],
+    [
+      96,
+      [
+        "__memcmp_veneer",
+        "__wrap_memset",
+        "package_storage::(anonymous namespace)::Classifier::Hash(unsigned char const*, unsigned int, unsigned char*) [clone .isra.0]",
+        "package_storage::(anonymous namespace)::Classifier::LegacyRoot(char const*, bool)",
+        "package_storage::(anonymous namespace)::Classifier::MigrationReceipt(package_storage::RootFacts const&, package_storage::ConfigFacts const&)",
+        "package_storage::(anonymous namespace)::Classifier::RawHash(char const*, unsigned char*)",
+        "package_storage::Crc32(unsigned char const*, unsigned int)",
+        "package_storage::Get16(unsigned char const*)",
+        "package_storage::Get32(unsigned char const*)",
+        "package_storage::Put32(unsigned char*, unsigned long)",
+        "sniprintf"
+      ],
+      [],
+      [
+        "blx\tr3",
+        "blx\tr5",
+        "blx\tr7"
+      ]
+    ]
+  ],
+  "routed_usb_session()": [
+    null,
+    [
+      8,
+      [
+        "tud_mounted"
+      ],
+      [],
+      []
+    ]
+  ],
+  "runtime_identity::Observe(CommunicationBackend*, _Config const&, ProfileStore const&, Ultimate const&)": [
+    null,
+    [
+      40,
+      [
+        "ProfileStore::ActiveId() const",
+        "ProfileStore::ActiveProfile() const",
+        "ProfileStore::Incarnation() const",
+        "ProfileStore::IsReadOnlyRecovery() const",
+        "ProfileStore::IsReady() const",
+        "__wrap___aeabi_memcpy",
+        "__wrap_memset",
+        "runtime_identity::PayloadDigest(_UltimateProfile const&, unsigned char*)",
+        "ultimate_native::ContextMatches(ultimate_native::PreparedView const&, _GameModeConfig const&)",
+        "ultimate_native::IsOwnedView(ultimate_native::PreparedView const&)",
+        "ultimate_native::Lease(_UltimateProfile const&)"
+      ],
+      [],
+      [
+        "blx\tr2",
+        "blx\tr3"
+      ]
+    ]
+  ],
+  "tud_mount_cb": [
+    null,
+    [
+      0,
+      [],
+      [],
+      []
+    ]
+  ],
+  "tud_task_ext": [
+    [
+      112,
+      [
+        "__wrap_memset",
+        "dcd_edpt_clear_stall",
+        "dcd_edpt_close_all",
+        "dcd_edpt_stall",
+        "dcd_set_address",
+        "tu_edpt_bind_driver",
+        "tu_fifo_read",
+        "tud_control_status",
+        "tud_control_xfer",
+        "tud_descriptor_bos_cb",
+        "tud_descriptor_configuration_cb",
+        "tud_descriptor_device_cb",
+        "tud_descriptor_string_cb",
+        "tud_vendor_control_xfer_cb",
+        "usbd_control_reset",
+        "usbd_control_set_complete_callback",
+        "usbd_control_set_request",
+        "usbd_control_xfer_cb"
+      ],
+      [],
+      [
+        "blx\tr3",
+        "blx\tr5"
+      ]
+    ],
+    [
+      112,
+      [
+        "__wrap_memset",
+        "dcd_edpt_clear_stall",
+        "dcd_edpt_close_all",
+        "dcd_edpt_stall",
+        "dcd_set_address",
+        "tu_edpt_bind_driver",
+        "tu_fifo_read",
+        "tud_control_status",
+        "tud_control_xfer",
+        "tud_descriptor_bos_cb",
+        "tud_descriptor_configuration_cb",
+        "tud_descriptor_device_cb",
+        "tud_descriptor_string_cb",
+        "tud_mount_cb",
+        "tud_vendor_control_xfer_cb",
+        "usbd_control_reset",
+        "usbd_control_set_complete_callback",
+        "usbd_control_set_request",
+        "usbd_control_xfer_cb"
+      ],
+      [],
+      [
+        "blx\tr3",
+        "blx\tr5"
+      ]
+    ]
+  ],
+  "ultimate_native::(anonymous namespace)::ApplyOutputs(ultimate_native::PreparedView const&, ResolvedInputContext const&, ControllerMode&, _OutputState&, ultimate_native::FrameState&)": [
+    null,
+    [
+      104,
+      [
+        "ultimate_native::(anonymous namespace)::Conditions(unsigned char, unsigned char, ResolvedInputContext const&, ultimate_native::FrameState&)",
+        "ultimate_native::(anonymous namespace)::Value(unsigned short, ResolvedInputContext const&, ultimate_native::FrameState const&) [clone .part.0]",
+        "ultimate_native::Read16(unsigned char const*)"
+      ],
+      [],
+      [
+        "blx\tr4"
+      ]
+    ]
+  ],
+  "ultimate_native::(anonymous namespace)::ClaimedToken(unsigned short, ultimate_native::(anonymous namespace)::RoutedInputs const&, ultimate_native::(anonymous namespace)::RoleBits const&) [clone .part.0]": [
+    null,
+    [
+      8,
+      [
+        "____aeabi_llsl_veneer",
+        "____gnu_thumb1_case_uqi_veneer"
+      ],
+      [],
+      []
+    ]
+  ],
+  "ultimate_native::(anonymous namespace)::CollectAction(unsigned char, ultimate_native::(anonymous namespace)::RoutedInputs&)": [
+    null,
+    [
+      0,
+      [],
+      [],
+      []
+    ]
+  ],
+  "ultimate_native::(anonymous namespace)::Conditions(unsigned char, unsigned char, ResolvedInputContext const&, ultimate_native::FrameState&)": [
+    [
+      72,
+      [
+        "ultimate_native::(anonymous namespace)::Value(unsigned short, ResolvedInputContext const&, ultimate_native::FrameState const&) [clone .part.0]",
+        "ultimate_native::Read16(unsigned char const*)"
+      ],
+      [],
+      []
+    ],
+    [
+      64,
+      [
+        "ultimate_native::(anonymous namespace)::Value(unsigned short, ResolvedInputContext const&, ultimate_native::FrameState const&) [clone .part.0]",
+        "ultimate_native::Read16(unsigned char const*)"
+      ],
+      [],
+      []
+    ]
+  ],
+  "ultimate_native::(anonymous namespace)::RoutedAdmission(ultimate_native::PreparedView const&, _GameModeConfig const*)": [
+    null,
+    [
+      128,
+      [
+        "____aeabi_llsl_veneer",
+        "__wrap_memset",
+        "ultimate_native::(anonymous namespace)::ClaimedToken(unsigned short, ultimate_native::(anonymous namespace)::RoutedInputs const&, ultimate_native::(anonymous namespace)::RoleBits const&) [clone .part.0]",
+        "ultimate_native::(anonymous namespace)::CollectAction(unsigned char, ultimate_native::(anonymous namespace)::RoutedInputs&)",
+        "ultimate_native::(anonymous namespace)::RoutedConsumers(ultimate_native::PreparedView const&, ultimate_native::(anonymous namespace)::RoutedInputs const&)::{lambda(unsigned char const*)#1}::operator()(unsigned char const*) const",
+        "ultimate_native::(anonymous namespace)::Zero(unsigned char const*, unsigned int) [clone .constprop.0]"
+      ],
+      [],
+      []
+    ]
+  ],
+  "ultimate_native::(anonymous namespace)::RoutedConsumers(ultimate_native::PreparedView const&, ultimate_native::(anonymous namespace)::RoutedInputs const&)::{lambda(unsigned char const*)#1}::operator()(unsigned char const*) const": [
+    null,
+    [
+      8,
+      [
+        "ultimate_native::(anonymous namespace)::ClaimedToken(unsigned short, ultimate_native::(anonymous namespace)::RoutedInputs const&, ultimate_native::(anonymous namespace)::RoleBits const&) [clone .part.0]"
+      ],
+      [],
+      []
+    ]
+  ],
+  "ultimate_native::(anonymous namespace)::SelectRoutedActions(ultimate_native::PreparedView const&, ResolvedInputContext const&, ultimate_native::FrameState&, ultimate_routed::AxisState const (&) [4], ultimate_routed::AxisState (&) [4])": [
+    null,
+    [
+      64,
+      [
+        "____aeabi_llsr_veneer"
+      ],
+      [],
+      []
+    ]
+  ],
+  "ultimate_native::(anonymous namespace)::Source(unsigned char, ResolvedInputContext const&, ultimate_native::FrameState const&, bool*)": [
+    [
+      32,
+      [
+        "ultimate_native::Read16(unsigned char const*)"
+      ],
+      [],
+      []
+    ],
+    null
+  ],
+  "ultimate_native::(anonymous namespace)::Zero(unsigned char const*, unsigned int) [clone .constprop.0]": [
+    null,
+    [
+      0,
+      [],
+      [],
+      []
+    ]
+  ],
+  "ultimate_native::ContextMatches(ultimate_native::PreparedView const&, _GameModeConfig const&)": [
+    [
+      40,
+      [
+        "__memcmp_veneer",
+        "ultimate_native::ContextDigest(_GameModeConfig const&, unsigned char*)"
+      ],
+      [],
+      []
+    ],
+    [
+      48,
+      [
+        "__memcmp_veneer",
+        "ultimate_native::(anonymous namespace)::RoutedAdmission(ultimate_native::PreparedView const&, _GameModeConfig const*)",
+        "ultimate_native::ContextDigest(_GameModeConfig const&, unsigned char*)"
+      ],
+      [],
+      []
+    ]
+  ],
+  "ultimate_native::Evaluate(ultimate_native::PreparedView const&, ResolvedInputContext const&, ControllerMode&, _OutputState&)": [
+    [
+      232,
+      [
+        "__wrap_memset",
+        "ultimate_native::(anonymous namespace)::Conditions(unsigned char, unsigned char, ResolvedInputContext const&, ultimate_native::FrameState&)",
+        "ultimate_native::(anonymous namespace)::Source(unsigned char, ResolvedInputContext const&, ultimate_native::FrameState const&, bool*)",
+        "ultimate_native::(anonymous namespace)::Value(unsigned short, ResolvedInputContext const&, ultimate_native::FrameState const&) [clone .part.0]",
+        "ultimate_native::IsOwnedView(ultimate_native::PreparedView const&)",
+        "ultimate_native::Read16(unsigned char const*)"
+      ],
+      [],
+      [
+        "blx\tr8"
+      ]
+    ],
+    [
+      104,
+      [
+        "__wrap_memset",
+        "ultimate_native::(anonymous namespace)::ApplyOutputs(ultimate_native::PreparedView const&, ResolvedInputContext const&, ControllerMode&, _OutputState&, ultimate_native::FrameState&)",
+        "ultimate_native::(anonymous namespace)::Conditions(unsigned char, unsigned char, ResolvedInputContext const&, ultimate_native::FrameState&)",
+        "ultimate_native::(anonymous namespace)::Value(unsigned short, ResolvedInputContext const&, ultimate_native::FrameState const&) [clone .part.0]",
+        "ultimate_native::IsOwnedView(ultimate_native::PreparedView const&)",
+        "ultimate_native::Read16(unsigned char const*)"
+      ],
+      [],
+      []
+    ]
+  ],
+  "ultimate_native::EvaluateRouted(ultimate_native::PreparedView const&, ResolvedInputContext const&, ControllerMode&, _OutputState&, ultimate_routed::AxisState (&) [4])": [
+    null,
+    [
+      96,
+      [
+        "__wrap_memset",
+        "ultimate_native::(anonymous namespace)::ApplyOutputs(ultimate_native::PreparedView const&, ResolvedInputContext const&, ControllerMode&, _OutputState&, ultimate_native::FrameState&)",
+        "ultimate_native::(anonymous namespace)::Conditions(unsigned char, unsigned char, ResolvedInputContext const&, ultimate_native::FrameState&)",
+        "ultimate_native::(anonymous namespace)::SelectRoutedActions(ultimate_native::PreparedView const&, ResolvedInputContext const&, ultimate_native::FrameState&, ultimate_routed::AxisState const (&) [4], ultimate_routed::AxisState (&) [4])",
+        "ultimate_native::IsOwnedView(ultimate_native::PreparedView const&)"
+      ],
+      [],
+      []
+    ]
+  ],
+  "ultimate_native::PrepareStructure(unsigned char const*, unsigned int, unsigned long, ultimate_native::PreparedView&)": [
+    [
+      144,
+      [
+        "__wrap_memset",
+        "ultimate_native::(anonymous namespace)::Token(unsigned short, unsigned char, bool, bool)"
+      ],
+      [],
+      []
+    ],
+    [
+      152,
+      [
+        "__wrap_memset",
+        "ultimate_native::(anonymous namespace)::Token(unsigned short, unsigned char, bool, bool)"
+      ],
+      [],
+      []
+    ]
+  ],
+  "ultimate_native::PreserveProfile(_UltimateProfile&)": [
+    [
+      40,
+      [
+        "__memmove_veneer",
+        "__wrap___aeabi_memcpy",
+        "ultimate_native::(anonymous namespace)::BodyDigest(unsigned char const*, unsigned int, unsigned char*)",
+        "ultimate_native::PrepareStructure(unsigned char const*, unsigned int, unsigned long, ultimate_native::PreparedView&)"
+      ],
+      [],
+      []
+    ],
+    [
+      40,
+      [
+        "__memmove_veneer",
+        "__wrap___aeabi_memcpy",
+        "ultimate_native::(anonymous namespace)::BodyDigest(unsigned char const*, unsigned int, unsigned char*)",
+        "ultimate_native::(anonymous namespace)::RoutedAdmission(ultimate_native::PreparedView const&, _GameModeConfig const*)",
+        "ultimate_native::PrepareStructure(unsigned char const*, unsigned int, unsigned long, ultimate_native::PreparedView&)"
+      ],
+      [],
+      []
+    ]
+  ],
+  "ultimate_native::ValidProfile(_UltimateProfile const&)": [
+    [
+      24,
+      [
+        "__memmove_veneer",
+        "__wrap___aeabi_memcpy",
+        "ultimate_native::(anonymous namespace)::BodyDigest(unsigned char const*, unsigned int, unsigned char*)",
+        "ultimate_native::PrepareStructure(unsigned char const*, unsigned int, unsigned long, ultimate_native::PreparedView&)"
+      ],
+      [],
+      []
+    ],
+    [
+      24,
+      [
+        "__memmove_veneer",
+        "__wrap___aeabi_memcpy",
+        "ultimate_native::(anonymous namespace)::BodyDigest(unsigned char const*, unsigned int, unsigned char*)",
+        "ultimate_native::(anonymous namespace)::RoutedAdmission(ultimate_native::PreparedView const&, _GameModeConfig const*)",
+        "ultimate_native::PrepareStructure(unsigned char const*, unsigned int, unsigned long, ultimate_native::PreparedView&)"
+      ],
+      [],
+      []
+    ]
+  ],
+  "void runtime_identity::Service::Poll<Adafruit_USBD_CDC>(Adafruit_USBD_CDC&, CommunicationBackend*, _Config const&, ProfileStore const&, Ultimate const&, unsigned long) [clone .isra.0]": [
+    [
+      192,
+      [
+        "ProfileStore::ActiveId() const",
+        "ProfileStore::ActiveProfile() const",
+        "ProfileStore::Incarnation() const",
+        "ProfileStore::IsReadOnlyRecovery() const",
+        "ProfileStore::IsReady() const",
+        "__mutex_exit_veneer",
+        "__mutex_try_enter_veneer",
+        "__wrap___aeabi_memcpy",
+        "__wrap_memset",
+        "native_metrics::CanRespond(unsigned long)",
+        "native_metrics::ConsumeRequest(unsigned char, unsigned long, bool&)",
+        "native_metrics::DiscardRequest()",
+        "native_metrics::ExpireRequest(unsigned long)",
+        "native_metrics::Now()",
+        "native_metrics::RecordObserver(unsigned long)",
+        "native_metrics::ResponseAdmitted(unsigned long)",
+        "native_metrics::Snapshot(unsigned long, unsigned long)",
+        "runtime_identity::PayloadDigest(_UltimateProfile const&, unsigned char*)",
+        "tud_cdc_n_available",
+        "tud_cdc_n_connected",
+        "tud_cdc_n_read",
+        "tud_cdc_n_write",
+        "tud_cdc_n_write_available",
+        "ultimate_native::ContextMatches(ultimate_native::PreparedView const&, _GameModeConfig const&)",
+        "ultimate_native::IsOwnedView(ultimate_native::PreparedView const&)",
+        "ultimate_native::Lease(_UltimateProfile const&)"
+      ],
+      [],
+      [
+        "blx\tr3"
+      ]
+    ],
+    [
+      192,
+      [
+        "__mutex_exit_veneer",
+        "__mutex_try_enter_veneer",
+        "__wrap___aeabi_memcpy",
+        "__wrap_memset",
+        "native_metrics::CanRespond(unsigned long)",
+        "native_metrics::ConsumeRequest(unsigned char, unsigned long, bool&)",
+        "native_metrics::DiscardRequest()",
+        "native_metrics::ExpireRequest(unsigned long)",
+        "native_metrics::Now()",
+        "native_metrics::RecordObserver(unsigned long)",
+        "native_metrics::ResponseAdmitted(unsigned long)",
+        "native_metrics::Snapshot(unsigned long, unsigned long)",
+        "runtime_identity::Observe(CommunicationBackend*, _Config const&, ProfileStore const&, Ultimate const&)",
+        "tud_cdc_n_available",
+        "tud_cdc_n_connected",
+        "tud_cdc_n_read",
+        "tud_cdc_n_write",
+        "tud_cdc_n_write_available"
+      ],
+      [],
+      [
+        "blx\tr3"
+      ]
+    ]
+  ]
+}

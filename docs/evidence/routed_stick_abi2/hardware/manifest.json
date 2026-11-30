@@ -1,0 +1,53 @@
+{
+  "packet_id": "GLYPH-ROUTED-SOCD-WUP028-01",
+  "candidate_commit": "7e65d6c1a0a38a3009a0e57e23dd0b2ab46f2af3",
+  "candidate_tree": "74a3824194e4c37a92624898f230812e18038f6f",
+  "uf2_sha256": "57d949ef2c1f619dfb6edd4d2f1427ba7f3f412e7b1f8294602cf29884d72005",
+  "uf2_bytes": 1346560,
+  "design_commit": "219fe6d7a436ff0bedc778f09dc7bf6095c4c67a",
+  "target": "glyph_mk6",
+  "backend": "GameCube",
+  "adapter": "Nintendo WUP-028",
+  "package_schema": 1,
+  "native_schema": 5,
+  "native_encoding": 2,
+  "native_engine_abi": 2,
+  "required_capability_bit": "0x400",
+  "profiles": {
+    "last": {
+      "package_name": "Routed Last",
+      "policy": "last",
+      "native_body_bytes": 684,
+      "native_body_sha256": "b62cb8040908a502c976e3c50fdc2eaacc9d807a85e39e1058e8970302babab7",
+      "managed_package_body": {
+        "path": "last.package.pb",
+        "bytes": 722,
+        "sha256": "1795e260b9621b180ce0988ace3f2a3abb08052c24e7b2a51c1642cc1944ebf3"
+      },
+      "standalone_profile": {
+        "path": "last.profile.pb",
+        "bytes": 689,
+        "sha256": "4b0bee0e50341d4bf12e16877f3dd52f610b5d56ca975c1e82f58f5d5a13b2ca"
+      }
+    },
+    "nr": {
+      "package_name": "Routed NR",
+      "policy": "lastNoReactivation",
+      "native_body_bytes": 684,
+      "native_body_sha256": "9f92c887e050cfea01451801ce1913f70e343ed09e18a45aa5bef9ee8135fa9f",
+      "managed_package_body": {
+        "path": "nr.package.pb",
+        "bytes": 718,
+        "sha256": "88faba3dadb1d83ede73c0e616df1028dc7f142a0fb8145d14bf42684562d125"
+      },
+      "standalone_profile": {
+        "path": "nr.profile.pb",
+        "bytes": 689,
+        "sha256": "40a65143c3cec76c6e4273bdb0fdd33f4fac09949c70e91e82846c440348aef3"
+      }
+    }
+  },
+  "result": "NOT_TESTED",
+  "real_hardware_operations": 0,
+  "procedure_sha256": "52d0d3abfc54749e6b5bb6ab50b8d1223bed9215154542a28add29cfd8a2ee2e"
+}

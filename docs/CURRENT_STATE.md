@@ -48,6 +48,10 @@ no full aggregate PASS is claimed.
 
 ## Release and product status
 
+The opt-in routed-stick ABI2 candidate is on `feature/routed-stick-socd-abi2`.
+Its physical WUP-028 result is **NOT_TESTED**. The later owner test uses the
+retained candidate UF2 and the two managed profile fixtures. [Candidate evidence](evidence/routed_stick_abi2/QUALIFICATION.md)
+
 Beta freeze: **PREPARED_NOT_ACTIVATED**. Public release: **NOT_RELEASED**.
 This repository is being prepared for public beta/release; no public beta or
 release is claimed. Source integration is complete, while the immutable acceptance

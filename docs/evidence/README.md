@@ -18,6 +18,10 @@ separate future work against an explicitly owner-frozen target.
 
 ## Native authoring and accepted character profiles
 
+The routed-stick candidate has a separate [host qualification and exact build
+record](routed_stick_abi2/QUALIFICATION.md), including the owner-present WUP-028
+packet and its receiver oracle.
+
 **Question:** What is the human source, and what profile behavior was accepted?
 [Authoring v1](../../profiles/README.md) is the current offline contract;
 [Profile System](../PROFILE_SYSTEM.md) explains evaluator semantics and ownership.

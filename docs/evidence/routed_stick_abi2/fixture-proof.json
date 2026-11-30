@@ -1,0 +1,31 @@
+{
+  "host_fixture_harness_sha256": "f7b67d0c9bf4c1021ae7c47367efd37ddb91bde78dd7d88f8ab36c7a25d283d6",
+  "host_build_manifest_fingerprint": "bdf90c8221c831e731acc5db14d871bf59f4c7b31ea14a9afb1ad3de1e33807d",
+  "disposition": "PASS on simulated LittleFS only",
+  "profiles": {
+    "last": {
+      "actual_committed_id_in_synthetic_store": 1,
+      "row_sha256_in_synthetic_store": "315206d0c2eeddc766b23bde0131625e9d99807d772c499d9aa40c6de252d489",
+      "wrapper_bytes_returned_exact": true,
+      "native_bytes_activated_exact": true
+    },
+    "nr": {
+      "actual_committed_id_in_synthetic_store": 2,
+      "row_sha256_in_synthetic_store": "5b3ecb132e133ea4440b9a2ce4fd2119af0907834bb5e857ab68f5ebd2c85470",
+      "wrapper_bytes_returned_exact": true,
+      "native_bytes_activated_exact": true
+    }
+  },
+  "checks": [
+    "STATUS capability",
+    "managed CREATE",
+    "normal reboot from package namespace",
+    "exact standalone profile READ",
+    "activated native bytes",
+    "unrelated file and earlier profile preservation"
+  ],
+  "exact_source": "7e65d6c1a0a38a3009a0e57e23dd0b2ab46f2af3",
+  "checked_physical_row_states": 39,
+  "raw_expected_trace_sha256": "f433b4781eb1747787f957e72ee628cf2d007a786aa38dacfb5ab9f8fa015e5b",
+  "packet_fixtures_byte_identical": true
+}
