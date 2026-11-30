@@ -122,7 +122,7 @@
     },
     {
       "path": "src/modes/UltimateRoutedAdmission.inc",
-      "sha256": "77b6db1e86a9da0118de17d406c980f651afbd801594906c414e76ba4d793a4c"
+      "sha256": "a0f9beb55c52a71e768119f8ff95b4d0dc660a87b73c44d65dec8f39888ae957"
     }
   ],
   "host_sources": [
@@ -263,7 +263,7 @@
   },
   "source_contract_migration": {
     "authority": "Owner-assigned routed-stick candidate, design 219fe6d7a436ff0bedc778f09dc7bf6095c4c67a",
-    "source_commit": "d61914c9d31ab62d89d22dcbb9dc23cdf198e7a7",
+    "source_commit": "b00d5810e5020ee90e8fcf41bd12542b97b02fa4",
     "hardware_acceptance": "NOT_CLAIMED",
     "reason": "The host harness now compiles routed native admission alongside ABI1. USB index behavior, production fragments and expected outputs retain their prior identities."
   },
@@ -275,5 +275,5 @@
       "hardware_acceptance": "NOT_CLAIMED"
     }
   },
-  "semantic_digest": "ff0eafd42f016e328a34dbe9cf2f46560abc0ea006a93e981ae1b05921109830"
+  "semantic_digest": "a683a5f97cd20c881b1cd5834b9dd25ff3e0e3c58d90546ec2e17216ca9b48c5"
 }
