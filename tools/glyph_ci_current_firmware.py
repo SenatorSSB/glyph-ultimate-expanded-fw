@@ -1,6 +1,7 @@
 """Compile candidate sources against the current generated schema and independent host oracles."""
 import json
 import shutil
+import sys
 from unittest.mock import patch
 import tempfile
 from pathlib import Path
@@ -37,6 +38,8 @@ def current_native(temp, default_abi):
     native.composition_tests(temp, exe, pb, fixture.ultimate_profiles[0])
     native.full_frozen_replay(temp, flags, objects, pb, fixture)
     native.mutation_controls(temp, flags, objects, pb)
+    print(run([sys.executable, str(ROOT / 'tools/fixtures/routed_stick/legacy_profiles.py'),
+               '--runner', str(exe)]))
     return flags, objects
 
 
@@ -204,6 +207,8 @@ struct GameModeConfig {
 
 
 def main():
+    print(run([sys.executable, str(ROOT / 'tools/test_glyph_routed_native.py'), '-v']))
+    print(run([sys.executable, str(ROOT / 'tools/fixtures/routed_stick/run_stream.py')]))
     for default_abi in (False, True):
         with tempfile.TemporaryDirectory(prefix="glyph-firmware-regressions-") as directory:
             temp = Path(directory)

@@ -12364,7 +12364,7 @@
       },
       "checker_id": "profile_native_ultimate",
       "defines_main": true,
-      "file_size_bytes": 38247,
+      "file_size_bytes": 38371,
       "hard_coded_branch_like_strings": [
         "design_evidence/maximum-native.body",
         "evidence."
@@ -12374,7 +12374,7 @@
       "imports_glyph_checker_context": false,
       "invokes_git": true,
       "invokes_subprocess": true,
-      "line_count": 432,
+      "line_count": 434,
       "parse_error": null,
       "path": "tools/check_glyph_profile_native_ultimate.py",
       "potential_branch_identity_signals": [
@@ -12412,6 +12412,7 @@
         "src/glyph_config_validation.cpp",
         "src/lfs.c",
         "src/lfs_util.c",
+        "src/modes",
         "src/modes/CustomControllerMode.cpp",
         "src/modes/Ultimate.cpp",
         "src/modes/UltimateNativeEvaluator.cpp",
@@ -12431,7 +12432,7 @@
       "runtime_config_relevance_signals": [
         "runtime_config_docs"
       ],
-      "sha256": "7603527f6623be2f65b23498bbf9d682e96e8d7ac099792f52acc575c72c817a",
+      "sha256": "02c64b2e5562d23fb0ce97a4ef16d9aa1b76c1e6a7912ad462b197cb65feec1c",
       "static_signals": {
         "agent_framework": false,
         "candidate_generation": false,

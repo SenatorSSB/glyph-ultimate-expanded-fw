@@ -283,6 +283,8 @@ def current_caller_tests(temp):
 
 
 def mutation_controls(temp,flags,objects,pb):
+    # Mutants are compiled away from the original codec translation unit.
+    flags = [*flags, '-I', str(ROOT/'src/modes')]
     # Independent data fixture: first serialized rule has priority20/table4,
     # later rule has priority10/table3. Raw carrier49 sets A independently.
     context=pb.GameModeConfig(mode_id=pb.MODE_ULTIMATE)

@@ -218,6 +218,23 @@ def main():
     new.read('routed-create-read', nor, disk, 3, 1, routed)
     assert disk[preserved_name] == preserved and disk['/keep.bin'] == b'unrelated immutable bytes'
 
+    # The current row's wrapper remains well formed and both record CRCs cover
+    # the modified bytes. A separate supported record remains in the namespace.
+    record_name = '/ultpkg-00000002-00000003.bin'
+    for engine in (2, 3):
+        stored = bytearray(disk[record_name])
+        assert stored[128:] == pack(routed)
+        offset = stored.index(routed.native_payload, 128)
+        struct.pack_into('<H', stored, offset + 6, engine)
+        struct.pack_into('<I', stored, 28, zlib.crc32(stored[128:]))
+        struct.pack_into('<I', stored, 112, 0)
+        struct.pack_into('<I', stored, 112, zlib.crc32(stored[:128]))
+        assert (stored == disk[record_name]) == (engine == 2)
+        work = new.work(f'installed-header-{engine}')
+        dump_namespace({**disk, record_name: bytes(stored)}, work/'files')
+        new.invoke('seed', work/'files', work/'fixture.nor')
+        new.boot(f'reboot-installed-header-{engine}', work/'fixture.nor', engine == 3)
+
     # Sample both ends of each publication phase on real byte-level mock NOR.
     # A still-pristine baseline is allowed. Once the phase is visible, old
     # firmware cannot select the superseded ABI1 or unhide the pending ID.
@@ -245,7 +262,7 @@ def main():
             new.boot(f'reboot-cut-{index}', image, not terminal)
     print(json.dumps(dict(old_abi=1, candidate_abi=2, capability_bits=2047,
                           update_cut_indices=indices, old_recovery_cuts=recovery_count,
-                          old_and_candidate_boot_checks=2*len(indices)+4,
+                          old_and_candidate_boot_checks=2*len(indices)+6,
                           hardware_operations=0, status='PASS')))
 
 if __name__ == '__main__':

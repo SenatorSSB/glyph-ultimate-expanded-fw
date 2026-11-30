@@ -50,4 +50,6 @@ Standalone unmanaged CREATE and UPDATE retain ABI1-only native admission. Manage
 
 For the official Nintendo WUP-028, a gap in polling on a continuously powered GameCube backend preserves routed history. Reboot or explicit backend reattachment cold-starts the axes. A layer transition is evaluated in the current session even when its physical contributors are already held. The same-sample tie and no-reactivation rules apply to the resulting logical edges.
 
+The original Limit Labs backend waits for a poll on its existing GameCube object, then writes the final A and stick X into the reply. Its poll loop supplies no distinct reconnect event. The session boundary above is the owner's rule for the candidate. [Original Glyph GameCube backend](https://github.com/LimitLabs/FW-Glyph/blob/9a78c7eeec87527b68644573e4c29fbdfb543239/HAL/pico/src/comms/GamecubeBackend.cpp)
+
 [Design and transition examples](ROUTED_STICK_SOCD_DESIGN.md) · [Reference source fixture](../../tools/fixtures/routed_stick/rf1-lt3.profile.json) · [Offline compiler](../../tools/glyph_routed_native.py) · [Native admission](../../src/modes/UltimateRoutedAdmission.inc)
