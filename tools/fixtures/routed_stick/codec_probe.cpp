@@ -1,0 +1,68 @@
+// Host boundary for decoder agreement and independent construction of the RF1 fixture.
+#include "modes/UltimateNativeProfile.hpp"
+#include "modes/UltimateRoutedAxis.hpp"
+#include <algorithm>
+#include <cstring>
+#include <vector>
+
+extern "C" uint16_t axis_step(uint8_t policy, uint8_t state, uint8_t aggregate) {
+    auto r = ultimate_routed::Step(static_cast<ultimate_routed::Policy>(policy), {state}, aggregate);
+    return uint16_t(r.next.bits) << 8 | r.cleaned;
+}
+
+extern "C" bool admits(const uint8_t *body, unsigned size, const uint8_t *pairs, unsigned count,
+                      unsigned socd_count, uint8_t *digest) {
+    GameModeConfig row{};
+    row.mode_id = MODE_ULTIMATE;
+    if (count > sizeof(row.button_remapping) / sizeof(row.button_remapping[0]) || socd_count > 1)
+        return false;
+    row.button_remapping_count = count;
+    for (unsigned i = 0; i < count; ++i) {
+        row.button_remapping[i].physical_button = static_cast<Button>(pairs[i*2]);
+        row.button_remapping[i].activates = static_cast<Button>(pairs[i*2+1]);
+    }
+    row.socd_pairs_count = socd_count;
+    if (socd_count) {
+        row.socd_pairs[0].button_dir1 = BTN_LF3;
+        row.socd_pairs[0].button_dir2 = BTN_LF1;
+    }
+    ultimate_native::PreparedView view{};
+    if (!ultimate_native::Prepare(body, size, 1, view) || view.engine_abi != 2 ||
+        !ultimate_native::ContextMatches(view, row)) return false;
+    std::copy_n(view.body_digest, 32, digest);
+    return true;
+}
+
+extern "C" size_t encode_rf1_fixture(const uint8_t *authored_digest, uint8_t *out, size_t capacity) {
+    std::vector<uint8_t> bytes;
+    auto u16 = [&](unsigned v) { bytes.push_back(v & 255); bytes.push_back(v >> 8); };
+    bytes.insert(bytes.end(), {'G','N','P','5'});
+    u16(2); u16(2); u16(0); // fill final size below
+    bytes.insert(bytes.end(), {1,1,2,0,0,1,0,1,2,0});
+    u16(0); u16(65535); u16(65535); u16(0);
+    GameModeConfig row{};
+    row.mode_id = MODE_ULTIMATE;
+    uint8_t digest[32];
+    if (!ultimate_native::ContextDigest(row, digest)) return 0;
+    bytes.insert(bytes.end(), digest, digest+32);
+    bytes.insert(bytes.end(), authored_digest, authored_digest+32);
+    u16(1); u16(0);
+    for (int y : {28,128,228})
+        for (int x : {28,128,228}) {
+            bytes.push_back(x); bytes.push_back(y);
+        }
+    bytes.insert(bytes.end(), 27*18, 128);
+    bytes.push_back(1); u16(1); u16(BTN_LT3);
+    for (unsigned source : {1,2}) {
+        bytes.push_back(source); bytes.insert(bytes.end(), 8, 0);
+    }
+    bytes.insert(bytes.end(), {1,1}); u16(65535); u16(65535);
+    bytes.insert(bytes.end(), {1,1,0,0}); bytes.insert(bytes.end(), 18, 0);
+    bytes.insert(bytes.end(), {255,0,0,0}); bytes.insert(bytes.end(), 8, 0);
+    bytes.insert(bytes.end(), {4,0,0,0,1,3,2,0});
+    bytes.insert(bytes.end(), {BTN_LF3,13,0, BTN_RF1,1,1, BTN_RF2,0,1, 0,14,0,14});
+    bytes[8] = bytes.size() & 255; bytes[9] = bytes.size() >> 8;
+    if (bytes.size() > capacity) return 0;
+    std::copy(bytes.begin(), bytes.end(), out);
+    return bytes.size();
+}

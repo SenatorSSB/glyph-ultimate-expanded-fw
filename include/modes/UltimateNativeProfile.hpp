@@ -9,6 +9,7 @@
 namespace ultimate_native {
 constexpr uint8_t kSchema = 5;
 constexpr uint16_t kEncoding = 1, kEngineAbi = 1;
+constexpr uint16_t kRoutedEncoding = 2, kRoutedAbi = 2;
 constexpr size_t kBodyMax = 3336, kProfileMax = 3341, kRecordMax = 3373;
 constexpr uint16_t kTrue = 0xffff;
 
