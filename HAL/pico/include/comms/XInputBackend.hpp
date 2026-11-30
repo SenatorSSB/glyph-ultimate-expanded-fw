@@ -2,6 +2,7 @@
 #define _COMMS_XINPUTBACKEND_HPP
 
 #include "core/CommunicationBackend.hpp"
+#include "comms/RoutedUsbSession.hpp"
 #include "core/InputSource.hpp"
 #include "stdlib.hpp"
 
@@ -12,6 +13,8 @@ class XInputBackend : public CommunicationBackend {
     XInputBackend(InputState &inputs, InputSource **input_sources, size_t input_source_count);
     CommunicationBackendId BackendId();
     void SendReport();
+    uint32_t RoutedSession() const override { return routed_usb_session(); }
+    bool SupportsRoutedGameplay() const override { return true; }
 
   private:
     Adafruit_USBD_XInput _xinput;

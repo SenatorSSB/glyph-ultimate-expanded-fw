@@ -2,6 +2,7 @@
 #define _COMMS_NINTENDOSWITCHBACKEND_HPP
 
 #include "core/CommunicationBackend.hpp"
+#include "comms/RoutedUsbSession.hpp"
 
 typedef enum {
     SWITCH_HAT_UP,
@@ -52,6 +53,8 @@ class NintendoSwitchBackend : public CommunicationBackend {
 
     CommunicationBackendId BackendId();
     void SendReport();
+    uint32_t RoutedSession() const override { return routed_usb_session(); }
+    bool SupportsRoutedGameplay() const override { return true; }
 
   protected:
     static const uint8_t _report_id = 0;

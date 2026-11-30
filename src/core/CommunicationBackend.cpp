@@ -47,9 +47,41 @@ void CommunicationBackend::ResetOutputs() {
 }
 
 void CommunicationBackend::UpdateOutputs() {
-    //ResetOutputs();
-    if (_gamemode != nullptr) {
-        _gamemode->UpdateOutputs(_inputs, _outputs, BackendId());
+    InputMode *mode = _gamemode.load(std::memory_order_acquire);
+    if (!mode || !mode->UsesRoutedStream()) {
+        DiscardFailedGameplayFrame();
+        if (mode) mode->UpdateOutputs(_inputs, _outputs, BackendId());
+        return;
+    }
+
+    // Only the audited gameplay receivers advance a routed stream. Display,
+    // physical input viewer and LED readers never evaluate a routed frame.
+    const uint32_t session = RoutedSession();
+    if (!session) {
+        _routed.Retire();
+        ResetOutputs();
+        return;
+    }
+    if (_routed.attachment_changed.load(std::memory_order_acquire)) {
+        _routed.attachment_changed.store(false, std::memory_order_release);
+        _routed.Retire();
+    }
+    if (_routed.session != session) {
+        _routed.Retire();
+        _routed.session = session;
+    }
+    mode->UpdateRoutedOutputs(_inputs, _outputs, _routed);
+    if (_routed.attachment_changed.load(std::memory_order_acquire) ||
+        _gamemode.load(std::memory_order_acquire) != mode || RoutedSession() != session) {
+        _routed.Retire();
+        ResetOutputs();
+    }
+}
+
+void CommunicationBackend::DiscardFailedGameplayFrame() {
+    if (_routed.activation) {
+        _routed.Retire();
+        ResetOutputs();
     }
 }
 
@@ -58,9 +90,10 @@ CommunicationBackendId CommunicationBackend::BackendId() {
 }
 
 void CommunicationBackend::SetGameMode(InputMode *gamemode) {
-    _gamemode = gamemode;
+    _gamemode.store(gamemode, std::memory_order_release);
+    _routed.attachment_changed.store(true, std::memory_order_release);
 }
 
 InputMode *CommunicationBackend::CurrentGameMode() {
-    return _gamemode;
+    return _gamemode.load(std::memory_order_acquire);
 }

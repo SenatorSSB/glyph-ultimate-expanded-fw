@@ -3,6 +3,7 @@
 
 #include "core/ControllerMode.hpp"
 #include "core/InputSource.hpp"
+#include "core/RoutedGameplayStream.hpp"
 #include "state.hpp"
 
 class CommunicationBackend {
@@ -21,9 +22,10 @@ class CommunicationBackend {
 
     virtual void UpdateOutputs();
     virtual CommunicationBackendId BackendId();
+    virtual bool SupportsRoutedGameplay() const { return false; }
     virtual void SetGameMode(InputMode *gamemode);
     virtual InputMode *CurrentGameMode();
-    const InputMode *ObservedGameMode() const { return _gamemode; }
+    const InputMode *ObservedGameMode() const { return _gamemode.load(std::memory_order_acquire); }
 
     virtual void SendReport() = 0;
 
@@ -33,9 +35,14 @@ class CommunicationBackend {
     size_t _input_source_count;
 
     OutputState _outputs;
-    InputMode *_gamemode = nullptr;
+    std::atomic<InputMode *> _gamemode{nullptr};
+    // A new backend instance or SetGameMode call starts a new attachment.
+    // A polling gap on the same powered GameCube adapter preserves this ID.
+    virtual uint32_t RoutedSession() const { return 0; }
+    void DiscardFailedGameplayFrame();
 
   private:
+    RoutedGameplayStream _routed;
     void ResetOutputs();
 };
 
