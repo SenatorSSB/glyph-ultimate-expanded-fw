@@ -55,6 +55,10 @@ void CommunicationBackend::UpdateOutputs() {
         return;
     }
 
+    UpdateAttachedRoutedOutputs(mode);
+}
+
+void CommunicationBackend::UpdateAttachedRoutedOutputs(InputMode *mode) {
     // Only the audited gameplay receivers advance a routed stream. Display,
     // physical input viewer and LED readers never evaluate a routed frame.
     const uint32_t session = RoutedSession();

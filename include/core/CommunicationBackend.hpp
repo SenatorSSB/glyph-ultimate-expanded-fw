@@ -43,6 +43,8 @@ class CommunicationBackend {
 
   private:
     RoutedGameplayStream _routed;
+    // The ABI1 call chain does not need the routed session/metrics frame.
+    __attribute__((noinline)) void UpdateAttachedRoutedOutputs(InputMode *mode);
     void ResetOutputs();
 };
 
