@@ -263,7 +263,7 @@
   },
   "source_contract_migration": {
     "authority": "Owner-assigned routed-stick candidate, design 219fe6d7a436ff0bedc778f09dc7bf6095c4c67a",
-    "source_commit": "b00d5810e5020ee90e8fcf41bd12542b97b02fa4",
+    "source_commit": "7e65d6c1a0a38a3009a0e57e23dd0b2ab46f2af3",
     "hardware_acceptance": "NOT_CLAIMED",
     "reason": "The host harness now compiles routed native admission alongside ABI1. USB index behavior, production fragments and expected outputs retain their prior identities."
   },
@@ -275,5 +275,5 @@
       "hardware_acceptance": "NOT_CLAIMED"
     }
   },
-  "semantic_digest": "a683a5f97cd20c881b1cd5834b9dd25ff3e0e3c58d90546ec2e17216ca9b48c5"
+  "semantic_digest": "2ddc73e443da4844d9462fe52066dea03f2fa7b5d837522842c3c42ef0e0d8fb"
 }

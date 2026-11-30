@@ -773,7 +773,7 @@
     {
       "path": "include/core/CommunicationBackend.hpp",
       "git_mode": "100644",
-      "sha256": "6d9b71c6e80b72cfc7e32bdcb184d0eecd96e9ccb6221112c7f76235a4a91716"
+      "sha256": "366c4c959bfb97e25def5bf8c7dccdb8cb8def50f5bb23503cbe97119a436b0d"
     },
     {
       "path": "include/core/CompactConfigRecovery.hpp",
@@ -1398,7 +1398,7 @@
     {
       "path": "src/core/CommunicationBackend.cpp",
       "git_mode": "100644",
-      "sha256": "86ada1cb3742bd193f7198ef70724e9b1a9c83d112d1587eea2580f414c29f52"
+      "sha256": "071a7d9634ed9404f49d63d8f5bc84bccd6608e4001293930a7a7f1867441b38"
     },
     {
       "path": "src/core/ConfigWireMetadata.inc",
@@ -1751,7 +1751,7 @@
     "architecture_commit": "219fe6d7a436ff0bedc778f09dc7bf6095c4c67a",
     "document": "docs/architecture/ROUTED_STICK_SOCD_DESIGN.md",
     "glyph_base": "b290493d00c708df158915844cc34673681a9bef",
-    "source_commit": "b00d5810e5020ee90e8fcf41bd12542b97b02fa4",
+    "source_commit": "7e65d6c1a0a38a3009a0e57e23dd0b2ab46f2af3",
     "authority": "Owner-assigned routed-stick candidate work order",
     "hardware_acceptance": false,
     "publication_scope": "candidate branch only"
@@ -1778,5 +1778,5 @@
       "Bounded authoring metadata protocol/persistent-format candidate only; no evaluator or game semantic change, no hardware acceptance or canonical merge."
     ]
   },
-  "receipt_semantic_digest": "bd70e263396a8904f6c4bdf0287d8ca5f95f0f2ddbbd5a71031fd88451e9fc4d"
+  "receipt_semantic_digest": "9fd34d8591fe7fde7a5ffb39052aaf2d118680b7e09fd491f4be5c27332bfa44"
 }
