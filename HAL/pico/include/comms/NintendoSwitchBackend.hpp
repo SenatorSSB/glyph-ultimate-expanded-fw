@@ -51,8 +51,8 @@ class NintendoSwitchBackend : public CommunicationBackend {
 
     static void RegisterDescriptor();
 
-    CommunicationBackendId BackendId();
-    void SendReport();
+    CommunicationBackendId BackendId() override;
+    void SendReport() override;
     uint32_t RoutedSession() const override { return routed_usb_session(); }
     bool SupportsRoutedGameplay() const override { return true; }
 

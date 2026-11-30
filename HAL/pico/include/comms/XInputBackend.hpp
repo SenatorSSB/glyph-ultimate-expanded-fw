@@ -11,8 +11,8 @@
 class XInputBackend : public CommunicationBackend {
   public:
     XInputBackend(InputState &inputs, InputSource **input_sources, size_t input_source_count);
-    CommunicationBackendId BackendId();
-    void SendReport();
+    CommunicationBackendId BackendId() override;
+    void SendReport() override;
     uint32_t RoutedSession() const override { return routed_usb_session(); }
     bool SupportsRoutedGameplay() const override { return true; }
 

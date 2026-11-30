@@ -9,6 +9,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 import check_glyph_profile_native_ultimate as native
+import glyph_routed_native as routed
 
 
 def main():
@@ -31,7 +32,11 @@ def main():
             subprocess.run(["c++", "-std=c++17", "-I", HERE, "-I", out, "-I",
                             ROOT / "lib/glyph-joybus-pio/include", *flags, HERE / "stream_probe.cpp",
                             *(ROOT / path for path in sources), *objects, "-o", exe], check=True)
-            subprocess.run([exe, HERE / "rf1-lt3.pb"], check=True)
+            nr = routed.legacy.load_json(HERE / "rf1-lt3.profile.json")
+            nr["axisPolicies"]["lsHorizontal"] = "lastNoReactivation"
+            nr_wire = out / "nr.pb"
+            nr_wire.write_bytes(routed.wrap(routed.compile_body(nr)))
+            subprocess.run([exe, HERE / "rf1-lt3.pb", nr_wire], check=True)
 
 
 if __name__ == "__main__":

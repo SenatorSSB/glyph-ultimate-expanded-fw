@@ -27,6 +27,13 @@ class UsbBackend : public CommunicationBackend {
     uint32_t RoutedSession() const override { return routed_usb_session(); }
     void SendReport() override { UpdateOutputs(); }
 };
+class UnqualifiedBackend : public CommunicationBackend {
+  public:
+    using CommunicationBackend::CommunicationBackend;
+    // An enum match on another platform does not supply an attachment.
+    CommunicationBackendId BackendId() override { return COMMS_BACKEND_GAMECUBE; }
+    void SendReport() override { UpdateOutputs(); }
+};
 class SessionFaultMode : public Ultimate {
   public:
     bool replace_session = false;
@@ -46,7 +53,7 @@ void expect(CommunicationBackend &backend, uint64_t held, uint8_t x, bool a) {
 }
 }
 int main(int argc, char **argv) {
-    require(argc == 2, "expected standalone RF1/LT3 profile");
+    require(argc == 3, "expected Last and NR standalone RF1/LT3 profiles");
     std::ifstream input(argv[1], std::ios::binary);
     const std::vector<uint8_t> wire{std::istreambuf_iterator<char>(input), {}};
     UltimateProfile profile{};
@@ -71,6 +78,11 @@ int main(int argc, char **argv) {
     InputState gc_in{}, usb_in{};
     GamecubeBackend gc(gc_in, nullptr, 0, 8);
     UsbBackend usb(usb_in, nullptr, 0);
+    InputState unsupported_in{};
+    UnqualifiedBackend unsupported(unsupported_in, nullptr, 0);
+    unsupported.SetGameMode(&mode);
+    expect(unsupported, right, 128, false);
+    require(!unsupported.SupportsRoutedGameplay() && gc.SupportsRoutedGameplay(), "backend capability");
     gc.SetGameMode(&mode);
     usb.SetGameMode(&mode);
     mounted = true;
@@ -140,7 +152,32 @@ int main(int argc, char **argv) {
     gc_in.buttons = right;
     mode.UpdateOutputs(gc_in, output, COMMS_BACKEND_GAMECUBE);
     require(!output.buttons && output.leftStickX == 128, "unattached evaluation");
+    // NR locks persist across a WUP-028 polling gap and clear on a real
+    // attachment, same-ID reload, or USB session replacement.
+    std::ifstream nr_input(argv[2], std::ios::binary);
+    const std::vector<uint8_t> nr{std::istreambuf_iterator<char>(nr_input), {}};
+    require(ultimate_native::DecodeProfile(nr.data(), nr.size(), profile, borrowed) &&
+            ultimate_native::ValidProfile(profile), "NR admission");
+    publish(3);
+    mode.SetConfig(row, &profile, &published.view);
+    auto lock_right = [&](CommunicationBackend &backend) {
+        expect(backend, right, 228, false);
+        expect(backend, both, 28, false);
+        expect(backend, right, 128, false);
+    };
+    lock_right(gc);
+    next_poll = PollStartStatus::IDLE;
+    gc.SendReport();
+    next_poll = PollStartStatus::POLL;
+    expect(gc, right, 128, false);
+    gc.SetGameMode(&mode);
+    lock_right(gc);
+    mode.SetConfig(row, &profile, &published.view);
+    expect(gc, right, 228, false);
+    lock_right(usb);
+    tud_mount_cb();
+    expect(usb, right, 228, false);
     std::cout << "PASS owner A/LS X, two streams, WUP-028 polling resume, "
               << "attachment/reboot/invalid GC poll, USB reconnect, mid-frame invalidation, "
-              << "row/same-ID/generation reload and unattached refusal\n";
+              << "row/same-ID/generation reload, NR lock resets and unsupported-target refusal\n";
 }
