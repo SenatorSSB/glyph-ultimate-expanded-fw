@@ -1,6 +1,7 @@
 #pragma once
 #include "modes/UltimateNativeProfile.hpp"
 #include "core/ControllerMode.hpp"
+#include "modes/UltimateRoutedAxis.hpp"
 
 namespace ultimate_native {
 // Fixed finite frame state. Canonical immutable program bytes are the semantic
@@ -19,4 +20,6 @@ struct FrameState {
 };
 void Neutral(OutputState &);
 bool Evaluate(const PreparedView &, const ResolvedInputContext &, ControllerMode &, OutputState &);
+bool EvaluateRouted(const PreparedView &, const ResolvedInputContext &, ControllerMode &, OutputState &,
+                    ultimate_routed::AxisState (&axes)[4]);
 } // namespace ultimate_native
