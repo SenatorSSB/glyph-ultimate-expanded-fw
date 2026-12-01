@@ -9,10 +9,10 @@ class Ultimate : public ControllerMode {
   public:
     Ultimate();
     void SetConfig(GameModeConfig &config, const UltimateProfile *profile, const ultimate_native::PreparedView *native = nullptr);
-    enum class Engine : uint8_t { Legacy, NativeAbi1, NativeUnavailable, NativeAbi2 };
+    enum class Engine : uint8_t { Legacy, NativeAbi1, NativeUnavailable, NativeAbi2, NativeAbi3 };
     Engine ActiveEngine() const { return _engine; }
-    bool HasNativeEngine() const { return _engine == Engine::NativeAbi1 || _engine == Engine::NativeAbi2; }
-    bool UsesRoutedStream() const override { return _engine == Engine::NativeAbi2; }
+    bool HasNativeEngine() const { return _engine == Engine::NativeAbi1 || UsesRoutedStream(); }
+    bool UsesRoutedStream() const override { return _engine == Engine::NativeAbi2 || _engine == Engine::NativeAbi3; }
     void UpdateOutputs(const InputState &, OutputState &, CommunicationBackendId) override;
     void UpdateRoutedOutputs(const InputState &, OutputState &, RoutedGameplayStream &) override;
     uint32_t DiagnosticNativeGeneration() const override {

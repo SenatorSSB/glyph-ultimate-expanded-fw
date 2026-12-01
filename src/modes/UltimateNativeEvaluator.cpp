@@ -76,21 +76,12 @@ void SelectRoutedActions(const PreparedView &v, const ResolvedInputContext &c, F
     }
 }
 
-void ApplyOutputs(const PreparedView &v, const ResolvedInputContext &c, ControllerMode &mode,
-                  OutputState &o, FrameState &f) {
+void UpdateDirections(ControllerMode &mode, OutputState &o, const FrameState &f) {
     mode.UpdateDirections(f.cardinal_activations[0],f.cardinal_activations[1],f.cardinal_activations[2],f.cardinal_activations[3],
         f.cardinal_activations[4],f.cardinal_activations[5],f.cardinal_activations[6],f.cardinal_activations[7],28,128,228,o);
-    Conditions(v.early_condition_count,v.condition_count,c,f);
-    for(uint8_t i=0;i<v.rule_count;++i) {
-        const uint8_t *p=v.body+v.rule_offset+i*4;
-        if(p[0]<f.table_priority && Value(Read16(p+2),c,f)) {f.table_priority=p[0];f.selected_table=p[1];}
-    }
-    for(uint8_t i=0;i<v.binding_count;++i) {
-        const uint8_t *p=v.body+v.binding_offset+i*6;
-        if(Filter(p[4],f)&&Value(Read16(p),c,f)) f.buttons|=Read16(p+2);
-    }
-    if(Value(Read16(v.body+v.mask_offset),c,f)!=(Read16(v.body+v.mask_offset+6)!=0))
-        f.buttons=(f.buttons&~Read16(v.body+v.mask_offset+4))|Read16(v.body+v.mask_offset+2);
+}
+
+void ProjectDigital(const PreparedView &v, const ResolvedInputContext &c, OutputState &o, FrameState &f) {
     // Legacy leaves only these bits unowned. Every ordinary native-owned bit
     // is assigned once per frame, including clicks/directions/modifiers.
     o.buttons=(o.buttons&0xf0030000u)|f.buttons;
@@ -107,6 +98,34 @@ void ApplyOutputs(const PreparedView &v, const ResolvedInputContext &c, Controll
         o.rightStickLeft=f.cardinal_activations[4];o.rightStickRight=f.cardinal_activations[5];
         o.rightStickDown=f.cardinal_activations[6];o.rightStickUp=f.cardinal_activations[7];
     }
+}
+
+void ApplyNunchuk(const ResolvedInputContext &c, OutputState &o, const FrameState &f) {
+    // Preserve the source-backed tail after all native effects, using original
+    // post-SOCD Nunchuk bytes, and RS activations before opposing-axis reduction.
+    if(c.post.nunchuk_c) {
+        o.dpadLeft|=f.cardinal_activations[4];o.dpadRight|=f.cardinal_activations[5];
+        o.dpadDown|=f.cardinal_activations[6];o.dpadUp|=f.cardinal_activations[7];
+        o.rightStickX=o.rightStickY=128;
+    }
+    if(c.post.nunchuk_connected) {o.leftStickX=c.post.nunchuk_x;o.leftStickY=c.post.nunchuk_y;}
+}
+
+void ApplyOutputs(const PreparedView &v, const ResolvedInputContext &c, ControllerMode &mode,
+                  OutputState &o, FrameState &f) {
+    UpdateDirections(mode,o,f);
+    Conditions(v.early_condition_count,v.condition_count,c,f);
+    for(uint8_t i=0;i<v.rule_count;++i) {
+        const uint8_t *p=v.body+v.rule_offset+i*4;
+        if(p[0]<f.table_priority && Value(Read16(p+2),c,f)) {f.table_priority=p[0];f.selected_table=p[1];}
+    }
+    for(uint8_t i=0;i<v.binding_count;++i) {
+        const uint8_t *p=v.body+v.binding_offset+i*6;
+        if(Filter(p[4],f)&&Value(Read16(p),c,f)) f.buttons|=Read16(p+2);
+    }
+    if(Value(Read16(v.body+v.mask_offset),c,f)!=(Read16(v.body+v.mask_offset+6)!=0))
+        f.buttons=(f.buttons&~Read16(v.body+v.mask_offset+4))|Read16(v.body+v.mask_offset+2);
+    ProjectDigital(v,c,o,f);
     o.triggerLAnalog=o.triggerRAnalog=0;
     for(uint8_t i=0;i<v.effect_count;++i) {
         const uint8_t *p=v.body+v.effect_offset+i*32;const uint8_t target=p[0],priority=p[1];
@@ -130,15 +149,9 @@ void ApplyOutputs(const PreparedView &v, const ResolvedInputContext &c, Controll
         if((target==1||target==5)&&priority<f.ls_priority) {f.ls_priority=priority;o.leftStickX=point[0];o.leftStickY=point[1];}
         if((target==2||target==5)&&priority<f.rs_priority) {f.rs_priority=priority;o.rightStickX=point[0];o.rightStickY=point[1];}
     }
-    // Preserve the source-backed tail after all native effects, using original
-    // post-SOCD Nunchuk bytes, and RS activations before opposing-axis reduction.
-    if(c.post.nunchuk_c) {
-        o.dpadLeft|=f.cardinal_activations[4];o.dpadRight|=f.cardinal_activations[5];
-        o.dpadDown|=f.cardinal_activations[6];o.dpadUp|=f.cardinal_activations[7];
-        o.rightStickX=o.rightStickY=128;
-    }
-    if(c.post.nunchuk_connected) {o.leftStickX=c.post.nunchuk_x;o.leftStickY=c.post.nunchuk_y;}
+    ApplyNunchuk(c,o,f);
 }
+#include "UltimateBundleEvaluator.inc"
 } // namespace
 
 bool Evaluate(const PreparedView &v,const ResolvedInputContext &c,ControllerMode &mode,OutputState &o) {
@@ -153,6 +166,7 @@ bool Evaluate(const PreparedView &v,const ResolvedInputContext &c,ControllerMode
 
 bool EvaluateRouted(const PreparedView &v,const ResolvedInputContext &c,ControllerMode &mode,OutputState &o,
                     ultimate_routed::AxisState (&axes)[4]) {
+    if (v.engine_abi == kBundleAbi) return EvaluateBundles(v,c,mode,o,axes);
     if (!IsOwnedView(v) || !v.published || v.engine_abi != kRoutedAbi) { Neutral(o); return false; }
     FrameState frame{};
     frame.program = &v;
