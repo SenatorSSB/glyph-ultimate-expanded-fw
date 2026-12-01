@@ -108,9 +108,6 @@ bool ScanProfile(const uint8_t *bytes, size_t size, PayloadLease &lease) {
 #include "UltimateRoutedAdmission.inc"
 #include "UltimateBundleAdmission.inc"
 static __attribute__((noinline)) bool PrepareStructure(const uint8_t *b, size_t n, uint32_t generation, PreparedView &v) {
-    v.valid=false;v.published=false;v.owner=nullptr;
-    if(!b || n<10 || n>kBodyMax || std::memcmp(b,"GNP5",4) || Read16(b+8)!=n) return false;
-    if (Read16(b+4) == kBundleEncoding && Read16(b+6) == kBundleAbi) return PrepareBundle(b,n,generation,v);
     if (n<608 || Read16(b+94)) return false;
     const uint16_t encoding = Read16(b+4), abi = Read16(b+6);
     const bool routed = encoding == kRoutedEncoding && abi == kRoutedAbi;
@@ -188,7 +185,11 @@ static __attribute__((noinline)) bool PrepareStructure(const uint8_t *b, size_t 
 bool Prepare(const uint8_t *b, size_t n, uint32_t generation, PreparedView &v) {
     // Structural-priority scratch is gone before SHA scratch is allocated.
     // These sequential phases cannot retain overlapping local workspaces.
-    if (!PrepareStructure(b,n,generation,v)) return false;
+    v.valid=false;v.published=false;v.owner=nullptr;
+    if (!b || n<10 || n>kBodyMax || std::memcmp(b,"GNP5",4) || Read16(b+8)!=n) return false;
+    if (Read16(b+4)==kBundleEncoding && Read16(b+6)==kBundleAbi) {
+        if (!PrepareBundle(b,n,generation,v) || !BundleDigestMatches(v)) return false;
+    } else if (!PrepareStructure(b,n,generation,v)) return false;
     if (v.engine_abi == kRoutedAbi && !RoutedAdmission(v,nullptr)) return false;
     BodyDigest(b,n,v.body_digest);v.valid=true;return true;
 }

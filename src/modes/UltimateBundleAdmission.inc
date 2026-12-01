@@ -165,15 +165,21 @@ bool BundleContext(const PreparedView &v, const GameModeConfig &row) {
 __attribute__((noinline)) bool PrepareBundle(const uint8_t *b, size_t n, uint32_t generation, PreparedView &v) {
     if (n < kBundleHeader || !BundleLayout(b, n, v) || !BundlePredicates(v) ||
         !BundleGroups(v) || !BundleEffects(v)) return false;
+    v.engine_abi = kBundleAbi;
+    v.generation = generation;
+    return true;
+}
+
+// Hash after the structural walk returns. The storage classifier's stack
+// must never hold both the section-validation locals and the SHA transform.
+__attribute__((noinline)) bool BundleDigestMatches(PreparedView &v) {
+    const uint8_t *b = v.body;
     static constexpr char domain[] = "Glyph.Native.Program.v3";
     Sha256 &hash = ScratchHash();
     hash.Update(domain, sizeof(domain));
     hash.Update(b, 60);
-    hash.Update(b + 92, n - 92);
+    hash.Update(b + 92, v.body_length - 92);
     hash.Final(v.body_digest);
-    if (std::memcmp(v.body_digest, b + 60, 32)) return false;
-    v.engine_abi = kBundleAbi;
-    v.generation = generation;
-    return true;
+    return !std::memcmp(v.body_digest, b + 60, 32);
 }
 } // namespace
