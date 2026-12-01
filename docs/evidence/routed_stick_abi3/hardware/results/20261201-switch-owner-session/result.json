@@ -1,0 +1,2794 @@
+{
+  "format_version": 1,
+  "session_date": "2026-12-01",
+  "overall_classification": "INCONCLUSIVE",
+  "decision_reason": "Exact receiver fields were unavailable for the owner’s Switch-only WUP-028 route.",
+  "packet": {
+    "id": "GLYPH-ABI3-WUP028-01",
+    "manifest_sha256": "0156cd09b45067462678af1231ef5a299eeba3c9a9d3de0afc5923d43fda7f38",
+    "trace": {
+      "path": "docs/evidence/routed_stick_abi3/host-receiver-trace.json",
+      "bytes": 8473,
+      "sha256": "8b0c8d0344aab03eb24dd45f1eded7c5674a2016558a15573f6585306d1fc604"
+    },
+    "expected_config": {
+      "path": "docs/evidence/routed_stick_abi3/hardware/expected-rows.json",
+      "bytes": 3102,
+      "sha256": "25c0ed7c268ff139568785e91b9ac394e80858cba4c96076fdb4d2a3e7a4b1f0"
+    },
+    "format": {
+      "schema": 5,
+      "encoding": 3,
+      "engine_abi": 3
+    }
+  },
+  "git": {
+    "canonical_branch": "configurator",
+    "verified_canonical_sha": "b290493d00c708df158915844cc34673681a9bef",
+    "candidate_branch": "feature/ultimate-native-abi3-contribution-bundles",
+    "verified_evidence_tip": "e67293e81559b0ecc8289080b33bf1f4999df4d4",
+    "firmware_commit": "b8160b9fb7d8b41828dc620c4c5caf09a5619993",
+    "firmware_tree": "237a287c7c00f9a1824403e922b47f9e2c433b3f",
+    "changed_production_paths": []
+  },
+  "firmware": {
+    "bytes": 1363968,
+    "sha256": "2aa11774399092ee6210e848baf8c3cbb703939d29baf5ec4acc20726a3f4552",
+    "target": "glyph_mk6",
+    "copy_count": 1,
+    "copy_actor": "agent at explicit owner direction",
+    "boot_observation": "One RPI-RP2 volume disappeared and the Mk6 returned at the same USB location.",
+    "reported_pre_flash_version": "7396b7b1",
+    "reported_installed_version": "b8160b9f",
+    "package_capability_bits": "0xfff",
+    "required_capability": "0x800"
+  },
+  "host": {
+    "os": "macOS 27.2.1",
+    "architecture": "arm64",
+    "python": "3.14.4",
+    "host_package_versions": {
+      "pyserial": "3.5",
+      "protobuf": "6.33.6",
+      "grpcio-tools": "1.80.0"
+    }
+  },
+  "controller": {
+    "model": "Glyph Mk6",
+    "initial_observed_mode": "Configurator",
+    "initial_gameplay_selection": "Not observable in Configurator.",
+    "saved_general_default_backend": "GameCube",
+    "saved_usb_default_backend": "Nintendo Switch",
+    "same_controller_confirmed_at_each_read_stage": true
+  },
+  "pre_flash": {
+    "original_profile_count": 2,
+    "recovery_backups": "OFFLINE_VERIFIED",
+    "private_custody": true
+  },
+  "preservation": {
+    "post-flash": {
+      "phase": "post-flash",
+      "profiles": {
+        "original_count": 2,
+        "record_digests_and_exact_public_api_exports_matched": true
+      },
+      "original_inventory_preserved": true,
+      "exact_inventory": true,
+      "exact_saved_config": true
+    },
+    "after-create": {
+      "phase": "after-create",
+      "profiles": {
+        "original_count": 2,
+        "record_digests_and_exact_public_api_exports_matched": true
+      },
+      "original_inventory_preserved": true,
+      "exact_inventory": false,
+      "exact_saved_config": false
+    },
+    "post-test": {
+      "phase": "post-test",
+      "profiles": {
+        "original_count": 2,
+        "record_digests_and_exact_public_api_exports_matched": true
+      },
+      "backend_defaults_match": false,
+      "original_inventory_preserved": true,
+      "exact_inventory": false,
+      "exact_saved_config": false
+    },
+    "after-cleanup": {
+      "phase": "after-cleanup",
+      "profiles": {
+        "original_count": 2,
+        "record_digests_and_exact_public_api_exports_matched": true
+      },
+      "backend_defaults_match": true,
+      "original_inventory_preserved": true,
+      "exact_inventory": true,
+      "exact_saved_config": false
+    }
+  },
+  "disposable_profiles": {
+    "multi": {
+      "name": "ABI3 Multi",
+      "profile_id": 63,
+      "revision": 1,
+      "row_zero_based": 2,
+      "config_generation": 3033582790,
+      "store_generation": 280,
+      "record_sha256": "c76452a9759903989783181ce9d61fa9673caa412bd1e1bac6c2339d5e881667",
+      "row_sha256": "585d58724ac5ea3acf616e4fd9b75d26d861fd93632db796ab50c78f3db86e67",
+      "preprocessing_sha256": "e7298560afc19a2b38cbf554669262e3fadbd4166c9ee0561bfdcc9e4292fce6",
+      "wrapper_sha256": "928dc8018b678f281a1a50f274bf27c1ab86bfe402d3abb326f2a33d038c38c0",
+      "managed_package_sha256": "bb1d9f7cf6cec140f054e2391b934c358652af86a3e41b3b56868f8f348dc846",
+      "semantic_sha256": "462c8d5119577587bdb4a617865d7d864c32397b8df94605d3aa550d52da0df9",
+      "read_correspondence": "PASS"
+    },
+    "last": {
+      "name": "ABI3 Last",
+      "profile_id": 64,
+      "revision": 1,
+      "row_zero_based": 3,
+      "config_generation": 2206566559,
+      "store_generation": 281,
+      "record_sha256": "a4c610a3be8f455550bf4f58584aaaf378a0feb0615a665f40b7fd19801f0542",
+      "row_sha256": "26658e00b249cbdf740271d941a3c271a4cd3bda37eddda29b53182ad78d7771",
+      "preprocessing_sha256": "e7298560afc19a2b38cbf554669262e3fadbd4166c9ee0561bfdcc9e4292fce6",
+      "wrapper_sha256": "5db69f7f0a316b7477dc2631f6190d2606be785c5de84deb8c8cb63d9da3d68f",
+      "managed_package_sha256": "2f9e6713902119fd09a9fb58cc8c9207350d82a642bc43f7d3fd2da5a6595409",
+      "semantic_sha256": "5b4c801a18c39d28e37796d93454862537fc76d90a8ee77cd8f33e9a5af13adf",
+      "read_correspondence": "PASS"
+    },
+    "nr": {
+      "name": "ABI3 Nr",
+      "profile_id": 65,
+      "revision": 1,
+      "row_zero_based": 4,
+      "config_generation": 514997937,
+      "store_generation": 282,
+      "record_sha256": "4fea9a701ce43d2c510d779d7c7b6e0f6d3a106d0dc1ef26f2afdad1e7e8ba7e",
+      "row_sha256": "87b3d48baaf8b840a3fcda1107058d4c2beaa984c70998be0027ef1871c43696",
+      "preprocessing_sha256": "e7298560afc19a2b38cbf554669262e3fadbd4166c9ee0561bfdcc9e4292fce6",
+      "wrapper_sha256": "b3727d73f3ced4a09c4322a395bad8dfc2ce247c04cc982f1335dc6ba710cc99",
+      "managed_package_sha256": "1afb1abbb82e004feeffb13468108ca604d5904af22f241582bec8d5f35e8f9c",
+      "semantic_sha256": "8fe9fb15c04faa970c84d8ea271c1da894ae3f8d62a2d4a5067c86bec7d8236f",
+      "read_correspondence": "PASS"
+    },
+    "sparse": {
+      "name": "ABI3 Sparse",
+      "profile_id": 66,
+      "revision": 1,
+      "row_zero_based": 5,
+      "config_generation": 3530670325,
+      "store_generation": 283,
+      "record_sha256": "4141b5fc09b4140ab322a4fb749d3f50d048f02f7dbcc7b4825d6414ad6115cb",
+      "row_sha256": "9dde6a4725e2214e725b9aeb4ad606caf557859a288fe9df08806036ef387bdc",
+      "preprocessing_sha256": "e7298560afc19a2b38cbf554669262e3fadbd4166c9ee0561bfdcc9e4292fce6",
+      "wrapper_sha256": "4cfa9f780c0aaa4506a46d2f60825449c46f5faa3f56f9e74053f41c2c564b61",
+      "managed_package_sha256": "b8083f877c893a719cf081b672559d9e1d1dfd2cefc94c211cc8ef4c7a555291",
+      "semantic_sha256": "22d094b86248256d3e59f778ff3f52c4402089ed879c1678ee27758576e940a1",
+      "read_correspondence": "PASS"
+    },
+    "fixed": {
+      "name": "ABI3 Fixed",
+      "profile_id": 67,
+      "revision": 1,
+      "row_zero_based": 6,
+      "config_generation": 3225706324,
+      "store_generation": 284,
+      "record_sha256": "bc3e592297376773ce096b89dd4d625f27f994184360bf18c55b031b70079bc6",
+      "row_sha256": "a15e17457d8b9816a5784333563628fb2898f9f82f9215e0e36807b5bebfbdfa",
+      "preprocessing_sha256": "e7298560afc19a2b38cbf554669262e3fadbd4166c9ee0561bfdcc9e4292fce6",
+      "wrapper_sha256": "5ef974bdf68a75057da4df7a75c158bba8cabf056712d26f78b5220e5d704406",
+      "managed_package_sha256": "c09c365cb98d578a48b9d73b90019ab43d497d706355c6900011b3adbcbe1915",
+      "semantic_sha256": "c4c0cfe7dafbc63c92333cc6c6069111773a85374352082ccba636309762ff7d",
+      "read_correspondence": "PASS"
+    }
+  },
+  "receiver": {
+    "route": "Glyph Mk6 via GameCube cable to official Nintendo WUP-028 on Nintendo Switch (owner-reported)",
+    "adapter_port": null,
+    "host_receiver": "Nintendo Switch input visualizer (owner-reported)",
+    "version": null,
+    "sampling_cadence": null,
+    "exact_raw_reports": 0,
+    "limits": "One stick viewed at a time, button view cannot display simultaneous buttons, and B exits the stick view."
+  },
+  "rows": {
+    "calibration": {
+      "expected_sequences": {
+        "cal-stick": {
+          "fixture": "sparse",
+          "rows": [
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "LF3"
+              ],
+              "gamecube_hex": "00801c8080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                28,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "LF1"
+              ],
+              "gamecube_hex": "0080e48080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                228,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "LF5"
+              ],
+              "gamecube_hex": "0080801c80800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                28,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "LF2"
+              ],
+              "gamecube_hex": "008080e480800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                228,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "RT3"
+              ],
+              "gamecube_hex": "008080801c800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                28,
+                128
+              ]
+            },
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "RT4"
+              ],
+              "gamecube_hex": "00808080e4800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                228,
+                128
+              ]
+            },
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "RT2"
+              ],
+              "gamecube_hex": "00808080801c0000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                28
+              ]
+            },
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "RT5"
+              ],
+              "gamecube_hex": "0080808080e40000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                228
+              ]
+            },
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            }
+          ]
+        },
+        "cal-A": {
+          "fixture": "last",
+          "rows": [
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "RF1"
+              ],
+              "gamecube_hex": "0180808080800000",
+              "wup_fields": [
+                1,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            }
+          ]
+        },
+        "cal-B": {
+          "fixture": "fixed",
+          "rows": [
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "RF4"
+              ],
+              "gamecube_hex": "0280d54780800000",
+              "wup_fields": [
+                0,
+                1,
+                0,
+                213,
+                71,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            }
+          ]
+        }
+      },
+      "exact_result": "NOT_TESTED",
+      "receiver_capture": null,
+      "owner_observation": null,
+      "observed_output": "No exact receiver values captured."
+    },
+    "A_multi_bundle": {
+      "expected_sequences": {
+        "multi-isolation": {
+          "fixture": "multi",
+          "rows": [
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "RF1"
+              ],
+              "gamecube_hex": "0390a5af1c1c0000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                165,
+                175,
+                28,
+                28
+              ]
+            },
+            {
+              "held": [
+                "RF1",
+                "LF1"
+              ],
+              "gamecube_hex": "039083af1c1c0000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                131,
+                175,
+                28,
+                28
+              ]
+            },
+            {
+              "held": [
+                "RF1"
+              ],
+              "gamecube_hex": "0390a5af1c1c0000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                165,
+                175,
+                28,
+                28
+              ]
+            },
+            {
+              "held": [
+                "RF1",
+                "LF2"
+              ],
+              "gamecube_hex": "0390a57f1c1c0000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                165,
+                127,
+                28,
+                28
+              ]
+            },
+            {
+              "held": [
+                "RF1"
+              ],
+              "gamecube_hex": "0390a5af1c1c0000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                165,
+                175,
+                28,
+                28
+              ]
+            },
+            {
+              "held": [
+                "RF1",
+                "RF2"
+              ],
+              "gamecube_hex": "0390a5af801c0000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                165,
+                175,
+                128,
+                28
+              ]
+            },
+            {
+              "held": [
+                "RF1"
+              ],
+              "gamecube_hex": "0390a5af1c1c0000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                165,
+                175,
+                28,
+                28
+              ]
+            },
+            {
+              "held": [
+                "RF1",
+                "RF3"
+              ],
+              "gamecube_hex": "0390a5af1c800000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                165,
+                175,
+                28,
+                128
+              ]
+            },
+            {
+              "held": [
+                "RF1"
+              ],
+              "gamecube_hex": "0390a5af1c1c0000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                165,
+                175,
+                28,
+                28
+              ]
+            },
+            {
+              "held": [
+                "RF1",
+                "LF1",
+                "RF2"
+              ],
+              "gamecube_hex": "039083af801c0000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                131,
+                175,
+                128,
+                28
+              ]
+            },
+            {
+              "held": [
+                "RF1",
+                "LF1",
+                "LF2",
+                "RF2",
+                "RF3"
+              ],
+              "gamecube_hex": "0390837f80800000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                131,
+                127,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "RF1",
+                "LF2",
+                "RF3"
+              ],
+              "gamecube_hex": "0390a57f1c800000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                165,
+                127,
+                28,
+                128
+              ]
+            },
+            {
+              "held": [
+                "RF1"
+              ],
+              "gamecube_hex": "0390a5af1c1c0000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                165,
+                175,
+                28,
+                28
+              ]
+            },
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            }
+          ]
+        }
+      },
+      "exact_result": "NOT_TESTED",
+      "receiver_capture": null,
+      "owner_observation": "ABI3 Multi RF1 produced B in the owner’s test. B blocked the visualizer, so the complete held bundle was unscored.",
+      "observed_output": "No exact receiver values captured."
+    },
+    "B_digital_isolation": {
+      "expected_sequences": {
+        "multi-isolation": {
+          "fixture": "multi",
+          "rows": [
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "RF1"
+              ],
+              "gamecube_hex": "0390a5af1c1c0000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                165,
+                175,
+                28,
+                28
+              ]
+            },
+            {
+              "held": [
+                "RF1",
+                "LF1"
+              ],
+              "gamecube_hex": "039083af1c1c0000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                131,
+                175,
+                28,
+                28
+              ]
+            },
+            {
+              "held": [
+                "RF1"
+              ],
+              "gamecube_hex": "0390a5af1c1c0000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                165,
+                175,
+                28,
+                28
+              ]
+            },
+            {
+              "held": [
+                "RF1",
+                "LF2"
+              ],
+              "gamecube_hex": "0390a57f1c1c0000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                165,
+                127,
+                28,
+                28
+              ]
+            },
+            {
+              "held": [
+                "RF1"
+              ],
+              "gamecube_hex": "0390a5af1c1c0000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                165,
+                175,
+                28,
+                28
+              ]
+            },
+            {
+              "held": [
+                "RF1",
+                "RF2"
+              ],
+              "gamecube_hex": "0390a5af801c0000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                165,
+                175,
+                128,
+                28
+              ]
+            },
+            {
+              "held": [
+                "RF1"
+              ],
+              "gamecube_hex": "0390a5af1c1c0000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                165,
+                175,
+                28,
+                28
+              ]
+            },
+            {
+              "held": [
+                "RF1",
+                "RF3"
+              ],
+              "gamecube_hex": "0390a5af1c800000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                165,
+                175,
+                28,
+                128
+              ]
+            },
+            {
+              "held": [
+                "RF1"
+              ],
+              "gamecube_hex": "0390a5af1c1c0000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                165,
+                175,
+                28,
+                28
+              ]
+            },
+            {
+              "held": [
+                "RF1",
+                "LF1",
+                "RF2"
+              ],
+              "gamecube_hex": "039083af801c0000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                131,
+                175,
+                128,
+                28
+              ]
+            },
+            {
+              "held": [
+                "RF1",
+                "LF1",
+                "LF2",
+                "RF2",
+                "RF3"
+              ],
+              "gamecube_hex": "0390837f80800000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                131,
+                127,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "RF1",
+                "LF2",
+                "RF3"
+              ],
+              "gamecube_hex": "0390a57f1c800000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                165,
+                127,
+                28,
+                128
+              ]
+            },
+            {
+              "held": [
+                "RF1"
+              ],
+              "gamecube_hex": "0390a5af1c1c0000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                165,
+                175,
+                28,
+                28
+              ]
+            },
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            }
+          ]
+        }
+      },
+      "exact_result": "NOT_TESTED",
+      "receiver_capture": null,
+      "owner_observation": null,
+      "observed_output": "No exact receiver values captured."
+    },
+    "C_four_axis_independence": {
+      "expected_sequences": {
+        "multi-isolation": {
+          "fixture": "multi",
+          "rows": [
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "RF1"
+              ],
+              "gamecube_hex": "0390a5af1c1c0000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                165,
+                175,
+                28,
+                28
+              ]
+            },
+            {
+              "held": [
+                "RF1",
+                "LF1"
+              ],
+              "gamecube_hex": "039083af1c1c0000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                131,
+                175,
+                28,
+                28
+              ]
+            },
+            {
+              "held": [
+                "RF1"
+              ],
+              "gamecube_hex": "0390a5af1c1c0000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                165,
+                175,
+                28,
+                28
+              ]
+            },
+            {
+              "held": [
+                "RF1",
+                "LF2"
+              ],
+              "gamecube_hex": "0390a57f1c1c0000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                165,
+                127,
+                28,
+                28
+              ]
+            },
+            {
+              "held": [
+                "RF1"
+              ],
+              "gamecube_hex": "0390a5af1c1c0000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                165,
+                175,
+                28,
+                28
+              ]
+            },
+            {
+              "held": [
+                "RF1",
+                "RF2"
+              ],
+              "gamecube_hex": "0390a5af801c0000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                165,
+                175,
+                128,
+                28
+              ]
+            },
+            {
+              "held": [
+                "RF1"
+              ],
+              "gamecube_hex": "0390a5af1c1c0000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                165,
+                175,
+                28,
+                28
+              ]
+            },
+            {
+              "held": [
+                "RF1",
+                "RF3"
+              ],
+              "gamecube_hex": "0390a5af1c800000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                165,
+                175,
+                28,
+                128
+              ]
+            },
+            {
+              "held": [
+                "RF1"
+              ],
+              "gamecube_hex": "0390a5af1c1c0000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                165,
+                175,
+                28,
+                28
+              ]
+            },
+            {
+              "held": [
+                "RF1",
+                "LF1",
+                "RF2"
+              ],
+              "gamecube_hex": "039083af801c0000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                131,
+                175,
+                128,
+                28
+              ]
+            },
+            {
+              "held": [
+                "RF1",
+                "LF1",
+                "LF2",
+                "RF2",
+                "RF3"
+              ],
+              "gamecube_hex": "0390837f80800000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                131,
+                127,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "RF1",
+                "LF2",
+                "RF3"
+              ],
+              "gamecube_hex": "0390a57f1c800000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                165,
+                127,
+                28,
+                128
+              ]
+            },
+            {
+              "held": [
+                "RF1"
+              ],
+              "gamecube_hex": "0390a5af1c1c0000",
+              "wup_fields": [
+                1,
+                1,
+                1,
+                165,
+                175,
+                28,
+                28
+              ]
+            },
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            }
+          ]
+        }
+      },
+      "exact_result": "NOT_TESTED",
+      "receiver_capture": null,
+      "owner_observation": null,
+      "observed_output": "No exact receiver values captured."
+    },
+    "D_last_layer": {
+      "expected_sequences": {
+        "last-layer": {
+          "fixture": "last",
+          "rows": [
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "RF1"
+              ],
+              "gamecube_hex": "0180808080800000",
+              "wup_fields": [
+                1,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "LF3"
+              ],
+              "gamecube_hex": "00801c8080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                28,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "LF3",
+                "RF1"
+              ],
+              "gamecube_hex": "01801c8080800000",
+              "wup_fields": [
+                1,
+                0,
+                0,
+                28,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "LF3",
+                "RF1",
+                "LT3"
+              ],
+              "gamecube_hex": "0080e48080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                228,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "LF3",
+                "RF1"
+              ],
+              "gamecube_hex": "01801c8080800000",
+              "wup_fields": [
+                1,
+                0,
+                0,
+                28,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            }
+          ]
+        },
+        "last-reverse-alias": {
+          "fixture": "last",
+          "rows": [
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "RF1",
+                "LT3"
+              ],
+              "gamecube_hex": "0080e48080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                228,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "LF3",
+                "RF1",
+                "LT3"
+              ],
+              "gamecube_hex": "00801c8080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                28,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "LF3",
+                "RF1",
+                "RF2",
+                "LT3"
+              ],
+              "gamecube_hex": "00801c8080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                28,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "LF3",
+                "RF2",
+                "LT3"
+              ],
+              "gamecube_hex": "00801c8080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                28,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "RF2",
+                "LT3"
+              ],
+              "gamecube_hex": "0080e48080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                228,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            }
+          ]
+        }
+      },
+      "exact_result": "NOT_TESTED",
+      "receiver_capture": null,
+      "owner_observation": "Owner reported the named ABI3 Last checks worked, including the visible layer transition and reverse order; no sampled coordinates or A timing were captured.",
+      "observed_output": "No exact receiver values captured."
+    },
+    "E_alias_continuity": {
+      "expected_sequences": {
+        "last-alias-unopposed": {
+          "fixture": "last",
+          "rows": [
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "RF1",
+                "LT3"
+              ],
+              "gamecube_hex": "0080e48080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                228,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "RF1",
+                "RF2",
+                "LT3"
+              ],
+              "gamecube_hex": "0080e48080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                228,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "RF2",
+                "LT3"
+              ],
+              "gamecube_hex": "0080e48080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                228,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "LT3"
+              ],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            }
+          ]
+        },
+        "last-reverse-alias": {
+          "fixture": "last",
+          "rows": [
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "RF1",
+                "LT3"
+              ],
+              "gamecube_hex": "0080e48080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                228,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "LF3",
+                "RF1",
+                "LT3"
+              ],
+              "gamecube_hex": "00801c8080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                28,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "LF3",
+                "RF1",
+                "RF2",
+                "LT3"
+              ],
+              "gamecube_hex": "00801c8080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                28,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "LF3",
+                "RF2",
+                "LT3"
+              ],
+              "gamecube_hex": "00801c8080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                28,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "RF2",
+                "LT3"
+              ],
+              "gamecube_hex": "0080e48080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                228,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            }
+          ]
+        }
+      },
+      "exact_result": "NOT_TESTED",
+      "receiver_capture": null,
+      "owner_observation": "Owner reported the grouped ABI3 Last sequence worked, including the named alias handoff under opposition. No per-sample evidence was captured.",
+      "observed_output": "No exact receiver values captured."
+    },
+    "F_same_sample_tie": {
+      "expected_sequences": {},
+      "exact_result": "NOT_TESTED",
+      "receiver_capture": null,
+      "owner_observation": null,
+      "expectation": "Opposing logical directions first eligible in the same gameplay sample: neutral tie.",
+      "observed_output": "No exact receiver values captured."
+    },
+    "G_nr_lock": {
+      "expected_sequences": {
+        "nr-alias-lock": {
+          "fixture": "nr",
+          "rows": [
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "RF1",
+                "LT3"
+              ],
+              "gamecube_hex": "0080e48080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                228,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "RF1",
+                "LF3",
+                "LT3"
+              ],
+              "gamecube_hex": "00801c8080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                28,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "RF1",
+                "LT3"
+              ],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "RF1",
+                "RF2",
+                "LT3"
+              ],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "RF2",
+                "LT3"
+              ],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "LT3"
+              ],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "RF2",
+                "LT3"
+              ],
+              "gamecube_hex": "0080e48080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                228,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            }
+          ]
+        },
+        "nr-layer-lock": {
+          "fixture": "nr",
+          "rows": [
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "RF1",
+                "LT3"
+              ],
+              "gamecube_hex": "0080e48080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                228,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "RF1",
+                "LF3",
+                "LT3"
+              ],
+              "gamecube_hex": "00801c8080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                28,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "RF1",
+                "LT3"
+              ],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "RF1"
+              ],
+              "gamecube_hex": "0180808080800000",
+              "wup_fields": [
+                1,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "RF1",
+                "LT3"
+              ],
+              "gamecube_hex": "0080e48080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                228,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            }
+          ]
+        }
+      },
+      "exact_result": "NOT_TESTED",
+      "receiver_capture": null,
+      "owner_observation": "Owner reported the visible ABI3 Nr lock, neutral after releasing LF3, and Right returning after releasing and re-pressing RF2 while LT3 stayed held.",
+      "observed_output": "No exact receiver values captured."
+    },
+    "H_powered_poll_gap": {
+      "expected_sequences": {},
+      "exact_result": "NOT_TESTED",
+      "receiver_capture": null,
+      "owner_observation": null,
+      "expectation": "Known Last winner or NR lock preserved across a verified poll gap while attached and powered.",
+      "observed_output": "No exact receiver values captured."
+    },
+    "I_fresh_attach": {
+      "expected_sequences": {},
+      "exact_result": "NOT_TESTED",
+      "receiver_capture": null,
+      "owner_observation": null,
+      "expectation": "A fresh backend session begins with cold axis history; opposites first eligible together yield neutral.",
+      "observed_output": "No exact receiver values captured."
+    },
+    "J_sparse_modifiers": {
+      "expected_sequences": {
+        "sparse-priority": {
+          "fixture": "sparse",
+          "rows": [
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "LF1",
+                "LF5",
+                "RT5"
+              ],
+              "gamecube_hex": "0080e41c80e40000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                228,
+                28,
+                128,
+                228
+              ]
+            },
+            {
+              "held": [
+                "LF1",
+                "LF5",
+                "RT5",
+                "RF1"
+              ],
+              "gamecube_hex": "0080a55e80e40000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                165,
+                94,
+                128,
+                228
+              ]
+            },
+            {
+              "held": [
+                "LF1",
+                "LF5",
+                "RT5"
+              ],
+              "gamecube_hex": "0080e41c80e40000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                228,
+                28,
+                128,
+                228
+              ]
+            },
+            {
+              "held": [
+                "LF1",
+                "LF5",
+                "RT5",
+                "RF4"
+              ],
+              "gamecube_hex": "0080a55ea1a50000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                165,
+                94,
+                161,
+                165
+              ]
+            },
+            {
+              "held": [
+                "LF1",
+                "LF5",
+                "RT5",
+                "RF4",
+                "RF1"
+              ],
+              "gamecube_hex": "0080a15ba1a50000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                161,
+                91,
+                161,
+                165
+              ]
+            },
+            {
+              "held": [
+                "LF1",
+                "LF5",
+                "RT5",
+                "RF4"
+              ],
+              "gamecube_hex": "0080a55ea1a50000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                165,
+                94,
+                161,
+                165
+              ]
+            },
+            {
+              "held": [
+                "LF1",
+                "LF5",
+                "RT5"
+              ],
+              "gamecube_hex": "0080e41c80e40000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                228,
+                28,
+                128,
+                228
+              ]
+            },
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            }
+          ]
+        },
+        "sparse-mixed": {
+          "fixture": "sparse",
+          "rows": [
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "LF1",
+                "LF5",
+                "RT5"
+              ],
+              "gamecube_hex": "0080e41c80e40000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                228,
+                28,
+                128,
+                228
+              ]
+            },
+            {
+              "held": [
+                "LF1",
+                "LF5",
+                "RT5",
+                "RF3"
+              ],
+              "gamecube_hex": "0080e41ca1a50000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                228,
+                28,
+                161,
+                165
+              ]
+            },
+            {
+              "held": [
+                "LF1",
+                "LF3",
+                "RT5",
+                "RF3"
+              ],
+              "gamecube_hex": "0080808080a50000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                165
+              ]
+            },
+            {
+              "held": [
+                "LF1",
+                "RT2",
+                "RT5",
+                "RF3"
+              ],
+              "gamecube_hex": "0080e480a1800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                228,
+                128,
+                161,
+                128
+              ]
+            },
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            }
+          ]
+        }
+      },
+      "exact_result": "NOT_TESTED",
+      "receiver_capture": null,
+      "owner_observation": null,
+      "observed_output": "No exact receiver values captured."
+    },
+    "K_mixed_axis_rs": {
+      "expected_sequences": {
+        "sparse-mixed": {
+          "fixture": "sparse",
+          "rows": [
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "LF1",
+                "LF5",
+                "RT5"
+              ],
+              "gamecube_hex": "0080e41c80e40000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                228,
+                28,
+                128,
+                228
+              ]
+            },
+            {
+              "held": [
+                "LF1",
+                "LF5",
+                "RT5",
+                "RF3"
+              ],
+              "gamecube_hex": "0080e41ca1a50000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                228,
+                28,
+                161,
+                165
+              ]
+            },
+            {
+              "held": [
+                "LF1",
+                "LF3",
+                "RT5",
+                "RF3"
+              ],
+              "gamecube_hex": "0080808080a50000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                165
+              ]
+            },
+            {
+              "held": [
+                "LF1",
+                "RT2",
+                "RT5",
+                "RF3"
+              ],
+              "gamecube_hex": "0080e480a1800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                228,
+                128,
+                161,
+                128
+              ]
+            },
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            }
+          ]
+        }
+      },
+      "exact_result": "NOT_TESTED",
+      "receiver_capture": null,
+      "owner_observation": "Owner reported that ABI3 Sparse showed LS down-right and RS up, then RS up-right with RF3 while LS stayed down-right. The visualizer showed one stick per run. Exact coordinates and the two conflict follow-ups were unobserved.",
+      "observed_output": "No exact receiver values captured."
+    },
+    "L_fixed_post_socd": {
+      "expected_sequences": {
+        "fixed": {
+          "fixture": "fixed",
+          "rows": [
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "LF3"
+              ],
+              "gamecube_hex": "00801c8080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                28,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "LF3",
+                "RF1",
+                "LT3"
+              ],
+              "gamecube_hex": "0080e48080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                228,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "LF3",
+                "RF1",
+                "LT3",
+                "RF4"
+              ],
+              "gamecube_hex": "0280d54780800000",
+              "wup_fields": [
+                0,
+                1,
+                0,
+                213,
+                71,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "LF3",
+                "RF1",
+                "LT3"
+              ],
+              "gamecube_hex": "0080e48080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                228,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "LF3"
+              ],
+              "gamecube_hex": "00801c8080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                28,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            }
+          ]
+        }
+      },
+      "exact_result": "NOT_TESTED",
+      "receiver_capture": null,
+      "owner_observation": "Owner reported separate Left and Right worked, and RF4 produced B and visibly moved the left stick down-right. B exited the visualizer, so the post-release winner and survivor were unobserved.",
+      "observed_output": "No exact receiver values captured."
+    },
+    "M_modifier_priority": {
+      "expected_sequences": {
+        "sparse-priority": {
+          "fixture": "sparse",
+          "rows": [
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "held": [
+                "LF1",
+                "LF5",
+                "RT5"
+              ],
+              "gamecube_hex": "0080e41c80e40000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                228,
+                28,
+                128,
+                228
+              ]
+            },
+            {
+              "held": [
+                "LF1",
+                "LF5",
+                "RT5",
+                "RF1"
+              ],
+              "gamecube_hex": "0080a55e80e40000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                165,
+                94,
+                128,
+                228
+              ]
+            },
+            {
+              "held": [
+                "LF1",
+                "LF5",
+                "RT5"
+              ],
+              "gamecube_hex": "0080e41c80e40000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                228,
+                28,
+                128,
+                228
+              ]
+            },
+            {
+              "held": [
+                "LF1",
+                "LF5",
+                "RT5",
+                "RF4"
+              ],
+              "gamecube_hex": "0080a55ea1a50000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                165,
+                94,
+                161,
+                165
+              ]
+            },
+            {
+              "held": [
+                "LF1",
+                "LF5",
+                "RT5",
+                "RF4",
+                "RF1"
+              ],
+              "gamecube_hex": "0080a15ba1a50000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                161,
+                91,
+                161,
+                165
+              ]
+            },
+            {
+              "held": [
+                "LF1",
+                "LF5",
+                "RT5",
+                "RF4"
+              ],
+              "gamecube_hex": "0080a55ea1a50000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                165,
+                94,
+                161,
+                165
+              ]
+            },
+            {
+              "held": [
+                "LF1",
+                "LF5",
+                "RT5"
+              ],
+              "gamecube_hex": "0080e41c80e40000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                228,
+                28,
+                128,
+                228
+              ]
+            },
+            {
+              "held": [],
+              "gamecube_hex": "0080808080800000",
+              "wup_fields": [
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            }
+          ]
+        }
+      },
+      "exact_result": "NOT_TESTED",
+      "receiver_capture": null,
+      "owner_observation": null,
+      "observed_output": "No exact receiver values captured."
+    },
+    "XInput_smoke": {
+      "exact_result": "NOT_TESTED",
+      "receiver_capture": null,
+      "owner_observation": null,
+      "dependency": "After primary WUP-028 semantic campaign passes.",
+      "observed_output": "No exact receiver values captured."
+    },
+    "DInput_smoke": {
+      "exact_result": "NOT_TESTED",
+      "receiver_capture": null,
+      "owner_observation": null,
+      "dependency": "After primary WUP-028 semantic campaign passes.",
+      "observed_output": "No exact receiver values captured."
+    },
+    "Switch_USB_smoke": {
+      "exact_result": "NOT_TESTED",
+      "receiver_capture": null,
+      "owner_observation": null,
+      "dependency": "After primary WUP-028 semantic campaign passes.",
+      "observed_output": "No exact receiver values captured."
+    }
+  },
+  "target_measurements": {
+    "symbols_found": [],
+    "stack_high_water": "NOT_MEASURED",
+    "timing": "NOT_MEASURED",
+    "deadline_misses": "NOT_MEASURED"
+  },
+  "final_device": {
+    "test_profiles": "DELETED",
+    "restoration": "ABI3_RETAINED_AT_OWNER_DIRECTION",
+    "final_reported_firmware": "b8160b9f",
+    "final_connection_mode": "Configurator",
+    "final_inventory": {
+      "existing_profiles": 2,
+      "disposable_profiles": 0
+    },
+    "startup_config_restoration": {
+      "result": "PASS",
+      "changed_field": "GameCube startup profile",
+      "exact_get_config_confirmation": true,
+      "store_generation_unchanged_during_restoration": true
+    },
+    "sole_final_config_wire_difference": {
+      "field_name": "managed_sequence",
+      "protobuf_field": 212,
+      "increment": 10
+    },
+    "read_attempts": {
+      "post_test_identity_timeouts": 2,
+      "third_attempt_fresh_usb_succeeded": true,
+      "root_cause": "UNPROVEN",
+      "post_flash_summary_completed_from_retained_wire_offline": true
+    },
+    "summary": "The five temporary profiles were deleted. The final inventory again contained the two original profiles and no fixtures. Both original rich profile records and backed rows matched the private baseline. The original saved GameCube startup selection was restored. The managed sequence advanced by ten across five CREATEs and five DELETEs. ABI3 remains installed at the owner’s direction for a later migration session.",
+    "verified_deletes": {
+      "multi": {
+        "name": "ABI3 Multi",
+        "removed_id": 63,
+        "prior_revision": 1,
+        "delete_result_revision": 2,
+        "store_generation": 289,
+        "config_generation": 1799184528,
+        "remaining_fixture_count": 0
+      },
+      "last": {
+        "name": "ABI3 Last",
+        "removed_id": 64,
+        "prior_revision": 1,
+        "delete_result_revision": 2,
+        "store_generation": 288,
+        "config_generation": 2631038040,
+        "remaining_fixture_count": 1
+      },
+      "nr": {
+        "name": "ABI3 Nr",
+        "removed_id": 65,
+        "prior_revision": 1,
+        "delete_result_revision": 2,
+        "store_generation": 287,
+        "config_generation": 1166627117,
+        "remaining_fixture_count": 2
+      },
+      "sparse": {
+        "name": "ABI3 Sparse",
+        "removed_id": 66,
+        "prior_revision": 1,
+        "delete_result_revision": 2,
+        "store_generation": 286,
+        "config_generation": 836583990,
+        "remaining_fixture_count": 3
+      },
+      "fixed": {
+        "name": "ABI3 Fixed",
+        "removed_id": 67,
+        "prior_revision": 1,
+        "delete_result_revision": 2,
+        "store_generation": 285,
+        "config_generation": 1014997465,
+        "remaining_fixture_count": 4
+      }
+    }
+  },
+  "review_disposition": "Do not recommend merging from this result. The exact receiver campaign remains pending."
+}
