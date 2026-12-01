@@ -106,9 +106,12 @@ bool ScanProfile(const uint8_t *bytes, size_t size, PayloadLease &lease) {
 }
 }
 #include "UltimateRoutedAdmission.inc"
+#include "UltimateBundleAdmission.inc"
 static __attribute__((noinline)) bool PrepareStructure(const uint8_t *b, size_t n, uint32_t generation, PreparedView &v) {
     v.valid=false;v.published=false;v.owner=nullptr;
-    if(!b || n<608 || n>kBodyMax || std::memcmp(b,"GNP5",4) || Read16(b+8)!=n || Read16(b+94)) return false;
+    if(!b || n<10 || n>kBodyMax || std::memcmp(b,"GNP5",4) || Read16(b+8)!=n) return false;
+    if (Read16(b+4) == kBundleEncoding && Read16(b+6) == kBundleAbi) return PrepareBundle(b,n,generation,v);
+    if (n<608 || Read16(b+94)) return false;
     const uint16_t encoding = Read16(b+4), abi = Read16(b+6);
     const bool routed = encoding == kRoutedEncoding && abi == kRoutedAbi;
     if (!routed && (encoding != kEncoding || abi != kEngineAbi)) return false;
@@ -216,7 +219,8 @@ bool IsOwnedView(const PreparedView &v) {
     return v.valid && v.owner && &v.owner->view == &v && v.body == v.owner->body && v.generation;
 }
 bool ContextMatches(const PreparedView &v,const GameModeConfig &c) { uint8_t digest[32];return v.valid && ContextDigest(c,digest) && !std::memcmp(digest,v.body+28,32) &&
-    (v.engine_abi != kRoutedAbi || RoutedAdmission(v,&c)); }
+    (v.engine_abi != kRoutedAbi || RoutedAdmission(v,&c)) &&
+    (v.engine_abi != kBundleAbi || BundleContext(v,c)); }
 const PayloadLease *Lease(const UltimateProfile &p) { return p.native_payload.funcs.encode==Encode?static_cast<const PayloadLease *>(p.native_payload.arg):nullptr; }
 void Bind(UltimateProfile &p,PayloadLease &l) { p.native_payload.funcs.encode=Encode;p.native_payload.arg=&l; }
 bool BindOwned(UltimateProfile &p,const OwnedProgram &o,PayloadLease &l) {
