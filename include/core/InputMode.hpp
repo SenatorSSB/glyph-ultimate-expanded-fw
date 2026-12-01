@@ -28,7 +28,8 @@ class InputMode {
     virtual void HandleRemap(const InputState &original_inputs, InputState &remapped_inputs);
 
   private:
-    socd::SocdState _socd_states[10] = {};
+    socd::SocdState _socd_states[4] = {};
+    uint8_t _axis_policies[4] = {};
 };
 
 #endif
