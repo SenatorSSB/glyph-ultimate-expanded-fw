@@ -453,14 +453,25 @@ if(!std::strcmp(argv[1],"historical-classifier-faults")){
 }
 // Snapshot actual activation and copied prepared runtime facts. Metadata is not
 // decoded here; production storage must split it before native activation.
-if(!std::strcmp(argv[1],"native-snapshot")) {
+if(!std::strcmp(argv[1],"native-snapshot") || !std::strcmp(argv[1],"native-requires-migration")) {
  need(argc==5,"native-snapshot NOR ID OUTPUT");
  Config saved=Config_init_default;
  need(persistence.LoadConfigChecked(saved)==Persistence::LoadResult::Loaded,"runtime snapshot Config");
  const auto before=nor;const auto p=programs,e=erases;
  need(profile_store.Begin(saved.ultimate_profile_store_incarnation,saved.ultimate_profile_root_format),"runtime snapshot boot");
  ProfileStore::Status status;
- need(profile_store.Activate(uint32_t(std::stoul(argv[3])),&status)&&status==ProfileStore::Status::Ok,"runtime snapshot activate");
+ const uint32_t id=uint32_t(std::stoul(argv[3]));
+ const GameModeConfig *row=nullptr;
+ for(size_t i=0;i<saved.game_mode_configs_count;++i)
+     if(saved.game_mode_configs[i].ultimate_profile_id==id) { row=&saved.game_mode_configs[i];break; }
+ const UltimateProfile *active=profile_store.Activate(id,&status,row);
+ if(!std::strcmp(argv[1],"native-requires-migration")) {
+     need(row && !active && status==ProfileStore::Status::MigrationRequired &&
+          !profile_store.ActiveId() && !profile_store.ActiveNativeView(),"unsupported runtime activation");
+     need(nor==before && programs==p && erases==e,"unsupported activation byte preservation");
+     no_handles();shutdown();return 0;
+ }
+ need(active && status==ProfileStore::Status::Ok,"runtime snapshot activate");
  const auto *view=profile_store.ActiveNativeView();need(view&&view->valid,"runtime snapshot native view");
  ultimate_native::OwnedProgram copied;
  need(ultimate_native::CopyProgram(*view,copied,1),"actual prepared program copy");

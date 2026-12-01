@@ -2,6 +2,9 @@
 #include "comms/RoutedUsbSession.hpp"
 #include "modes/Ultimate.hpp"
 #include "core/NativeTargetMetrics.hpp"
+#include <chrono>
+#include <iomanip>
+#include <pb_decode.h>
 #include <cstdlib>
 #include <fstream>
 #include <iostream>
@@ -72,7 +75,18 @@ void expect(CommunicationBackend &backend, uint64_t held, uint8_t x, bool a) {
             "digital/analog Left/Right disagreement");
 }
 }
+#include "../ultimate_abi3/benchmark.inc"
+#include "../ultimate_abi3/receiver.inc"
+
 int main(int argc, char **argv) {
+    if (argc == 3 && std::string(argv[1]) == "capture") {
+        capture_gamecube(argv[2]);
+        return 0;
+    }
+    if (argc == 4 && std::string(argv[1]) == "benchmark") {
+        benchmark_profile(argv[2], argv[3]);
+        return 0;
+    }
     require(argc == 3 || argc == 4, "expected Last and NR standalone RF1/LT3 profiles");
     std::ifstream input(argv[1], std::ios::binary);
     const std::vector<uint8_t> wire{std::istreambuf_iterator<char>(input), {}};
@@ -92,7 +106,9 @@ int main(int argc, char **argv) {
     SessionFaultMode mode;
     publish(1);
     mode.SetConfig(row, &profile, &published.view);
-    require(mode.ActiveEngine() == Ultimate::Engine::NativeAbi2, "positive routed dispatch");
+    const auto engine = published.view.engine_abi == ultimate_native::kBundleAbi
+        ? Ultimate::Engine::NativeAbi3 : Ultimate::Engine::NativeAbi2;
+    require(mode.ActiveEngine() == engine, "positive routed dispatch");
     const auto left = button(BTN_LF3), rf = button(BTN_RF1), right = rf | button(BTN_LT3);
     const auto both = left | right;
     InputState gc_in{}, usb_in{};

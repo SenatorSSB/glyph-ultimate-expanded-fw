@@ -27,7 +27,8 @@ extern "C" bool admits(const uint8_t *body, unsigned size, const uint8_t *pairs,
         row.socd_pairs[0].button_dir2 = BTN_LF1;
     }
     ultimate_native::PreparedView view{};
-    if (!ultimate_native::Prepare(body, size, 1, view) || view.engine_abi != 2 ||
+    if (!ultimate_native::Prepare(body, size, 1, view) ||
+        (view.engine_abi != ultimate_native::kRoutedAbi && view.engine_abi != ultimate_native::kBundleAbi) ||
         !ultimate_native::ContextMatches(view, row)) return false;
     std::copy_n(view.body_digest, 32, digest);
     return true;
@@ -112,4 +113,37 @@ extern "C" bool evaluate_sample(const uint8_t *body, unsigned size, uint8_t *his
     *mask = out.buttons;
     std::copy_n(out.analog_axes,6,coords);
     return ok;
+}
+
+#include "core/Sha256.hpp"
+
+// Independent golden wire construction for the minimum standalone program.
+// No target parser/offset metadata or Python compiler bytes inform this encoder.
+extern "C" size_t encode_minimum_abi3(uint8_t *out, size_t capacity) {
+    constexpr size_t length = 104 + 2 + 2*12;
+    if (capacity < length) return 0;
+    std::fill_n(out, length, 0);
+    std::memcpy(out, "GNP5", 4);
+    out[4] = out[6] = 3;
+    out[8] = length;
+    out[16] = 1; // one fixed asset
+    out[17] = 2; // per-stick fallbacks
+    GameModeConfig row{};
+    row.mode_id = MODE_ULTIMATE;
+    if (!ultimate_native::ContextDigest(row, out+28)) return 0;
+    out[104] = out[105] = 128;
+    for (unsigned target = 0; target < 2; ++target) {
+        uint8_t *fallback = out + 106 + 12*target;
+        fallback[0] = target;
+        fallback[1] = 255;
+        fallback[2] = fallback[3] = 255;
+        fallback[9] = 16;
+    }
+    const char domain[] = "Glyph.Native.Program.v3";
+    Sha256 hash;
+    hash.Update(domain, sizeof(domain));
+    hash.Update(out, 60);
+    hash.Update(out+92, length-92);
+    hash.Final(out+60);
+    return length;
 }

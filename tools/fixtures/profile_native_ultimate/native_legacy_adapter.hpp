@@ -51,7 +51,14 @@ class NativeActual {
            !ultimate_native::BindOwned(profile,owned,owned_lease))std::abort();
         lease.Release();configuration=config;configuration.ultimate_profile_engine=1;
         actual.SetConfig(configuration,&profile,&owned.view);
-        if(actual.ActiveEngine()!=Ultimate::Engine::NativeAbi1)std::abort();
+        if (actual.ActiveEngine() != (configuration.socd_pairs_count ? Ultimate::Engine::NativeUnavailable :
+                                                                    Ultimate::Engine::NativeAbi1)) std::abort();
+    }
+    void CheckPairRefusal(const InputState &in) {
+        OutputState got{}, neutral{}; got.buttons = ~0u;
+        actual.UpdateOutputs(in,got,COMMS_BACKEND_XINPUT);
+        if (actual.ActiveEngine()!=Ultimate::Engine::NativeUnavailable || got.buttons ||
+            std::memcmp(got.analog_axes,neutral.analog_axes,sizeof(got.analog_axes))) std::abort();
     }
     void UpdateOutputs(const InputState &in,OutputState &out,CommunicationBackendId backend) {actual.UpdateOutputs(in,out,backend);}
  private:

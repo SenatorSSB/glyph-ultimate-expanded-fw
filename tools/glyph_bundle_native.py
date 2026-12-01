@@ -344,14 +344,15 @@ def main():
     if args.command == 'decode':
         print(legacy.dump_profile(decode_body(args.body.read_bytes(), legacy.load_json(args.context))), end='')
         return
-    src = legacy.load_json(args.source)
+    authored = args.source.read_bytes()
+    src = legacy.parse_json(authored.decode("utf-8"))
     body = compile_body(src)
     decode_body(body, src['preprocessing'])
     if args.body:
         args.body.write_bytes(body)
     if args.wrapper:
         args.wrapper.write_bytes(wrap(body))
-    print(json.dumps(report(body), indent=2))
+    print(json.dumps(dict(report(body), sourceSha256=hashlib.sha256(authored).hexdigest()), indent=2))
 
 
 if __name__ == '__main__':

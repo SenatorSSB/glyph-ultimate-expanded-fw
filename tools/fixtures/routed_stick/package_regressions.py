@@ -174,8 +174,8 @@ def main():
     old.boot('abi1-boot', nor, False)
     new.boot('abi1-boot', nor, False)
     new.read('abi1-read', nor, disk, 2, 1, abi1)
-    for version in (3, 4):
-        assert new.status(f'status-{version}', nor, version) == 2047
+    reported_bits = [new.status(f'status-{version}', nor, version) for version in (3, 4)]
+    assert reported_bits[0] == reported_bits[1] and reported_bits[0] & 2047 == 2047
     nor, disk, _ = new.execute('abi1-update', nor, request(abi1, 104, 2, 1), cfg.PROFILE_STORE_OK)
     new.read('updated-abi1', nor, disk, 2, 2, abi1)
     raw_create = cfg.ProfileStoreRequest(protocol_version=2, request_token=105, operation=cfg.PROFILE_STORE_CREATE,
@@ -260,7 +260,7 @@ def main():
             # all unfinished publication states must enter visible recovery.
             terminal = cut_disk == load_namespace(out/'candidate/routed-update/namespace.bin')
             new.boot(f'reboot-cut-{index}', image, not terminal)
-    print(json.dumps(dict(old_abi=1, candidate_abi=2, capability_bits=2047,
+    print(json.dumps(dict(old_abi=1, tested_abi=2, capability_bits=reported_bits[0],
                           update_cut_indices=indices, old_recovery_cuts=recovery_count,
                           old_and_candidate_boot_checks=2*len(indices)+6,
                           hardware_operations=0, status='PASS')))

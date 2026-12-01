@@ -51,8 +51,13 @@ static void character_menu_policy() {
  const CommunicationBackendId routes[]={COMMS_BACKEND_XINPUT,COMMS_BACKEND_GAMECUBE,COMMS_BACKEND_NINTENDO_SWITCH,COMMS_BACKEND_DINPUT};
  config.communication_backend_configs_count=4;
  for(size_t i=0;i<4;++i){config.communication_backend_configs[i].backend_id=routes[i];config.communication_backend_configs[i].default_mode_config=3;}
- const auto preserved=config;
  profile_selection::Target targets[profile_selection::kMaxTargets]{};
+ for(auto route:routes)
+  check(profile_selection::BuildTargets(config,profile_store,route,targets,profile_selection::kMaxTargets)==0,
+        "pair-bearing native Config is retained only for migration");
+ // Rebind the synthetic selector to an activatable, pair-free native context.
+ native.socd_pairs_count=0;
+ const auto preserved=config;
  auto verify=[&](size_t expected) {
   const auto directory=entries;
   for(auto route:routes) {

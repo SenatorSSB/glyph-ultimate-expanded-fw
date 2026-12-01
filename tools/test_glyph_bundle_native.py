@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Independent source, semantic, structural and artifact checks for native ABI3."""
 import copy
+import hashlib
 import itertools
+import json
+import subprocess
 from pathlib import Path
 import tempfile
 import unittest
@@ -28,6 +31,20 @@ class SourceContract(unittest.TestCase):
             fx.write(path)
             for artifact in path.iterdir():
                 self.assertEqual(artifact.read_bytes(), (FIXTURES/artifact.name).read_bytes(), artifact.name)
+
+    def test_compile_report_binds_original_source_bytes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'source.json'
+            source = (FIXTURES/'fixed.json').read_text()
+            observed = []
+            for name in ('LockPoint', 'FixedButton'):
+                data = source.replace('LockPoint', name).encode()
+                path.write_bytes(data)
+                result = json.loads(subprocess.check_output([sys.executable, abi.__file__, 'compile', path]))
+                self.assertEqual(result['sourceSha256'], hashlib.sha256(data).hexdigest())
+                observed.append(result)
+            self.assertNotEqual(observed[0]['sourceSha256'], observed[1]['sourceSha256'])
+            self.assertEqual(observed[0]['bodySha256'], observed[1]['bodySha256'])
 
     def test_structural_corpus(self):
         ctx = fx.base()['preprocessing']
@@ -138,6 +155,10 @@ class SourceContract(unittest.TestCase):
 
     def test_fixed_coordinate_preserves_history(self):
         p = fx.fixtures()['fixed']
+        held = [s.split() for s in fx.examples()['fixed'][:5]]
+        observed = trace(p, held)
+        self.assertEqual([(v['ls'], v['digital']) for v in observed],
+                         [([28,128],0), ([228,128],0), ([213,71],2), ([228,128],0), ([28,128],0)])
         frames = trace(p,[s.split() for s in ('RF1 LT3','RF1 LT3 LF3','RF1 LT3 LF3 RF4','RF1 LT3 RF4','RF1 LT3')])
         self.assertEqual([f['ls'] for f in frames],[[228,128],[28,128],[213,71],[213,71],[228,128]])
         self.assertEqual([f['cardinals'] for f in frames],[2,1,1,2,2])

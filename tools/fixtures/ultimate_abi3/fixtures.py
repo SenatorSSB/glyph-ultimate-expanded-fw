@@ -212,7 +212,8 @@ def examples():
                '','LF3 RF2 LT3','LF3 RF1 LT3','LF3'],
         'sparse':['LF1 LF5 RT5','LF1 LF5 RT5 RF3','LF3 RT5 RF3','RT5 RF3','LF1 LF3 RT5 RF3',
                   'LF1 RT2 RT5 RF3','LF1 RF1','LF1 LF5 RT5 RF4','LF1 LF5 RT5 RF4 RF1','RF2'],
-        'fixed':['LF3','LF3 RF1 LT3','LF3 RF1 LT3 RF4','LF3 RF1 RF4','LF3 RF1','RF4','']}
+        'fixed':['LF3','LF3 RF1 LT3','LF3 RF1 LT3 RF4','LF3 RF1 LT3','LF3',
+                 'LF3 RF1 LT3 RF4','LF3 RF1 RF4','LF3 RF1','RF4','']}
 
 
 def write(output, root=ROOT):

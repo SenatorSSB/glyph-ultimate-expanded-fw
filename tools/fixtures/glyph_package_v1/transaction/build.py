@@ -6,6 +6,7 @@ import argparse,hashlib,json,os,re,subprocess,sys
 def package_admission_sources(repo):
  repo=Path(repo)
  return {repo/'src/modes/UltimateNativeProfile.cpp',repo/'src/modes/UltimateRoutedAdmission.inc',
+         repo/'src/modes/UltimateBundleAdmission.inc',
          repo/'include/modes/UltimateNativeProfile.hpp',repo/'HAL/pico/src/core/ProfileStore.cpp',* (repo/'HAL/pico/src/core').glob('ProfileStore*.inc')}
 
 def verify_build(repo,out):

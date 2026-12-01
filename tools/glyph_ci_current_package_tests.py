@@ -330,6 +330,26 @@ def positive_create(temp, invoke, messages):
     print("Public synthetic CREATE and three actual publication cuts passed with byte-exact read-only restart")
 
 
+def abi3_cross_version(temp, binary):
+    # The frozen ABI2 reader writes the legacy input disk and independently
+    # tests downgrade. Both readers use the same pinned host dependencies.
+    reference = "b188147a37faafc436f78a8760317573416175f4"
+    old = temp / "abi2-source"
+    subprocess.run(["git", "clone", "--shared", "--quiet", "--no-checkout", str(ROOT), str(old)], check=True)
+    subprocess.run(["git", "-C", str(old), "checkout", "--quiet", "--detach", reference], check=True)
+    (old / ".pio").mkdir()
+    (old / ".pio/libdeps").symlink_to(ROOT / ".pio/libdeps", target_is_directory=True)
+    old_build = temp / "abi2-build"
+    command = [sys.executable, str(old/"tools/fixtures/glyph_package_v1/transaction/build.py"),
+               "--repo", str(old), "--out", str(old_build), "--boot-probe"]
+    if os.environ.get("GLYPH_ARDUINOPICO_FRAMEWORK"):
+        command.extend(["--framework", os.environ["GLYPH_ARDUINOPICO_FRAMEWORK"]])
+    subprocess.run(command, check=True)
+    subprocess.run([sys.executable, str(ROOT/"tools/fixtures/ultimate_abi3/store_regressions.py"),
+                    "--old-repo", str(old), "--old-binary", str(old_build/"package-fault-harness"),
+                    "--binary", str(binary), "--out", str(temp/"abi3-transactions")], check=True)
+
+
 def run_package(temp):
     messages = current_messages(temp)
     package, cfg = messages
@@ -376,6 +396,7 @@ def run_package(temp):
         status = decode_status((boot / "status.cobs").read_bytes(), cfg.ProfileStoreResponse)
         assert status.status == cfg.PROFILE_STORE_IO_FAILURE and status.recovery_flags, status
     positive_create(temp, invoke, messages)
+    abi3_cross_version(temp, binary)
     subprocess.run([sys.executable, str(ROOT / "tools/fixtures/glyph_authoring_metadata/regressions.py"),
                     "--binary", str(binary), "--out", str(temp / "authoring-metadata")], check=True)
     print("Current package wire, historical Config fault injection, startup/STATUS and intact LittleFS recovery passed")

@@ -1,6 +1,8 @@
 """Compile candidate sources against the current generated schema and independent host oracles."""
 import json
 import shutil
+import subprocess
+import struct
 import sys
 from unittest.mock import patch
 import tempfile
@@ -21,7 +23,8 @@ def current_native(temp, default_abi):
     fixture, _ = codec.encode_artifact_payload(make_v3_artifact(), pb, json_format)
     exe, negative, flags, objects = native.compile_runner(temp, default_abi)
     expected = native.HOST / "independent_legacy"
-    corpus = [json.loads(row) for row in (expected / "short-expected.jsonl").read_text().splitlines()]
+    layout = "default" if default_abi else "short"
+    corpus = [json.loads(row) for row in (expected / f"{layout}-expected.jsonl").read_text().splitlines()]
     assert corpus, "missing independently recorded native vectors"
     context = pb.GameModeConfig(mode_id=pb.MODE_ULTIMATE)
     for row in corpus:
@@ -41,6 +44,24 @@ def current_native(temp, default_abi):
     print(run([sys.executable, str(ROOT / 'tools/fixtures/routed_stick/legacy_profiles.py'),
                '--runner', str(exe)]))
     return flags, objects
+
+
+def abi3_parser_bounds(temp, flags, objects):
+    fixtures = ROOT / 'tools/fixtures/ultimate_abi3'
+    sys.path.insert(0, str(fixtures))
+    import matrix
+    exe = temp / "abi3-parser-sanitized"
+    run(["c++", "-std=c++17", *flags, "-fsanitize=address,undefined", "-fno-sanitize-recover=all",
+         str(fixtures / "sanitized_parser.cpp"), str(ROOT / "src/modes/UltimateNativeProfile.cpp"),
+         *objects, "-o", str(exe)])
+    maximum = (fixtures / "maximum.gnp5").read_bytes()
+    corpus = [(raw, False) for _, raw in matrix.bad_bodies()]
+    corpus += [(maximum[:i], False) for i in range(len(maximum))]
+    corpus += [(maximum + b'x', False), (maximum, True), ((fixtures / 'minimal.gnp5').read_bytes(), True)]
+    data = b''.join(struct.pack('<HB', len(body), valid) + body for body,valid in corpus)
+    response = subprocess.run([exe], input=data, capture_output=True, check=True)
+    assert not response.stderr and int(response.stdout) == len(corpus)
+    print(f"PASS ABI3 sanitized admission for {len(corpus)} exact-length allocations")
 
 
 def config_boundaries(temp, flags, objects):
@@ -153,7 +174,18 @@ int main() {
 
 def modifiers(temp, short):
     binary = temp / "modifiers"
-    compiled = modifier.compile_host(ROOT, binary, short, temp/"generated")
+    # The historical modifier-capacity harness seeded a generic RF1/RF2 pair.
+    # Custom mode now refuses that pair. Keep the whole-object rejection and
+    # sanitizer checks with the independently expected idle state.
+    harness = temp / "current-modifier-capacity.cpp"
+    source = (ROOT / modifier.HARNESS).read_text().replace(
+        '#include "../../../src/modes/CustomControllerMode.cpp"',
+        '#include ' + json.dumps(str(ROOT / 'src/modes/CustomControllerMode.cpp'))).replace(
+        'check(mode._socd_states[0].was_dir1,"seed prior SOCD state");',
+        'check(!mode._socd_states[0].was_dir1,"custom mode refused RF1/RF2 history");')
+    harness.write_text(source)
+    with patch.object(modifier, "HARNESS", str(harness)):
+        compiled = modifier.compile_host(ROOT, binary, short, temp/"generated")
     assert compiled.returncode == 0, compiled.stderr
     for case in modifier.CASES:
         result = modifier.run(binary, case)
@@ -166,9 +198,18 @@ def keyboard_pipeline(temp):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / name, target)
     expected = json.loads((ROOT / keyboard.FIXTURE).read_text())["observations"]
+    # The keyboard's ordinary key mapping still uses original bits. The
+    # transformed copy receives remaps and can no longer run arbitrary pairs.
+    main = temp / keyboard.HOST / "main.cpp"
+    main.write_text(main.read_text().replace("mode.transformed == transformed", "mode.transformed == remapped"))
+    for i, observation in enumerate(expected):
+        parts = observation.split(":")
+        if len(parts) == 5:
+            parts[3] = parts[2]
+            expected[i] = ":".join(parts)
     assert keyboard.run_host(temp, sanitize=True) == expected
     assert keyboard.behavioral_negatives(temp) == 5
-    print("Keyboard pipeline, held keys, release and report behavior matched 104 rows; five source mutants rejected")
+    print("Keyboard pipeline, refused generic pairs, held keys and releases matched 104 rows; five source mutants rejected")
 
 
 def current_usb_menu(tmp):
@@ -183,7 +224,7 @@ struct UltimateProfile {};
 struct ProfileStore {
     static constexpr unsigned kCompactConfigFormat = 1;
     enum class Status { Ok, RecoveredPrevious };
-    const UltimateProfile* Activate(unsigned, Status *status) { *status = Status::Ok; return nullptr; }
+    const UltimateProfile* Activate(unsigned, Status *status, const struct GameModeConfig *) { *status = Status::Ok; return nullptr; }
     std::nullptr_t ActiveNativeView() { return nullptr; }
 };
 inline ProfileStore profile_store;
@@ -193,10 +234,21 @@ struct GameModeConfig {
     UltimateProfile ultimate_profiles[1]{};''').replace('class StubMode : public ControllerMode {','''class StubMode : public ControllerMode {
   public:
     void SetConfig(GameModeConfig& row, const UltimateProfile*, std::nullptr_t = nullptr) { InputMode::SetConfig(row); }''')
+    # The selector fixture supplies zero pair records. Compile the actual
+    # axis-owner selector used by the current SetConfig body with its small
+    # source-known input vocabulary and bounded storage.
+    text = text.replace("struct UltimateProfile {};", """
+enum Button { BTN_LF1=1, BTN_LF2=2, BTN_LF3=3, BTN_RF4=20, BTN_LT1=33,
+              BTN_RT2=42, BTN_RT3=43, BTN_RT4=44, BTN_RT5=45 };
+struct SocdPair { Button button_dir1, button_dir2; uint8_t socd_type; };
+struct UltimateProfile {};""")
+    text = text.replace("unsigned ultimate_profile_id = 0,", "size_t socd_pairs_count = 0; SocdPair socd_pairs[10]{}; unsigned ultimate_profile_id = 0,")
+    text = text.replace("GameModeConfig *_config", "uint8_t _axis_policies[4]{}, _socd_states[4]{}; GameModeConfig *_config")
     stubs.write_text(text)
     main = tmp / usb_menu.HOST / 'main.cpp'
     text = main.read_text().replace('CHECK(current_mode_index == SIZE_MAX);','CHECK(current_mode_index == static_cast<size_t>(&row - config.game_mode_configs));')
-    main.write_text(text)
+    axis_owner = (root / usb_menu.INPUT_MODE).read_text().split("namespace {", 1)[1].split("} // namespace", 1)[0]
+    main.write_text(text.replace('#include "production_methods.inc"', 'namespace {'+axis_owner+'}\n#include "production_methods.inc"'))
     expected = json.loads((root/usb_menu.FIXTURE).read_text())['expected_host_output']
     for mode in ('default-enum', 'short-enum'):
         with patch.object(usb_menu, "ROOT", tmp):
@@ -207,12 +259,21 @@ struct GameModeConfig {
 
 
 def main():
+    for check in ('tools/test_glyph_bundle_native.py',
+                  'tools/fixtures/ultimate_abi3/target_checks.py',
+                  'tools/fixtures/ultimate_abi3/check_receiver.py'):
+        print(run([sys.executable, str(ROOT / check)]))
     print(run([sys.executable, str(ROOT / 'tools/test_glyph_routed_native.py'), '-v']))
     print(run([sys.executable, str(ROOT / 'tools/fixtures/routed_stick/run_stream.py')]))
     for default_abi in (False, True):
         with tempfile.TemporaryDirectory(prefix="glyph-firmware-regressions-") as directory:
             temp = Path(directory)
             flags, objects = current_native(temp, default_abi)
+            legacy_axis = temp / "legacy-axis-policy"
+            run(["c++", "-std=c++17", *flags, str(ROOT / "tools/fixtures/ultimate_abi3/legacy_axis_test.cpp"),
+                 str(ROOT / "src/core/InputMode.cpp"), str(ROOT / "src/core/socd.cpp"), "-o", str(legacy_axis)])
+            run([str(legacy_axis)])
+            abi3_parser_bounds(temp, flags, objects)
             config_boundaries(temp, flags, objects)
             modifiers(temp, not default_abi)
             chord_capacity(temp, flags)

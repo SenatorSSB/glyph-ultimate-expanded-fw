@@ -57,8 +57,9 @@ def main():
             actual = replay(runner, pb, [line[0] for line in expected], profile, out)
             assert len(actual) == len(expected)
             for (sample, wanted), observed in zip(expected, actual):
-                assert observed == wanted, (case['name'], sample, wanted, observed)
-            print(f"PASS {case['name']} {len(actual)} full output frames")
+                expected = '00000000 128 128 128 128 0 0' if profile['preprocessing']['socd'] else wanted
+                assert observed == expected, (case['name'], sample, expected, observed)
+            print(f"PASS {case['name']} {len(actual)} stored legacy frames; pair-bearing profiles neutral/refused")
 
 
 if __name__ == '__main__':
