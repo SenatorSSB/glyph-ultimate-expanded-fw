@@ -1,6 +1,6 @@
 {
   "schema": "glyph_public_package_baseline.v1",
-  "accepted_source_contract": "GLYPH_ROUTED_STICK_SOCD_ABI2_CANDIDATE",
+  "accepted_source_contract": "GLYPH_ULTIMATE_CONTRIBUTION_ABI3_CANDIDATE",
   "protected_prefixes": [
     "HAL/",
     "include/",
@@ -448,7 +448,7 @@
     {
       "path": "HAL/pico/src/core/ProfileStore.cpp",
       "git_mode": "100644",
-      "sha256": "32d31c86514340645696b92c91c4326b99bf27c1e076ffc35eda53da1e70b7eb"
+      "sha256": "f6bb8820c057a237d4a39e756e964283cdb551e3023aa547b5723cfa2097c086"
     },
     {
       "path": "HAL/pico/src/core/ProfileStoreLifecycle.inc",
@@ -803,7 +803,7 @@
     {
       "path": "include/core/InputMode.hpp",
       "git_mode": "100644",
-      "sha256": "e9f2f2912cc2c2b6cba3472bb8a0c1f8b50a4241764d89c9666b3168c0f83b5b"
+      "sha256": "e330e0647633792fcd7e696b13e4b1a0d4cad22a832ba2cb1a207625a8a5b7d0"
     },
     {
       "path": "include/core/InputSource.hpp",
@@ -833,7 +833,7 @@
     {
       "path": "include/core/PackageRequestWire.hpp",
       "git_mode": "100644",
-      "sha256": "0c2857679b4e96370f77aca81bc1f2e6b0f398153dbc10edd7969e717340bd15"
+      "sha256": "57531c6c086ee711817485958517cf5e1566480eb0cd6275832ff4c488223fc3"
     },
     {
       "path": "include/core/PackageStorageFence.hpp",
@@ -853,7 +853,7 @@
     {
       "path": "include/core/ProfileStore.hpp",
       "git_mode": "100644",
-      "sha256": "a3796ad7f72191cdf4b5274a725200111f125d38cea07bae697439d3c093ebd0"
+      "sha256": "d4f6afa7aa39eda6b0ce93a7b9fdb6cecc23c8ff932c3d84fef981ec391d6df2"
     },
     {
       "path": "include/core/ProfileStoreAtomicCommit.hpp",
@@ -1093,7 +1093,7 @@
     {
       "path": "include/modes/Ultimate.hpp",
       "git_mode": "100644",
-      "sha256": "7a8ffdb0afe35ae7b6d0ada767bcead496aa8fac286d653fc27c94ecc8276ef6"
+      "sha256": "7e8c3c975565c40dea9b476cff49ae03f1accbb40f500d215308a1e08fdb6710"
     },
     {
       "path": "include/modes/UltimateNativeEvaluator.hpp",
@@ -1103,7 +1103,7 @@
     {
       "path": "include/modes/UltimateNativeProfile.hpp",
       "git_mode": "100644",
-      "sha256": "6465c1fe5a6a2490b32d5f537a1cc41ec1cf60d1be9284401393d3c0780245fb"
+      "sha256": "7f59902ca4f057e2acec3efd6c31e6c71b3ca633e3208e410cb6b72736681b5f"
     },
     {
       "path": "include/modes/UltimateProfileConfig.hpp",
@@ -1418,7 +1418,7 @@
     {
       "path": "src/core/InputMode.cpp",
       "git_mode": "100644",
-      "sha256": "080bcc65bb83b1b896a2b4efa6ea9e9d304071ee30f279fe3386ff2c29cc85c7"
+      "sha256": "db2fccf0d922950a844035e25f6a49366fd54aa62039b63bc97f4e3b603cd1a6"
     },
     {
       "path": "src/core/InputSource.cpp",
@@ -1443,7 +1443,7 @@
     {
       "path": "src/core/ProfileStore_stub.cpp",
       "git_mode": "100644",
-      "sha256": "2c4021af6daf08d2f2dc312aa192e1c88524ac0a9f85fcaff837d78c4b0bea3f"
+      "sha256": "6efe2e9ed92631d3986522f9ce9a0e39fe6c0d3114188c49d22bba7945bc7063"
     },
     {
       "path": "src/core/config_button_validation.cpp",
@@ -1473,12 +1473,12 @@
     {
       "path": "src/core/mode_selection.cpp",
       "git_mode": "100644",
-      "sha256": "f42d2bee17ca5a1027c8451984292d1bd045c455dd3c46601089a561d2b23327"
+      "sha256": "119a32b7f8e3e6f81889710812d66a6e8102d1c31303754fae25a8b9cd0fae0b"
     },
     {
       "path": "src/core/profile_selection.cpp",
       "git_mode": "100644",
-      "sha256": "ea040933181a924e168ac7b92a9af37986df9a7bd27e9fb220edefec6425aa13"
+      "sha256": "12f3175aa0077507cffddf28e824c7a96cea79562e941feb20c4cbb9f4e93b3e"
     },
     {
       "path": "src/core/socd.cpp",
@@ -1548,7 +1548,17 @@
     {
       "path": "src/modes/Ultimate.cpp",
       "git_mode": "100644",
-      "sha256": "ef8fe2e3eece24798bedfbb16b4b3196a122a9377c24634886a198c146c608bc"
+      "sha256": "9d79d340e65e9b335505b7b90599b5f17cd18519b973ac11f08f72cc4af34054"
+    },
+    {
+      "path": "src/modes/UltimateBundleAdmission.inc",
+      "git_mode": "100644",
+      "sha256": "1bc23d643a518870b2b08672936caeed3e7642558442f9e1a36d63db11141dda"
+    },
+    {
+      "path": "src/modes/UltimateBundleEvaluator.inc",
+      "git_mode": "100644",
+      "sha256": "575c944c26c9d7953b0383c78753b80de6468b7a6690c03e9adaf17abda8c1bb"
     },
     {
       "path": "src/modes/UltimateIdentityRuntimeTables.hpp",
@@ -1558,12 +1568,12 @@
     {
       "path": "src/modes/UltimateNativeEvaluator.cpp",
       "git_mode": "100644",
-      "sha256": "70ee594c57229f9eabc14f1bec99fada51d48aea451aa897d30d747a288bf013"
+      "sha256": "a23b084581a10a8a8ef624ef30cc9e4ed0c0f5b0113b4becb4351d84f58faf46"
     },
     {
       "path": "src/modes/UltimateNativeProfile.cpp",
       "git_mode": "100644",
-      "sha256": "b87964ac0f1fb6805d790a19d94258c6a6efd4a73a27e2f0ee7449bdfcb7c7fa"
+      "sha256": "55844babbe6b5be71a3edb5b9bd13d91810dfdf45a18b59b71afd6c69a7c09e3"
     },
     {
       "path": "src/modes/UltimateRoutedAdmission.inc",
@@ -1735,7 +1745,7 @@
     "No hardware acceptance for exported or rebuilt artifacts.",
     "No glyph_nuker source, license, purpose, byte transformation or reproducibility proof.",
     "No requirement for provenance commit objects in a public repository.",
-    "Routed-stick candidate source correspondence is host-only. Hardware acceptance requires a separate owner test."
+    "ABI3 candidate source correspondence is host-only. Hardware acceptance requires a separate owner test."
   ],
   "flashing_guard_existing_declarations": [
     {
@@ -1748,22 +1758,24 @@
   ],
   "implementation_authority": {
     "repository": "SenatorSSB/glyph-ultimate-expanded-fw",
-    "architecture_commit": "219fe6d7a436ff0bedc778f09dc7bf6095c4c67a",
-    "document": "docs/architecture/ROUTED_STICK_SOCD_DESIGN.md",
+    "architecture_commit": "11094f5889a58e158eff48385ce7e1cb1beb9652",
+    "document": "docs/architecture/ULTIMATE_NATIVE_ABI3.md",
     "glyph_base": "b290493d00c708df158915844cc34673681a9bef",
-    "source_commit": "7e65d6c1a0a38a3009a0e57e23dd0b2ab46f2af3",
-    "authority": "Owner-assigned routed-stick candidate work order",
+    "source_commit": "b8160b9fb7d8b41828dc620c4c5caf09a5619993",
+    "authority": "Owner-assigned ABI3 contribution bundle work order",
     "hardware_acceptance": false,
     "publication_scope": "candidate branch only"
   },
   "previous_contract": {
-    "receipt_sha256": "49a79657482698d8eb585de3627e78a83c876b1807d5fe94dcfff559b2c8bd2a",
-    "source_commit": "b290493d00c708df158915844cc34673681a9bef",
+    "receipt_sha256": "e8c011a8c41174f842bc651d7ac55b8c8642bae6806d3bef09143e540ffd386a",
+    "source_commit": "7e65d6c1a0a38a3009a0e57e23dd0b2ab46f2af3",
     "implementation_authority": {
-      "repository": "SenatorSSB/senscope",
-      "architecture_commit": "f772caa106647ea445f96cd15e116efc36d4689b",
-      "document": "docs/project/GLYPH_AUTHORING_METADATA_ARCHITECTURE.md",
-      "glyph_base": "83fdfa763e5504e7ada57bf6f414fb9349590f8f",
+      "repository": "SenatorSSB/glyph-ultimate-expanded-fw",
+      "architecture_commit": "219fe6d7a436ff0bedc778f09dc7bf6095c4c67a",
+      "document": "docs/architecture/ROUTED_STICK_SOCD_DESIGN.md",
+      "glyph_base": "b290493d00c708df158915844cc34673681a9bef",
+      "source_commit": "7e65d6c1a0a38a3009a0e57e23dd0b2ab46f2af3",
+      "authority": "Owner-assigned routed-stick candidate work order",
       "hardware_acceptance": false,
       "publication_scope": "candidate branch only"
     },
@@ -1771,12 +1783,8 @@
       "No hardware acceptance for exported or rebuilt artifacts.",
       "No glyph_nuker source, license, purpose, byte transformation or reproducibility proof.",
       "No requirement for provenance commit objects in a public repository.",
-      "Bounded authoring metadata protocol/persistent-format candidate only; no evaluator or game semantic change, no hardware acceptance or canonical merge.",
-      "Bounded authoring metadata protocol/persistent-format candidate only; no evaluator or game semantic change, no hardware acceptance or canonical merge.",
-      "Bounded authoring metadata protocol/persistent-format candidate only; no evaluator or game semantic change, no hardware acceptance or canonical merge.",
-      "Bounded authoring metadata protocol/persistent-format candidate only; no evaluator or game semantic change, no hardware acceptance or canonical merge.",
-      "Bounded authoring metadata protocol/persistent-format candidate only; no evaluator or game semantic change, no hardware acceptance or canonical merge."
+      "Routed-stick candidate source correspondence is host-only. Hardware acceptance requires a separate owner test."
     ]
   },
-  "receipt_semantic_digest": "9fd34d8591fe7fde7a5ffb39052aaf2d118680b7e09fd491f4be5c27332bfa44"
+  "receipt_semantic_digest": "a4201dac2b6700ceb2ce83c588e0316d763ead461a102b9753ee4bd3914fc457"
 }

@@ -7964,7 +7964,7 @@
       "runtime_config_relevance_signals": [
         "runtime_config_docs"
       ],
-      "sha256": "914a143482238ecece10c27c393a2bd9b87ca0d6b4bd8551881b2107907a7f2b",
+      "sha256": "9f536256c3b601d068e534d74283c279617019f62e68b0f162480cc23b00a80d",
       "static_signals": {
         "agent_framework": false,
         "candidate_generation": false,
@@ -12364,7 +12364,7 @@
       },
       "checker_id": "profile_native_ultimate",
       "defines_main": true,
-      "file_size_bytes": 38371,
+      "file_size_bytes": 38875,
       "hard_coded_branch_like_strings": [
         "design_evidence/maximum-native.body",
         "evidence."
@@ -12374,7 +12374,7 @@
       "imports_glyph_checker_context": false,
       "invokes_git": true,
       "invokes_subprocess": true,
-      "line_count": 434,
+      "line_count": 441,
       "parse_error": null,
       "path": "tools/check_glyph_profile_native_ultimate.py",
       "potential_branch_identity_signals": [
@@ -12432,7 +12432,7 @@
       "runtime_config_relevance_signals": [
         "runtime_config_docs"
       ],
-      "sha256": "02c64b2e5562d23fb0ce97a4ef16d9aa1b76c1e6a7912ad462b197cb65feec1c",
+      "sha256": "c082814c4b80d5210610c59ad92b411623d9d176073100cb67bcbb9f29f77691",
       "static_signals": {
         "agent_framework": false,
         "candidate_generation": false,

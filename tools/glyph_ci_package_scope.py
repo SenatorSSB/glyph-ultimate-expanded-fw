@@ -18,7 +18,7 @@ MAINTENANCE_BRANCH = "codex/ci-productization-20261113"
 
 PUBLIC_BASELINE = "docs/runtime_config/fixtures/public_package_baseline.v1.json"
 # Reviewed extraction digest; updated only with a reviewed contract migration.
-PUBLIC_BASELINE_SHA256 = "e8c011a8c41174f842bc651d7ac55b8c8642bae6806d3bef09143e540ffd386a"
+PUBLIC_BASELINE_SHA256 = "651e844d7ce1886aeef05dafe5e8caf9f472552df7b973de3fab19fda7deed58"
 PROTECTED_PREFIXES = ("HAL/", "include/", "src/", "config/", "schema/", "lib/", "builder_scripts/", "scripts/")
 PROTECTED_FILES = ("platformio.ini",)
 

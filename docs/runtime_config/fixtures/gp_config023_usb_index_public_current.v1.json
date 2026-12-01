@@ -1,6 +1,6 @@
 {
   "schema": "glyph_gp_config023_usb_index_public_current.v1",
-  "source_contract_id": "C023_PUBLIC_CURRENT_ROUTED_STICK_ABI2",
+  "source_contract_id": "C023_PUBLIC_CURRENT_ULTIMATE_ABI3",
   "extraction_provenance": {
     "extraction_commit": "6714aca212ba8dd5bb1c655b344c80f35a582630",
     "source_tree": "de8b8385c6b68425553a94024e710adaabf1a260",
@@ -58,7 +58,7 @@
     },
     {
       "path": "include/core/ProfileStore.hpp",
-      "sha256": "a3796ad7f72191cdf4b5274a725200111f125d38cea07bae697439d3c093ebd0"
+      "sha256": "d4f6afa7aa39eda6b0ce93a7b9fdb6cecc23c8ff932c3d84fef981ec391d6df2"
     },
     {
       "path": "include/core/ProfileStoreStorage.hpp",
@@ -86,7 +86,7 @@
     },
     {
       "path": "include/modes/UltimateNativeProfile.hpp",
-      "sha256": "6465c1fe5a6a2490b32d5f537a1cc41ec1cf60d1be9284401393d3c0780245fb"
+      "sha256": "7f59902ca4f057e2acec3efd6c31e6c71b3ca633e3208e410cb6b72736681b5f"
     },
     {
       "path": "include/modes/UltimateProfileConfig.hpp",
@@ -117,8 +117,12 @@
       "sha256": "dcf45c06ecc57bd7a2fdd669a9102ede467d2bc00ad526fe9f5e206044d4a932"
     },
     {
+      "path": "src/modes/UltimateBundleAdmission.inc",
+      "sha256": "1bc23d643a518870b2b08672936caeed3e7642558442f9e1a36d63db11141dda"
+    },
+    {
       "path": "src/modes/UltimateNativeProfile.cpp",
-      "sha256": "b87964ac0f1fb6805d790a19d94258c6a6efd4a73a27e2f0ee7449bdfcb7c7fa"
+      "sha256": "55844babbe6b5be71a3edb5b9bd13d91810dfdf45a18b59b71afd6c69a7c09e3"
     },
     {
       "path": "src/modes/UltimateRoutedAdmission.inc",
@@ -262,18 +266,19 @@
     "nonclaim": "One-time generated-schema extraction correspondence; no firmware reproducible-build or hardware claim; no current external generator dependency."
   },
   "source_contract_migration": {
-    "authority": "Owner-assigned routed-stick candidate, design 219fe6d7a436ff0bedc778f09dc7bf6095c4c67a",
-    "source_commit": "7e65d6c1a0a38a3009a0e57e23dd0b2ab46f2af3",
+    "authority": "Owner-assigned ABI3 feature candidate",
+    "source_commit": "b8160b9fb7d8b41828dc620c4c5caf09a5619993",
     "hardware_acceptance": "NOT_CLAIMED",
-    "reason": "The host harness now compiles routed native admission alongside ABI1. USB index behavior, production fragments and expected outputs retain their prior identities."
+    "reason": "USB index validation now links ABI3 native admission. Existing decoder cases, production fragments and expected outputs remain byte-exact."
   },
   "previous_contract": {
-    "receipt_semantic_digest": "6a45698953a2857c741681215f68c2fd32e8a83b1909b26b699bfcf342e58c3d",
+    "receipt_semantic_digest": "2ddc73e443da4844d9462fe52066dea03f2fa7b5d837522842c3c42ef0e0d8fb",
     "source_contract_migration": {
-      "authority": "Senscope f772caa106647ea445f96cd15e116efc36d4689b authoring metadata candidate",
-      "reason": "Additive ProfileStore request24/ignored response218-221 and independent backend package/read handlers; USB index semantics and all four production fragment hashes unchanged.",
-      "hardware_acceptance": "NOT_CLAIMED"
+      "authority": "Owner-assigned routed-stick candidate, design 219fe6d7a436ff0bedc778f09dc7bf6095c4c67a",
+      "source_commit": "7e65d6c1a0a38a3009a0e57e23dd0b2ab46f2af3",
+      "hardware_acceptance": "NOT_CLAIMED",
+      "reason": "The host harness now compiles routed native admission alongside ABI1. USB index behavior, production fragments and expected outputs retain their prior identities."
     }
   },
-  "semantic_digest": "2ddc73e443da4844d9462fe52066dea03f2fa7b5d837522842c3c42ef0e0d8fb"
+  "semantic_digest": "361bfacb2514753c68b2963d527c76553111faa676e1a59de7a8ec5deed6cc8a"
 }
