@@ -172,7 +172,12 @@ inline bool Scan(const uint8_t *b, size_t size, Message message, unsigned depth 
             else if (!n) return false; // proto3 bytes/string defaults must be omitted
             else if (r.kind == Kind::String && !Text(part, n)) return false;
             if (message == Message::Envelope && (tag == 25 || tag == 26) && n != 32) return false;
-            if (message == Message::Body && tag == 5 && n < 608) return false;
+            if (message == Message::Body && tag == 5 && n < 608) {
+                // Compact ABI3 omits the ABI1/ABI2 mandatory 28-table bank.
+                // Full native structure and context are checked before publication.
+                static constexpr uint8_t abi3[] = {'G','N','P','5',3,0,3,0};
+                if (n < 104 || std::memcmp(part, abi3, sizeof(abi3))) return false;
+            }
             if (message == Message::Body && tag == 7 && !glyph_authoring::Validate(part,n)) return false;
         }
     }
