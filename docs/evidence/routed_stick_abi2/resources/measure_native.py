@@ -20,6 +20,7 @@ def digest(path):
 
 class Graph:
     def __init__(self, directory):
+        self.directory = directory
         self.functions = load(directory/'functions.json')
         self.vtables = load(directory/'vtables.json')
 
@@ -79,6 +80,22 @@ def measure(g, routed):
     evaluator=g.one('ultimate_native::EvaluateRouted(' if routed else 'ultimate_native::Evaluate(')
     apply = g.one(application) if any(n.startswith(application) for n in g.functions) else evaluator
     virtual={apply:[vtab]}
+    # GCC can inline ABI3 selection into EvaluateRouted alongside the ABI2
+    # arm. Its sole indirect call invokes UpdateDirections on the same mode.
+    if routed and evaluator != apply and g.functions[evaluator]['indirect']:
+        site, = g.functions[evaluator]['indirect']
+        address = site['at'][2:]
+        register = re.fullmatch(r'blx\s+(r[0-7])', site['instruction']).group(1)
+        slot, = [e['offset_from_vptr'] for e in g.vtables['vtable for Ultimate'] if vtab in e['aliases']]
+        asm = (g.directory/'disassembly.txt').read_text()
+        # Verify the exact slot load and absence of an intervening register
+        # write. A changed indirect sequence must receive fresh inspection.
+        pattern = (rf'ldr\s+{register}, \[r[0-7], #{slot}\][^\n]*\n'
+                   rf'(?:[^\n]*\s(?:mov|ldr|str)s?\s+(?!{register}\b)[^\n]*\n){{0,4}}'
+                   rf'{address}:.*blx\s+{register}\b')
+        if not re.search(pattern, asm):
+            raise ValueError('review changed ABI3 UpdateDirections call')
+        virtual[evaluator] = [vtab]
     eval_depth = g.depth(evaluator, virtual)
     backend = 'CommunicationBackend::UpdateOutputs()'
     sources=['NintendoSwitchBackend','XInputBackend','DInputBackend','GamecubeBackend']
@@ -101,6 +118,20 @@ def measure(g, routed):
                 mode_targets.append(item)
             calls={**virtual,front:[*mode_targets[:2],g.slot('InputMode::HandleRemap(')],
                         backend:[front,*mode_targets]}
+            generation = mode_targets[1]
+            if g.functions[generation]['indirect']:
+                site, = g.functions[generation]['indirect']
+                offset, = [e['offset_from_vptr'] for e in g.vtables['vtable for Ultimate']
+                           if mode_targets[0] in e['aliases']]
+                # HasNativeEngine calls UsesRoutedStream. The conditional
+                # devirtualization emits a single indirect fall-through target.
+                addr = site['at'][2:]
+                reg = re.fullmatch(r'blx\s+(r[0-7])', site['instruction']).group(1)
+                asm = (g.directory/'disassembly.txt').read_text()
+                if not re.search(rf'ldr\s+{reg}, \[{reg}, #{offset}\]\n[^\n]*cmp\s+{reg}, [^\n]+\n'
+                                 rf'[^\n]*bne.n\s+{addr} ', asm):
+                    raise ValueError('review changed generation query')
+                calls[generation] = [mode_targets[0]]
             # If the build splits the routed backend's work into a helper, it
             # has the same receiver and mode as the original member function.
             for target in g.functions[backend]['calls']+g.functions[backend]['tail']:

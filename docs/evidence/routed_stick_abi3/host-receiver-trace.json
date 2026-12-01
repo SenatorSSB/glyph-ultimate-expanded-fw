@@ -1,0 +1,404 @@
+{
+  "boundary": "production GamecubeBackend with finite host receiver",
+  "physicalTests": 0,
+  "profiles": {
+    "multi": {
+      "wrapper_sha256": "928dc8018b678f281a1a50f274bf27c1ab86bfe402d3abb326f2a33d038c38c0",
+      "samples": [
+        {
+          "held": [],
+          "gamecube_report_hex": "0080808080800000"
+        },
+        {
+          "held": [
+            "RF1"
+          ],
+          "gamecube_report_hex": "0390a5af1c1c0000"
+        },
+        {
+          "held": [
+            "RF1",
+            "LF1",
+            "RF2"
+          ],
+          "gamecube_report_hex": "039083af801c0000"
+        },
+        {
+          "held": [
+            "RF1",
+            "LF1",
+            "LF2",
+            "RF2",
+            "RF3"
+          ],
+          "gamecube_report_hex": "0390837f80800000"
+        },
+        {
+          "held": [
+            "RF1",
+            "LF2",
+            "RF3"
+          ],
+          "gamecube_report_hex": "0390a57f1c800000"
+        },
+        {
+          "held": [
+            "RF1"
+          ],
+          "gamecube_report_hex": "0390a5af1c1c0000"
+        },
+        {
+          "held": [],
+          "gamecube_report_hex": "0080808080800000"
+        }
+      ]
+    },
+    "last": {
+      "wrapper_sha256": "5db69f7f0a316b7477dc2631f6190d2606be785c5de84deb8c8cb63d9da3d68f",
+      "samples": [
+        {
+          "held": [],
+          "gamecube_report_hex": "0080808080800000"
+        },
+        {
+          "held": [
+            "LF3"
+          ],
+          "gamecube_report_hex": "00801c8080800000"
+        },
+        {
+          "held": [
+            "LF3",
+            "RF1"
+          ],
+          "gamecube_report_hex": "01801c8080800000"
+        },
+        {
+          "held": [
+            "LF3",
+            "RF1",
+            "LT3"
+          ],
+          "gamecube_report_hex": "0080e48080800000"
+        },
+        {
+          "held": [
+            "LF3",
+            "RF1"
+          ],
+          "gamecube_report_hex": "01801c8080800000"
+        },
+        {
+          "held": [
+            "RF1",
+            "LT3"
+          ],
+          "gamecube_report_hex": "0080e48080800000"
+        },
+        {
+          "held": [
+            "LF3",
+            "RF1",
+            "LT3"
+          ],
+          "gamecube_report_hex": "00801c8080800000"
+        },
+        {
+          "held": [
+            "LF3",
+            "RF1",
+            "RF2",
+            "LT3"
+          ],
+          "gamecube_report_hex": "00801c8080800000"
+        },
+        {
+          "held": [
+            "LF3",
+            "RF2",
+            "LT3"
+          ],
+          "gamecube_report_hex": "00801c8080800000"
+        },
+        {
+          "held": [
+            "RF2",
+            "LT3"
+          ],
+          "gamecube_report_hex": "0080e48080800000"
+        },
+        {
+          "held": [],
+          "gamecube_report_hex": "0080808080800000"
+        },
+        {
+          "held": [
+            "LF3",
+            "RF1",
+            "LT3"
+          ],
+          "gamecube_report_hex": "0080808080800000"
+        },
+        {
+          "held": [
+            "LF3",
+            "RF2",
+            "LT3"
+          ],
+          "gamecube_report_hex": "0080808080800000"
+        },
+        {
+          "held": [
+            "RF2",
+            "LT3"
+          ],
+          "gamecube_report_hex": "0080e48080800000"
+        }
+      ]
+    },
+    "nr": {
+      "wrapper_sha256": "b3727d73f3ced4a09c4322a395bad8dfc2ce247c04cc982f1335dc6ba710cc99",
+      "samples": [
+        {
+          "held": [
+            "RF1",
+            "LT3"
+          ],
+          "gamecube_report_hex": "0080e48080800000"
+        },
+        {
+          "held": [
+            "RF1",
+            "LF3",
+            "LT3"
+          ],
+          "gamecube_report_hex": "00801c8080800000"
+        },
+        {
+          "held": [
+            "RF1",
+            "LT3"
+          ],
+          "gamecube_report_hex": "0080808080800000"
+        },
+        {
+          "held": [
+            "RF1",
+            "RF2",
+            "LT3"
+          ],
+          "gamecube_report_hex": "0080808080800000"
+        },
+        {
+          "held": [
+            "RF2",
+            "LT3"
+          ],
+          "gamecube_report_hex": "0080808080800000"
+        },
+        {
+          "held": [
+            "RF2"
+          ],
+          "gamecube_report_hex": "0080808080800000"
+        },
+        {
+          "held": [
+            "RF2",
+            "LT3"
+          ],
+          "gamecube_report_hex": "0080e48080800000"
+        },
+        {
+          "held": [],
+          "gamecube_report_hex": "0080808080800000"
+        },
+        {
+          "held": [
+            "LF3",
+            "RF2",
+            "LT3"
+          ],
+          "gamecube_report_hex": "0080808080800000"
+        },
+        {
+          "held": [
+            "LF3",
+            "RF1",
+            "LT3"
+          ],
+          "gamecube_report_hex": "0080808080800000"
+        },
+        {
+          "held": [
+            "LF3"
+          ],
+          "gamecube_report_hex": "00801c8080800000"
+        }
+      ]
+    },
+    "sparse": {
+      "wrapper_sha256": "4cfa9f780c0aaa4506a46d2f60825449c46f5faa3f56f9e74053f41c2c564b61",
+      "samples": [
+        {
+          "held": [
+            "LF1",
+            "LF5",
+            "RT5"
+          ],
+          "gamecube_report_hex": "0080e41c80e40000"
+        },
+        {
+          "held": [
+            "LF1",
+            "LF5",
+            "RT5",
+            "RF3"
+          ],
+          "gamecube_report_hex": "0080e41ca1a50000"
+        },
+        {
+          "held": [
+            "LF3",
+            "RT5",
+            "RF3"
+          ],
+          "gamecube_report_hex": "00801c805fa50000"
+        },
+        {
+          "held": [
+            "RT5",
+            "RF3"
+          ],
+          "gamecube_report_hex": "0080808080a50000"
+        },
+        {
+          "held": [
+            "LF1",
+            "LF3",
+            "RT5",
+            "RF3"
+          ],
+          "gamecube_report_hex": "0080808080a50000"
+        },
+        {
+          "held": [
+            "LF1",
+            "RT2",
+            "RT5",
+            "RF3"
+          ],
+          "gamecube_report_hex": "0080e480a1800000"
+        },
+        {
+          "held": [
+            "LF1",
+            "RF1"
+          ],
+          "gamecube_report_hex": "0080a57f80800000"
+        },
+        {
+          "held": [
+            "LF1",
+            "LF5",
+            "RT5",
+            "RF4"
+          ],
+          "gamecube_report_hex": "0080a55ea1a50000"
+        },
+        {
+          "held": [
+            "LF1",
+            "LF5",
+            "RT5",
+            "RF4",
+            "RF1"
+          ],
+          "gamecube_report_hex": "0080a15ba1a50000"
+        },
+        {
+          "held": [
+            "RF2"
+          ],
+          "gamecube_report_hex": "0080808080800000"
+        }
+      ]
+    },
+    "fixed": {
+      "wrapper_sha256": "5ef974bdf68a75057da4df7a75c158bba8cabf056712d26f78b5220e5d704406",
+      "samples": [
+        {
+          "held": [
+            "LF3"
+          ],
+          "gamecube_report_hex": "00801c8080800000"
+        },
+        {
+          "held": [
+            "LF3",
+            "RF1",
+            "LT3"
+          ],
+          "gamecube_report_hex": "0080e48080800000"
+        },
+        {
+          "held": [
+            "LF3",
+            "RF1",
+            "LT3",
+            "RF4"
+          ],
+          "gamecube_report_hex": "0280d54780800000"
+        },
+        {
+          "held": [
+            "LF3",
+            "RF1",
+            "LT3"
+          ],
+          "gamecube_report_hex": "0080e48080800000"
+        },
+        {
+          "held": [
+            "LF3"
+          ],
+          "gamecube_report_hex": "00801c8080800000"
+        },
+        {
+          "held": [
+            "LF3",
+            "RF1",
+            "LT3",
+            "RF4"
+          ],
+          "gamecube_report_hex": "0280d54780800000"
+        },
+        {
+          "held": [
+            "LF3",
+            "RF1",
+            "RF4"
+          ],
+          "gamecube_report_hex": "0380d54780800000"
+        },
+        {
+          "held": [
+            "LF3",
+            "RF1"
+          ],
+          "gamecube_report_hex": "01801c8080800000"
+        },
+        {
+          "held": [
+            "RF4"
+          ],
+          "gamecube_report_hex": "0280d54780800000"
+        },
+        {
+          "held": [],
+          "gamecube_report_hex": "0080808080800000"
+        }
+      ]
+    }
+  }
+}

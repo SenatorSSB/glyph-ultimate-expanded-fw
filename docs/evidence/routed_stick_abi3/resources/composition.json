@@ -1,0 +1,1432 @@
+{
+  "accepted": {
+    "gameplay": {
+      "NintendoSwitchBackend": {
+        "upper": 984,
+        "components": [
+          [
+            "main",
+            48
+          ],
+          [
+            "loop",
+            32
+          ],
+          [
+            "NintendoSwitchBackend::SendReport()",
+            32
+          ],
+          [
+            "CommunicationBackend::UpdateOutputs()",
+            24
+          ],
+          [
+            "ControllerMode::UpdateOutputs(_InputState const&, _OutputState&, _CommunicationBackendId)",
+            112
+          ],
+          [
+            "Ultimate::UpdatePreprocessedOutputs(ResolvedInputContext const&, _OutputState&, _CommunicationBackendId)",
+            16
+          ],
+          [
+            "ultimate_native::Evaluate(ultimate_native::PreparedView const&, ResolvedInputContext const&, ControllerMode&, _OutputState&)",
+            232
+          ],
+          [
+            "ultimate_native::(anonymous namespace)::Conditions(unsigned char, unsigned char, ResolvedInputContext const&, ultimate_native::FrameState&)",
+            72
+          ],
+          [
+            "ultimate_native::(anonymous namespace)::Value(unsigned short, ResolvedInputContext const&, ultimate_native::FrameState const&) [clone .part.0]",
+            8
+          ],
+          [
+            "physical IRQ (inclusive upper)",
+            408
+          ]
+        ]
+      },
+      "XInputBackend": {
+        "upper": 976,
+        "components": [
+          [
+            "main",
+            48
+          ],
+          [
+            "loop",
+            32
+          ],
+          [
+            "XInputBackend::SendReport()",
+            24
+          ],
+          [
+            "CommunicationBackend::UpdateOutputs()",
+            24
+          ],
+          [
+            "ControllerMode::UpdateOutputs(_InputState const&, _OutputState&, _CommunicationBackendId)",
+            112
+          ],
+          [
+            "Ultimate::UpdatePreprocessedOutputs(ResolvedInputContext const&, _OutputState&, _CommunicationBackendId)",
+            16
+          ],
+          [
+            "ultimate_native::Evaluate(ultimate_native::PreparedView const&, ResolvedInputContext const&, ControllerMode&, _OutputState&)",
+            232
+          ],
+          [
+            "ultimate_native::(anonymous namespace)::Conditions(unsigned char, unsigned char, ResolvedInputContext const&, ultimate_native::FrameState&)",
+            72
+          ],
+          [
+            "ultimate_native::(anonymous namespace)::Value(unsigned short, ResolvedInputContext const&, ultimate_native::FrameState const&) [clone .part.0]",
+            8
+          ],
+          [
+            "physical IRQ (inclusive upper)",
+            408
+          ]
+        ]
+      },
+      "DInputBackend": {
+        "upper": 976,
+        "components": [
+          [
+            "main",
+            48
+          ],
+          [
+            "loop",
+            32
+          ],
+          [
+            "DInputBackend::SendReport()",
+            24
+          ],
+          [
+            "CommunicationBackend::UpdateOutputs()",
+            24
+          ],
+          [
+            "ControllerMode::UpdateOutputs(_InputState const&, _OutputState&, _CommunicationBackendId)",
+            112
+          ],
+          [
+            "Ultimate::UpdatePreprocessedOutputs(ResolvedInputContext const&, _OutputState&, _CommunicationBackendId)",
+            16
+          ],
+          [
+            "ultimate_native::Evaluate(ultimate_native::PreparedView const&, ResolvedInputContext const&, ControllerMode&, _OutputState&)",
+            232
+          ],
+          [
+            "ultimate_native::(anonymous namespace)::Conditions(unsigned char, unsigned char, ResolvedInputContext const&, ultimate_native::FrameState&)",
+            72
+          ],
+          [
+            "ultimate_native::(anonymous namespace)::Value(unsigned short, ResolvedInputContext const&, ultimate_native::FrameState const&) [clone .part.0]",
+            8
+          ],
+          [
+            "physical IRQ (inclusive upper)",
+            408
+          ]
+        ]
+      },
+      "GamecubeBackend": {
+        "upper": 976,
+        "components": [
+          [
+            "main",
+            48
+          ],
+          [
+            "loop",
+            32
+          ],
+          [
+            "GamecubeBackend::SendReport()",
+            24
+          ],
+          [
+            "CommunicationBackend::UpdateOutputs()",
+            24
+          ],
+          [
+            "ControllerMode::UpdateOutputs(_InputState const&, _OutputState&, _CommunicationBackendId)",
+            112
+          ],
+          [
+            "Ultimate::UpdatePreprocessedOutputs(ResolvedInputContext const&, _OutputState&, _CommunicationBackendId)",
+            16
+          ],
+          [
+            "ultimate_native::Evaluate(ultimate_native::PreparedView const&, ResolvedInputContext const&, ControllerMode&, _OutputState&)",
+            232
+          ],
+          [
+            "ultimate_native::(anonymous namespace)::Conditions(unsigned char, unsigned char, ResolvedInputContext const&, ultimate_native::FrameState&)",
+            72
+          ],
+          [
+            "ultimate_native::(anonymous namespace)::Value(unsigned short, ResolvedInputContext const&, ultimate_native::FrameState const&) [clone .part.0]",
+            8
+          ],
+          [
+            "physical IRQ (inclusive upper)",
+            408
+          ]
+        ]
+      }
+    },
+    "evaluate_subtree": [
+      [
+        "ultimate_native::Evaluate(ultimate_native::PreparedView const&, ResolvedInputContext const&, ControllerMode&, _OutputState&)",
+        232
+      ],
+      [
+        "ultimate_native::(anonymous namespace)::Conditions(unsigned char, unsigned char, ResolvedInputContext const&, ultimate_native::FrameState&)",
+        72
+      ],
+      [
+        "ultimate_native::(anonymous namespace)::Value(unsigned short, ResolvedInputContext const&, ultimate_native::FrameState const&) [clone .part.0]",
+        8
+      ]
+    ],
+    "ultimate_native::ValidProfile(": [
+      [
+        "ultimate_native::ValidProfile(_UltimateProfile const&)",
+        24
+      ],
+      [
+        "ultimate_native::(anonymous namespace)::BodyDigest(unsigned char const*, unsigned int, unsigned char*)",
+        192
+      ],
+      [
+        "__wrap___aeabi_memcpy",
+        12
+      ]
+    ],
+    "ultimate_native::ContextMatches(": [
+      [
+        "ultimate_native::ContextMatches(ultimate_native::PreparedView const&, _GameModeConfig const&)",
+        40
+      ],
+      [
+        "ultimate_native::ContextDigest(_GameModeConfig const&, unsigned char*)",
+        216
+      ],
+      [
+        "Sha256::Final(unsigned char*)",
+        216
+      ],
+      [
+        "__wrap___aeabi_memcpy",
+        12
+      ]
+    ],
+    "ultimate_native::PreserveProfile(": [
+      [
+        "ultimate_native::PreserveProfile(_UltimateProfile&)",
+        40
+      ],
+      [
+        "ultimate_native::(anonymous namespace)::BodyDigest(unsigned char const*, unsigned int, unsigned char*)",
+        192
+      ],
+      [
+        "__wrap___aeabi_memcpy",
+        12
+      ]
+    ]
+  },
+  "candidate": {
+    "gameplay": {
+      "NintendoSwitchBackend": {
+        "upper": 1072,
+        "components": [
+          [
+            "main",
+            48
+          ],
+          [
+            "loop",
+            32
+          ],
+          [
+            "NintendoSwitchBackend::SendReport()",
+            32
+          ],
+          [
+            "CommunicationBackend::UpdateOutputs()",
+            40
+          ],
+          [
+            "CommunicationBackend::UpdateAttachedRoutedOutputs(InputMode*)",
+            72
+          ],
+          [
+            "Ultimate::UpdateRoutedOutputs(_InputState const&, _OutputState&, RoutedGameplayStream&)",
+            80
+          ],
+          [
+            "ultimate_native::EvaluateRouted(ultimate_native::PreparedView const&, ResolvedInputContext const&, ControllerMode&, _OutputState&, ultimate_routed::AxisState (&) [4])",
+            184
+          ],
+          [
+            "ultimate_native::(anonymous namespace)::ApplyOutputs(ultimate_native::PreparedView const&, ResolvedInputContext const&, ControllerMode&, _OutputState&, ultimate_native::FrameState&)",
+            104
+          ],
+          [
+            "ControllerMode::UpdateDirections(bool, bool, bool, bool, bool, bool, bool, bool, unsigned char, unsigned char, unsigned char, _OutputState&)",
+            64
+          ],
+          [
+            "__wrap_memset",
+            8
+          ],
+          [
+            "physical IRQ (inclusive upper)",
+            408
+          ]
+        ]
+      },
+      "XInputBackend": {
+        "upper": 1064,
+        "components": [
+          [
+            "main",
+            48
+          ],
+          [
+            "loop",
+            32
+          ],
+          [
+            "XInputBackend::SendReport()",
+            24
+          ],
+          [
+            "CommunicationBackend::UpdateOutputs()",
+            40
+          ],
+          [
+            "CommunicationBackend::UpdateAttachedRoutedOutputs(InputMode*)",
+            72
+          ],
+          [
+            "Ultimate::UpdateRoutedOutputs(_InputState const&, _OutputState&, RoutedGameplayStream&)",
+            80
+          ],
+          [
+            "ultimate_native::EvaluateRouted(ultimate_native::PreparedView const&, ResolvedInputContext const&, ControllerMode&, _OutputState&, ultimate_routed::AxisState (&) [4])",
+            184
+          ],
+          [
+            "ultimate_native::(anonymous namespace)::ApplyOutputs(ultimate_native::PreparedView const&, ResolvedInputContext const&, ControllerMode&, _OutputState&, ultimate_native::FrameState&)",
+            104
+          ],
+          [
+            "ControllerMode::UpdateDirections(bool, bool, bool, bool, bool, bool, bool, bool, unsigned char, unsigned char, unsigned char, _OutputState&)",
+            64
+          ],
+          [
+            "__wrap_memset",
+            8
+          ],
+          [
+            "physical IRQ (inclusive upper)",
+            408
+          ]
+        ]
+      },
+      "DInputBackend": {
+        "upper": 1064,
+        "components": [
+          [
+            "main",
+            48
+          ],
+          [
+            "loop",
+            32
+          ],
+          [
+            "DInputBackend::SendReport()",
+            24
+          ],
+          [
+            "CommunicationBackend::UpdateOutputs()",
+            40
+          ],
+          [
+            "CommunicationBackend::UpdateAttachedRoutedOutputs(InputMode*)",
+            72
+          ],
+          [
+            "Ultimate::UpdateRoutedOutputs(_InputState const&, _OutputState&, RoutedGameplayStream&)",
+            80
+          ],
+          [
+            "ultimate_native::EvaluateRouted(ultimate_native::PreparedView const&, ResolvedInputContext const&, ControllerMode&, _OutputState&, ultimate_routed::AxisState (&) [4])",
+            184
+          ],
+          [
+            "ultimate_native::(anonymous namespace)::ApplyOutputs(ultimate_native::PreparedView const&, ResolvedInputContext const&, ControllerMode&, _OutputState&, ultimate_native::FrameState&)",
+            104
+          ],
+          [
+            "ControllerMode::UpdateDirections(bool, bool, bool, bool, bool, bool, bool, bool, unsigned char, unsigned char, unsigned char, _OutputState&)",
+            64
+          ],
+          [
+            "__wrap_memset",
+            8
+          ],
+          [
+            "physical IRQ (inclusive upper)",
+            408
+          ]
+        ]
+      },
+      "GamecubeBackend": {
+        "upper": 1064,
+        "components": [
+          [
+            "main",
+            48
+          ],
+          [
+            "loop",
+            32
+          ],
+          [
+            "GamecubeBackend::SendReport()",
+            24
+          ],
+          [
+            "CommunicationBackend::UpdateOutputs()",
+            40
+          ],
+          [
+            "CommunicationBackend::UpdateAttachedRoutedOutputs(InputMode*)",
+            72
+          ],
+          [
+            "Ultimate::UpdateRoutedOutputs(_InputState const&, _OutputState&, RoutedGameplayStream&)",
+            80
+          ],
+          [
+            "ultimate_native::EvaluateRouted(ultimate_native::PreparedView const&, ResolvedInputContext const&, ControllerMode&, _OutputState&, ultimate_routed::AxisState (&) [4])",
+            184
+          ],
+          [
+            "ultimate_native::(anonymous namespace)::ApplyOutputs(ultimate_native::PreparedView const&, ResolvedInputContext const&, ControllerMode&, _OutputState&, ultimate_native::FrameState&)",
+            104
+          ],
+          [
+            "ControllerMode::UpdateDirections(bool, bool, bool, bool, bool, bool, bool, bool, unsigned char, unsigned char, unsigned char, _OutputState&)",
+            64
+          ],
+          [
+            "__wrap_memset",
+            8
+          ],
+          [
+            "physical IRQ (inclusive upper)",
+            408
+          ]
+        ]
+      }
+    },
+    "evaluate_subtree": [
+      [
+        "ultimate_native::EvaluateRouted(ultimate_native::PreparedView const&, ResolvedInputContext const&, ControllerMode&, _OutputState&, ultimate_routed::AxisState (&) [4])",
+        184
+      ],
+      [
+        "ultimate_native::(anonymous namespace)::ApplyOutputs(ultimate_native::PreparedView const&, ResolvedInputContext const&, ControllerMode&, _OutputState&, ultimate_native::FrameState&)",
+        104
+      ],
+      [
+        "ControllerMode::UpdateDirections(bool, bool, bool, bool, bool, bool, bool, bool, unsigned char, unsigned char, unsigned char, _OutputState&)",
+        64
+      ],
+      [
+        "__wrap_memset",
+        8
+      ]
+    ],
+    "abi1": {
+      "gameplay": {
+        "NintendoSwitchBackend": {
+          "upper": 1000,
+          "components": [
+            [
+              "main",
+              48
+            ],
+            [
+              "loop",
+              32
+            ],
+            [
+              "NintendoSwitchBackend::SendReport()",
+              32
+            ],
+            [
+              "CommunicationBackend::UpdateOutputs()",
+              40
+            ],
+            [
+              "Ultimate::UpdateOutputs(_InputState const&, _OutputState&, _CommunicationBackendId)",
+              24
+            ],
+            [
+              "ControllerMode::UpdateOutputs(_InputState const&, _OutputState&, _CommunicationBackendId)",
+              112
+            ],
+            [
+              "Ultimate::UpdatePreprocessedOutputs(ResolvedInputContext const&, _OutputState&, _CommunicationBackendId)",
+              24
+            ],
+            [
+              "ultimate_native::Evaluate(ultimate_native::PreparedView const&, ResolvedInputContext const&, ControllerMode&, _OutputState&)",
+              104
+            ],
+            [
+              "ultimate_native::(anonymous namespace)::ApplyOutputs(ultimate_native::PreparedView const&, ResolvedInputContext const&, ControllerMode&, _OutputState&, ultimate_native::FrameState&)",
+              104
+            ],
+            [
+              "ControllerMode::UpdateDirections(bool, bool, bool, bool, bool, bool, bool, bool, unsigned char, unsigned char, unsigned char, _OutputState&)",
+              64
+            ],
+            [
+              "__wrap_memset",
+              8
+            ],
+            [
+              "physical IRQ (inclusive upper)",
+              408
+            ]
+          ]
+        },
+        "XInputBackend": {
+          "upper": 992,
+          "components": [
+            [
+              "main",
+              48
+            ],
+            [
+              "loop",
+              32
+            ],
+            [
+              "XInputBackend::SendReport()",
+              24
+            ],
+            [
+              "CommunicationBackend::UpdateOutputs()",
+              40
+            ],
+            [
+              "Ultimate::UpdateOutputs(_InputState const&, _OutputState&, _CommunicationBackendId)",
+              24
+            ],
+            [
+              "ControllerMode::UpdateOutputs(_InputState const&, _OutputState&, _CommunicationBackendId)",
+              112
+            ],
+            [
+              "Ultimate::UpdatePreprocessedOutputs(ResolvedInputContext const&, _OutputState&, _CommunicationBackendId)",
+              24
+            ],
+            [
+              "ultimate_native::Evaluate(ultimate_native::PreparedView const&, ResolvedInputContext const&, ControllerMode&, _OutputState&)",
+              104
+            ],
+            [
+              "ultimate_native::(anonymous namespace)::ApplyOutputs(ultimate_native::PreparedView const&, ResolvedInputContext const&, ControllerMode&, _OutputState&, ultimate_native::FrameState&)",
+              104
+            ],
+            [
+              "ControllerMode::UpdateDirections(bool, bool, bool, bool, bool, bool, bool, bool, unsigned char, unsigned char, unsigned char, _OutputState&)",
+              64
+            ],
+            [
+              "__wrap_memset",
+              8
+            ],
+            [
+              "physical IRQ (inclusive upper)",
+              408
+            ]
+          ]
+        },
+        "DInputBackend": {
+          "upper": 992,
+          "components": [
+            [
+              "main",
+              48
+            ],
+            [
+              "loop",
+              32
+            ],
+            [
+              "DInputBackend::SendReport()",
+              24
+            ],
+            [
+              "CommunicationBackend::UpdateOutputs()",
+              40
+            ],
+            [
+              "Ultimate::UpdateOutputs(_InputState const&, _OutputState&, _CommunicationBackendId)",
+              24
+            ],
+            [
+              "ControllerMode::UpdateOutputs(_InputState const&, _OutputState&, _CommunicationBackendId)",
+              112
+            ],
+            [
+              "Ultimate::UpdatePreprocessedOutputs(ResolvedInputContext const&, _OutputState&, _CommunicationBackendId)",
+              24
+            ],
+            [
+              "ultimate_native::Evaluate(ultimate_native::PreparedView const&, ResolvedInputContext const&, ControllerMode&, _OutputState&)",
+              104
+            ],
+            [
+              "ultimate_native::(anonymous namespace)::ApplyOutputs(ultimate_native::PreparedView const&, ResolvedInputContext const&, ControllerMode&, _OutputState&, ultimate_native::FrameState&)",
+              104
+            ],
+            [
+              "ControllerMode::UpdateDirections(bool, bool, bool, bool, bool, bool, bool, bool, unsigned char, unsigned char, unsigned char, _OutputState&)",
+              64
+            ],
+            [
+              "__wrap_memset",
+              8
+            ],
+            [
+              "physical IRQ (inclusive upper)",
+              408
+            ]
+          ]
+        },
+        "GamecubeBackend": {
+          "upper": 992,
+          "components": [
+            [
+              "main",
+              48
+            ],
+            [
+              "loop",
+              32
+            ],
+            [
+              "GamecubeBackend::SendReport()",
+              24
+            ],
+            [
+              "CommunicationBackend::UpdateOutputs()",
+              40
+            ],
+            [
+              "Ultimate::UpdateOutputs(_InputState const&, _OutputState&, _CommunicationBackendId)",
+              24
+            ],
+            [
+              "ControllerMode::UpdateOutputs(_InputState const&, _OutputState&, _CommunicationBackendId)",
+              112
+            ],
+            [
+              "Ultimate::UpdatePreprocessedOutputs(ResolvedInputContext const&, _OutputState&, _CommunicationBackendId)",
+              24
+            ],
+            [
+              "ultimate_native::Evaluate(ultimate_native::PreparedView const&, ResolvedInputContext const&, ControllerMode&, _OutputState&)",
+              104
+            ],
+            [
+              "ultimate_native::(anonymous namespace)::ApplyOutputs(ultimate_native::PreparedView const&, ResolvedInputContext const&, ControllerMode&, _OutputState&, ultimate_native::FrameState&)",
+              104
+            ],
+            [
+              "ControllerMode::UpdateDirections(bool, bool, bool, bool, bool, bool, bool, bool, unsigned char, unsigned char, unsigned char, _OutputState&)",
+              64
+            ],
+            [
+              "__wrap_memset",
+              8
+            ],
+            [
+              "physical IRQ (inclusive upper)",
+              408
+            ]
+          ]
+        }
+      },
+      "evaluate_subtree": [
+        [
+          "ultimate_native::Evaluate(ultimate_native::PreparedView const&, ResolvedInputContext const&, ControllerMode&, _OutputState&)",
+          104
+        ],
+        [
+          "ultimate_native::(anonymous namespace)::ApplyOutputs(ultimate_native::PreparedView const&, ResolvedInputContext const&, ControllerMode&, _OutputState&, ultimate_native::FrameState&)",
+          104
+        ],
+        [
+          "ControllerMode::UpdateDirections(bool, bool, bool, bool, bool, bool, bool, bool, unsigned char, unsigned char, unsigned char, _OutputState&)",
+          64
+        ],
+        [
+          "__wrap_memset",
+          8
+        ]
+      ]
+    },
+    "ultimate_native::ValidProfile(": [
+      [
+        "ultimate_native::ValidProfile(_UltimateProfile const&)",
+        24
+      ],
+      [
+        "ultimate_native::Prepare(unsigned char const*, unsigned int, unsigned long, ultimate_native::PreparedView&)",
+        16
+      ],
+      [
+        "ultimate_native::(anonymous namespace)::BundleDigestMatches(ultimate_native::PreparedView&)",
+        208
+      ],
+      [
+        "__memcmp_veneer",
+        16
+      ]
+    ],
+    "ultimate_native::ContextMatches(": [
+      [
+        "ultimate_native::ContextMatches(ultimate_native::PreparedView const&, _GameModeConfig const&)",
+        56
+      ],
+      [
+        "ultimate_native::ContextDigest(_GameModeConfig const&, unsigned char*)",
+        216
+      ],
+      [
+        "Sha256::Final(unsigned char*)",
+        216
+      ],
+      [
+        "__wrap___aeabi_memcpy",
+        12
+      ]
+    ],
+    "ultimate_native::PreserveProfile(": [
+      [
+        "ultimate_native::PreserveProfile(_UltimateProfile&)",
+        32
+      ],
+      [
+        "ultimate_native::Prepare(unsigned char const*, unsigned int, unsigned long, ultimate_native::PreparedView&)",
+        16
+      ],
+      [
+        "ultimate_native::(anonymous namespace)::BundleDigestMatches(ultimate_native::PreparedView&)",
+        208
+      ],
+      [
+        "__memcmp_veneer",
+        16
+      ]
+    ],
+    "routed_admission_subtree": [
+      [
+        "ultimate_native::(anonymous namespace)::RoutedAdmission(ultimate_native::PreparedView const&, _GameModeConfig const*)",
+        128
+      ],
+      [
+        "ultimate_native::(anonymous namespace)::RoutedConsumers(ultimate_native::PreparedView const&, ultimate_native::(anonymous namespace)::RoutedInputs const&)::{lambda(unsigned char const*)#1}::operator()(unsigned char const*) const",
+        8
+      ],
+      [
+        "ultimate_native::(anonymous namespace)::ClaimedToken(unsigned short, ultimate_native::(anonymous namespace)::RoutedInputs const&, ultimate_native::(anonymous namespace)::RoleBits const&) [clone .part.0]",
+        8
+      ],
+      [
+        "____aeabi_llsl_veneer",
+        4
+      ]
+    ],
+    "transaction_routes": {
+      "package.direct_native_validation": [
+        [
+          "packet foreground including dispatch, from retained core0 proof",
+          168
+        ],
+        [
+          "ProfileStore::PreparePackageTransaction(glyph_package::EnvelopePhase&, _PackageResponse&)",
+          232
+        ],
+        [
+          "ProfileStore::ValidateProfile(_UltimateProfile const&, bool) const",
+          152
+        ],
+        [
+          "validate_ultimate_profile_semantics(_UltimateProfile const&, ConfigValidationError&)",
+          32
+        ],
+        [
+          "(anonymous namespace)::validate_ultimate_profile_semantics_impl(_UltimateProfile const&, ConfigValidationError&, unsigned char)",
+          16
+        ],
+        [
+          "(anonymous namespace)::ultimate_profile_semantics_error(_UltimateProfile const&)",
+          536
+        ],
+        [
+          "ultimate_native::ValidProfile(_UltimateProfile const&)",
+          24
+        ],
+        [
+          "ultimate_native::Prepare(unsigned char const*, unsigned int, unsigned long, ultimate_native::PreparedView&)",
+          16
+        ],
+        [
+          "ultimate_native::(anonymous namespace)::BundleDigestMatches(ultimate_native::PreparedView&)",
+          208
+        ],
+        [
+          "__memcmp_veneer",
+          16
+        ],
+        [
+          "Configurator IRQ",
+          348
+        ]
+      ],
+      "package.direct_native_context": [
+        [
+          "packet foreground including dispatch, from retained core0 proof",
+          168
+        ],
+        [
+          "ProfileStore::PreparePackageTransaction(glyph_package::EnvelopePhase&, _PackageResponse&)",
+          232
+        ],
+        [
+          "ultimate_native::ContextMatches(ultimate_native::PreparedView const&, _GameModeConfig const&)",
+          56
+        ],
+        [
+          "ultimate_native::ContextDigest(_GameModeConfig const&, unsigned char*)",
+          216
+        ],
+        [
+          "Sha256::Final(unsigned char*)",
+          216
+        ],
+        [
+          "__wrap___aeabi_memcpy",
+          12
+        ],
+        [
+          "Configurator IRQ",
+          348
+        ]
+      ],
+      "mode.boot_context": [
+        [
+          "main",
+          48
+        ],
+        [
+          "setup",
+          24
+        ],
+        [
+          "InitializeBootBackends()",
+          64
+        ],
+        [
+          "initialize_backends(CommunicationBackend**&, _InputState&, InputSource**, unsigned int, _Config&, Pinout const&, void (*)(_CommunicationBackendConfig&, _InputState const&, _Config&), void (*)(_CommunicationBackendConfig&, _Config const&), _CommunicationBackendId (*)(Pinout const&), unsigned int (*)(CommunicationBackend**&, CommunicationBackend*&, _CommunicationBackendId, _InputState&, InputSource**, unsigned int, _Config&, Pinout const&), void (*)(CommunicationBackend*&, _CommunicationBackendId, _InputState&, InputSource**, unsigned int, _Config&, Pinout const&))",
+          24
+        ],
+        [
+          "(anonymous namespace)::FinishBackendPhase()",
+          48
+        ],
+        [
+          "set_mode(CommunicationBackend*, _GameModeConfig&, _Config&)",
+          48
+        ],
+        [
+          "Ultimate::SetConfig(_GameModeConfig&, _UltimateProfile const*, ultimate_native::PreparedView const*)",
+          24
+        ],
+        [
+          "ultimate_native::ContextMatches(ultimate_native::PreparedView const&, _GameModeConfig const&)",
+          56
+        ],
+        [
+          "ultimate_native::ContextDigest(_GameModeConfig const&, unsigned char*)",
+          216
+        ],
+        [
+          "Sha256::Final(unsigned char*)",
+          216
+        ],
+        [
+          "__wrap___aeabi_memcpy",
+          12
+        ],
+        [
+          "physical IRQ",
+          408
+        ]
+      ],
+      "mode.chord_context": [
+        [
+          "main",
+          48
+        ],
+        [
+          "loop",
+          32
+        ],
+        [
+          "(anonymous namespace)::persist_managed_chord(unsigned int)",
+          40
+        ],
+        [
+          "ModeDestinationResult profile_selection::Persist<Persistence, ProfileStore>(Persistence&, ProfileStore&, _Config&, _CommunicationBackendId, unsigned long, unsigned int, unsigned int&, unsigned int&) [clone .isra.0]",
+          32
+        ],
+        [
+          "ultimate_native::ContextMatches(ultimate_native::PreparedView const&, _GameModeConfig const&)",
+          56
+        ],
+        [
+          "ultimate_native::ContextDigest(_GameModeConfig const&, unsigned char*)",
+          216
+        ],
+        [
+          "Sha256::Final(unsigned char*)",
+          216
+        ],
+        [
+          "__wrap___aeabi_memcpy",
+          12
+        ],
+        [
+          "physical IRQ",
+          408
+        ]
+      ],
+      "classifier.migration.raw_profile_validation": [
+        [
+          "maximum classifier owner inclusive of IRQ",
+          680
+        ],
+        [
+          "package_storage::ClassifyNamespaceInto(package_storage::NamespaceReader&, package_storage::ClassifierOwners const&)",
+          56
+        ],
+        [
+          "package_storage::(anonymous namespace)::Classifier::RunBaseline() [clone .isra.0]",
+          88
+        ],
+        [
+          "package_storage::(anonymous namespace)::Classifier::Migration(package_storage::RootFacts const&, package_storage::ConfigFacts const&)",
+          96
+        ],
+        [
+          "GlyphPackageSourceReader::Profile(unsigned char const*, unsigned int, bool)",
+          24
+        ],
+        [
+          "ProfileStore::ValidateProfile(_UltimateProfile const&, bool) const",
+          152
+        ],
+        [
+          "validate_ultimate_profile_semantics(_UltimateProfile const&, ConfigValidationError&)",
+          32
+        ],
+        [
+          "(anonymous namespace)::validate_ultimate_profile_semantics_impl(_UltimateProfile const&, ConfigValidationError&, unsigned char)",
+          16
+        ],
+        [
+          "(anonymous namespace)::ultimate_profile_semantics_error(_UltimateProfile const&)",
+          536
+        ],
+        [
+          "ultimate_native::ValidProfile(_UltimateProfile const&)",
+          24
+        ],
+        [
+          "ultimate_native::Prepare(unsigned char const*, unsigned int, unsigned long, ultimate_native::PreparedView&)",
+          16
+        ],
+        [
+          "ultimate_native::(anonymous namespace)::BundleDigestMatches(ultimate_native::PreparedView&)",
+          208
+        ],
+        [
+          "__memcmp_veneer",
+          16
+        ]
+      ],
+      "classifier.intent.managed_profile_validation": [
+        [
+          "maximum classifier owner inclusive of IRQ",
+          680
+        ],
+        [
+          "package_storage::ClassifyNamespaceInto(package_storage::NamespaceReader&, package_storage::ClassifierOwners const&)",
+          56
+        ],
+        [
+          "package_storage::(anonymous namespace)::Classifier::RunBaseline() [clone .isra.0]",
+          88
+        ],
+        [
+          "GlyphPackageSourceReader::Profile(unsigned char const*, unsigned int, bool)",
+          24
+        ],
+        [
+          "ProfileStore::ValidateProfile(_UltimateProfile const&, bool) const",
+          152
+        ],
+        [
+          "validate_ultimate_profile_semantics(_UltimateProfile const&, ConfigValidationError&)",
+          32
+        ],
+        [
+          "(anonymous namespace)::validate_ultimate_profile_semantics_impl(_UltimateProfile const&, ConfigValidationError&, unsigned char)",
+          16
+        ],
+        [
+          "(anonymous namespace)::ultimate_profile_semantics_error(_UltimateProfile const&)",
+          536
+        ],
+        [
+          "ultimate_native::ValidProfile(_UltimateProfile const&)",
+          24
+        ],
+        [
+          "ultimate_native::Prepare(unsigned char const*, unsigned int, unsigned long, ultimate_native::PreparedView&)",
+          16
+        ],
+        [
+          "ultimate_native::(anonymous namespace)::BundleDigestMatches(ultimate_native::PreparedView&)",
+          208
+        ],
+        [
+          "__memcmp_veneer",
+          16
+        ]
+      ],
+      "rich.read.native_context": [
+        [
+          "main",
+          48
+        ],
+        [
+          "loop",
+          32
+        ],
+        [
+          "ConfiguratorBackend::SendReport()",
+          24
+        ],
+        [
+          "retained caller reserve",
+          64
+        ],
+        [
+          "ConfiguratorBackend::HandleRichProfileRead()",
+          88
+        ],
+        [
+          "ConfiguratorBackend::PrepareRichProfileRead(ProfileStore::RichReadView&)",
+          144
+        ],
+        [
+          "ultimate_native::ContextMatches(ultimate_native::PreparedView const&, _GameModeConfig const&)",
+          56
+        ],
+        [
+          "ultimate_native::ContextDigest(_GameModeConfig const&, unsigned char*)",
+          216
+        ],
+        [
+          "Sha256::Final(unsigned char*)",
+          216
+        ],
+        [
+          "__wrap___aeabi_memcpy",
+          12
+        ],
+        [
+          "Configurator IRQ",
+          348
+        ]
+      ],
+      "classifier.native_validation": [
+        [
+          "maximum classifier owner inclusive of IRQ",
+          680
+        ],
+        [
+          "package_storage::ClassifyNamespaceInto(package_storage::NamespaceReader&, package_storage::ClassifierOwners const&)",
+          56
+        ],
+        [
+          "package_storage::(anonymous namespace)::Classifier::RunBaseline() [clone .isra.0]",
+          88
+        ],
+        [
+          "package_storage::(anonymous namespace)::Classifier::OwnedSet(package_storage::RootFacts const&, char const*, package_storage::ConfigFacts const&, bool, unsigned long, unsigned long, package_storage::IntentFacts const*)",
+          80
+        ],
+        [
+          "GlyphPackageSourceReader::Native(char const*, unsigned int, unsigned char const*, unsigned int)",
+          24
+        ],
+        [
+          "GlyphPackageSourceReader::ValidateMaterializedNative()",
+          56
+        ],
+        [
+          "ProfileStore::ValidateProfile(_UltimateProfile const&, bool) const",
+          152
+        ],
+        [
+          "validate_ultimate_profile_semantics(_UltimateProfile const&, ConfigValidationError&)",
+          32
+        ],
+        [
+          "(anonymous namespace)::validate_ultimate_profile_semantics_impl(_UltimateProfile const&, ConfigValidationError&, unsigned char)",
+          16
+        ],
+        [
+          "(anonymous namespace)::ultimate_profile_semantics_error(_UltimateProfile const&)",
+          536
+        ],
+        [
+          "ultimate_native::ValidProfile(_UltimateProfile const&)",
+          24
+        ],
+        [
+          "ultimate_native::Prepare(unsigned char const*, unsigned int, unsigned long, ultimate_native::PreparedView&)",
+          16
+        ],
+        [
+          "ultimate_native::(anonymous namespace)::BundleDigestMatches(ultimate_native::PreparedView&)",
+          208
+        ],
+        [
+          "__memcmp_veneer",
+          16
+        ]
+      ],
+      "classifier.native_context": [
+        [
+          "maximum classifier owner inclusive of IRQ",
+          680
+        ],
+        [
+          "package_storage::ClassifyNamespaceInto(package_storage::NamespaceReader&, package_storage::ClassifierOwners const&)",
+          56
+        ],
+        [
+          "package_storage::(anonymous namespace)::Classifier::RunBaseline() [clone .isra.0]",
+          88
+        ],
+        [
+          "package_storage::(anonymous namespace)::Classifier::OwnedSet(package_storage::RootFacts const&, char const*, package_storage::ConfigFacts const&, bool, unsigned long, unsigned long, package_storage::IntentFacts const*)",
+          80
+        ],
+        [
+          "GlyphPackageSourceReader::Native(char const*, unsigned int, unsigned char const*, unsigned int)",
+          24
+        ],
+        [
+          "GlyphPackageSourceReader::ValidateMaterializedNative()",
+          56
+        ],
+        [
+          "ultimate_native::ContextMatches(ultimate_native::PreparedView const&, _GameModeConfig const&)",
+          56
+        ],
+        [
+          "ultimate_native::ContextDigest(_GameModeConfig const&, unsigned char*)",
+          216
+        ],
+        [
+          "Sha256::Final(unsigned char*)",
+          216
+        ],
+        [
+          "__wrap___aeabi_memcpy",
+          12
+        ]
+      ],
+      "rich.read.native_validation": [
+        [
+          "main",
+          48
+        ],
+        [
+          "loop",
+          32
+        ],
+        [
+          "ConfiguratorBackend::SendReport()",
+          24
+        ],
+        [
+          "retained caller reserve",
+          64
+        ],
+        [
+          "ConfiguratorBackend::HandleRichProfileRead()",
+          88
+        ],
+        [
+          "ConfiguratorBackend::PrepareRichProfileRead(ProfileStore::RichReadView&)",
+          144
+        ],
+        [
+          "ProfileStore::ReadRich(unsigned long, unsigned long, _UltimateProfile&, ProfileStore::RichReadView&) const",
+          40
+        ],
+        [
+          "ProfileStore::ReadProfile(unsigned long, unsigned long, _UltimateProfile&, bool*, ProfileStore::RichReadView*) const",
+          128
+        ],
+        [
+          "ProfileStore::ValidateProfile(_UltimateProfile const&, bool) const",
+          152
+        ],
+        [
+          "validate_ultimate_profile_semantics(_UltimateProfile const&, ConfigValidationError&)",
+          32
+        ],
+        [
+          "(anonymous namespace)::validate_ultimate_profile_semantics_impl(_UltimateProfile const&, ConfigValidationError&, unsigned char)",
+          16
+        ],
+        [
+          "(anonymous namespace)::ultimate_profile_semantics_error(_UltimateProfile const&)",
+          536
+        ],
+        [
+          "ultimate_native::ValidProfile(_UltimateProfile const&)",
+          24
+        ],
+        [
+          "ultimate_native::Prepare(unsigned char const*, unsigned int, unsigned long, ultimate_native::PreparedView&)",
+          16
+        ],
+        [
+          "ultimate_native::(anonymous namespace)::BundleDigestMatches(ultimate_native::PreparedView&)",
+          208
+        ],
+        [
+          "__memcmp_veneer",
+          16
+        ],
+        [
+          "Configurator IRQ",
+          348
+        ]
+      ],
+      "identity.legacy_digest": [
+        [
+          "main",
+          48
+        ],
+        [
+          "loop",
+          32
+        ],
+        [
+          "void runtime_identity::Service::Poll<Adafruit_USBD_CDC>(Adafruit_USBD_CDC&, CommunicationBackend*, _Config const&, ProfileStore const&, Ultimate const&, unsigned long) [clone .isra.0]",
+          192
+        ],
+        [
+          "runtime_identity::Observe(",
+          40
+        ],
+        [
+          "runtime_identity::PayloadDigest(",
+          344
+        ],
+        [
+          "historical full Config encode (including nested messages)",
+          712
+        ],
+        [
+          "runtime_identity::PayloadDigest(_UltimateProfile const&, unsigned char*)::{lambda(pb_ostream_s*, unsigned char const*, unsigned int)#1}::_FUN(pb_ostream_s*, unsigned char const*, unsigned int)",
+          184
+        ],
+        [
+          "__wrap___aeabi_memcpy",
+          12
+        ],
+        [
+          "physical IRQ",
+          408
+        ]
+      ],
+      "identity.native_context": [
+        [
+          "main",
+          48
+        ],
+        [
+          "loop",
+          32
+        ],
+        [
+          "void runtime_identity::Service::Poll<Adafruit_USBD_CDC>(Adafruit_USBD_CDC&, CommunicationBackend*, _Config const&, ProfileStore const&, Ultimate const&, unsigned long) [clone .isra.0]",
+          192
+        ],
+        [
+          "runtime_identity::Observe(",
+          40
+        ],
+        [
+          "ultimate_native::ContextMatches(ultimate_native::PreparedView const&, _GameModeConfig const&)",
+          56
+        ],
+        [
+          "ultimate_native::ContextDigest(_GameModeConfig const&, unsigned char*)",
+          216
+        ],
+        [
+          "Sha256::Final(unsigned char*)",
+          216
+        ],
+        [
+          "__wrap___aeabi_memcpy",
+          12
+        ],
+        [
+          "physical IRQ",
+          408
+        ]
+      ],
+      "identity.native_digest": [
+        [
+          "main",
+          48
+        ],
+        [
+          "loop",
+          32
+        ],
+        [
+          "void runtime_identity::Service::Poll<Adafruit_USBD_CDC>(Adafruit_USBD_CDC&, CommunicationBackend*, _Config const&, ProfileStore const&, Ultimate const&, unsigned long) [clone .isra.0]",
+          192
+        ],
+        [
+          "runtime_identity::Observe(",
+          40
+        ],
+        [
+          "runtime_identity::PayloadDigest(",
+          344
+        ],
+        [
+          "pb_encode",
+          96
+        ],
+        [
+          "encode_field",
+          56
+        ],
+        [
+          "pb_default_field_callback",
+          8
+        ],
+        [
+          "ultimate_native::(anonymous namespace)::Encode(",
+          16
+        ],
+        [
+          "pb_encode_string",
+          48
+        ],
+        [
+          "pb_write",
+          16
+        ],
+        [
+          "runtime_identity::PayloadDigest(_UltimateProfile const&, unsigned char*)::{lambda(pb_ostream_s*, unsigned char const*, unsigned int)#1}::_FUN(pb_ostream_s*, unsigned char const*, unsigned int)",
+          184
+        ],
+        [
+          "__wrap___aeabi_memcpy",
+          12
+        ],
+        [
+          "physical IRQ",
+          408
+        ]
+      ],
+      "configurator.read_packet": [
+        [
+          "main",
+          48
+        ],
+        [
+          "loop",
+          32
+        ],
+        [
+          "ConfiguratorBackend::SendReport()",
+          24
+        ],
+        [
+          "ConfiguratorBackend::HandleRuntimeIdentity()",
+          136
+        ],
+        [
+          "ConfiguratorBackend::ReadPacket(",
+          48
+        ],
+        [
+          "retained caller reserve",
+          64
+        ],
+        [
+          "packetio::COBSStream::read()",
+          16
+        ],
+        [
+          "CoordinatedCdcStream::read()",
+          24
+        ],
+        [
+          "bounded foreground USB / delay leaf envelope",
+          264
+        ],
+        [
+          "Configurator IRQ",
+          348
+        ]
+      ]
+    }
+  }
+}

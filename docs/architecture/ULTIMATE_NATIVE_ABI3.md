@@ -45,6 +45,14 @@ Effect selector bits 0–1 choose X and bits 2–3 choose Y. Codes 0, 1 and 2 me
 
 Policies 0–5 are Off, Neutral, Prefer Negative, Prefer Positive, Last and NR. Negative denotes Left or Down. Off preserves both cardinal flags in a conflict, with negative-first coordinate lookup as in ABI2. Modifier gates and ordinary-button outputs have no history tokens. The only new-format persistent gameplay history is the existing four axis bytes in the attached backend stream.
 
+## Compatibility of installed rows
+
+Every Ultimate row containing a legacy Config SOCD pair requires conversion before gameplay. This includes the factory Ultimate row with four canonical pairs, embedded profiles, source-owned fallback, and managed profiles. The Ultimate dispatcher yields neutral on these rows. A pair-free ABI1 or ABI2 record can still run when its format, context and backend are supported. Inventory and READ retain legacy bytes. A damaged native current revision refuses activation even if an earlier revision remains readable. The ABI3 package installer supplies a dedicated pair-free Ultimate row.
+
+In Melee, Project M, Rivals and Rivals 2, the legacy cleaner accepts the hardwired LS and RS opposing pairs. Smash 64 accepts LS X/Y. FGC accepts the D-pad and RS opposing pairs. In this candidate FGC's secondary LS pairs LF8/LF6 and LF7/LT6, and Smash 64's digital C-button pairs, do not receive generic cleaning. Keyboard, custom and unknown modes have no fixed pair domain. A duplicated axis or an unrecognized entry disables the whole configured list. This affects gameplay only. Config pair bytes remain available to readers and export.
+
+The offline compile report records the SHA-256 of the exact source file alongside program, preprocessing, body and wrapper digests. Source names and authored priority numbers belong to that source file. The inverse reconstructs a source that recompiles to the same body.
+
 ## Lifecycle and qualification
 
 Boot, attach, active profile or Config row replacement, same-ID reload, generation change, Ultimate departure/return and backend reattachment cold-start the stream. Layer, modifier and effect changes preserve it. A powered WUP-028 polling gap preserves history within the attached session. Generation or attachment loss invalidates a speculative frame and retires its stream. Program bytes remain immutable throughout evaluation.

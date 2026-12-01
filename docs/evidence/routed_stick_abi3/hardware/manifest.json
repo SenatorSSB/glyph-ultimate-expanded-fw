@@ -1,0 +1,164 @@
+{
+  "packet_id": "GLYPH-ABI3-WUP028-01",
+  "target": "glyph_mk6",
+  "candidate_commit": "b8160b9fb7d8b41828dc620c4c5caf09a5619993",
+  "candidate_tree": "237a287c7c00f9a1824403e922b47f9e2c433b3f",
+  "uf2": {
+    "bytes": 1363968,
+    "sha256": "2aa11774399092ee6210e848baf8c3cbb703939d29baf5ec4acc20726a3f4552"
+  },
+  "receiver": "Nintendo WUP-028",
+  "state": "PHYSICAL_PENDING",
+  "real_hardware_operations": 0,
+  "schema": 5,
+  "native_encoding": 3,
+  "engine_abi": 3,
+  "required_package_capability": "0x800",
+  "expected_config": {
+    "path": "docs/evidence/routed_stick_abi3/hardware/expected-rows.json",
+    "bytes": 3102,
+    "sha256": "25c0ed7c268ff139568785e91b9ac394e80858cba4c96076fdb4d2a3e7a4b1f0"
+  },
+  "receiver_trace": {
+    "path": "docs/evidence/routed_stick_abi3/host-receiver-trace.json",
+    "bytes": 8473,
+    "sha256": "8b0c8d0344aab03eb24dd45f1eded7c5674a2016558a15573f6585306d1fc604"
+  },
+  "profiles": {
+    "multi": {
+      "source": {
+        "path": "tools/fixtures/ultimate_abi3/multi.json",
+        "bytes": 2839,
+        "sha256": "c32af4ce0f86b9666fa2f32d38d414c80ce986560612880e142636b01c47bb93"
+      },
+      "body": {
+        "path": "tools/fixtures/ultimate_abi3/multi.gnp5",
+        "bytes": 223,
+        "sha256": "f68fd18e34cbc026baaf9b7fd9e686f0505de4e33cea5970af83ef568436e4a8"
+      },
+      "wrapper": {
+        "path": "tools/fixtures/ultimate_abi3/multi.pb",
+        "bytes": 228,
+        "sha256": "928dc8018b678f281a1a50f274bf27c1ab86bfe402d3abb326f2a33d038c38c0"
+      },
+      "semantic_trace": {
+        "path": "tools/fixtures/ultimate_abi3/multi.trace.json",
+        "bytes": 1403,
+        "sha256": "8a255dd3508222d1e79ed50c728d912002341b53ae8f39cd3cab251f2b6f9560"
+      },
+      "managed_package": {
+        "path": "docs/evidence/routed_stick_abi3/hardware/multi.package.pb",
+        "bytes": 264,
+        "sha256": "bb1d9f7cf6cec140f054e2391b934c358652af86a3e41b3b56868f8f348dc846"
+      }
+    },
+    "last": {
+      "source": {
+        "path": "tools/fixtures/ultimate_abi3/last.json",
+        "bytes": 2273,
+        "sha256": "ab87f6b74f8b172882f4c65be643ea03fa99f66cc4762f8ff9d8ab5dbb9a2d14"
+      },
+      "body": {
+        "path": "tools/fixtures/ultimate_abi3/last.gnp5",
+        "bytes": 179,
+        "sha256": "4eba7caa6776a84fddbca179c4c4610be3cd9ff764083cf247137d8bc8089aee"
+      },
+      "wrapper": {
+        "path": "tools/fixtures/ultimate_abi3/last.pb",
+        "bytes": 184,
+        "sha256": "5db69f7f0a316b7477dc2631f6190d2606be785c5de84deb8c8cb63d9da3d68f"
+      },
+      "semantic_trace": {
+        "path": "tools/fixtures/ultimate_abi3/last.trace.json",
+        "bytes": 2843,
+        "sha256": "a861c2fca094dd53d5e7824690decdfef7565a30bb36008f57854faf269eb75e"
+      },
+      "managed_package": {
+        "path": "docs/evidence/routed_stick_abi3/hardware/last.package.pb",
+        "bytes": 218,
+        "sha256": "2f9e6713902119fd09a9fb58cc8c9207350d82a642bc43f7d3fd2da5a6595409"
+      }
+    },
+    "nr": {
+      "source": {
+        "path": "tools/fixtures/ultimate_abi3/nr.json",
+        "bytes": 2287,
+        "sha256": "bc365a13f7ba7e89a9bb6fb7c6d1fb329d2c25bf819d47cb7553168ce4fc512e"
+      },
+      "body": {
+        "path": "tools/fixtures/ultimate_abi3/nr.gnp5",
+        "bytes": 179,
+        "sha256": "d2b054b862a491e02290d36ddaacc0ded6f19e64e433ceeaa38505057adca5e2"
+      },
+      "wrapper": {
+        "path": "tools/fixtures/ultimate_abi3/nr.pb",
+        "bytes": 184,
+        "sha256": "b3727d73f3ced4a09c4322a395bad8dfc2ce247c04cc982f1335dc6ba710cc99"
+      },
+      "semantic_trace": {
+        "path": "tools/fixtures/ultimate_abi3/nr.trace.json",
+        "bytes": 2219,
+        "sha256": "8f95cb1af76453cbbef8ff2a220c6f95e8560df37cfc59602cf85f7c75bcd6e2"
+      },
+      "managed_package": {
+        "path": "docs/evidence/routed_stick_abi3/hardware/nr.package.pb",
+        "bytes": 214,
+        "sha256": "1afb1abbb82e004feeffb13468108ca604d5904af22f241582bec8d5f35e8f9c"
+      }
+    },
+    "sparse": {
+      "source": {
+        "path": "tools/fixtures/ultimate_abi3/sparse.json",
+        "bytes": 4737,
+        "sha256": "75865ce09df5252a76ee45f5fb462debe4427d0f2d9efc069f89ecaa52404c7b"
+      },
+      "body": {
+        "path": "tools/fixtures/ultimate_abi3/sparse.gnp5",
+        "bytes": 326,
+        "sha256": "e091889a5769e12cca9ed70cb430aa38ffe99e5b3e9d1a106507ee186684299d"
+      },
+      "wrapper": {
+        "path": "tools/fixtures/ultimate_abi3/sparse.pb",
+        "bytes": 331,
+        "sha256": "4cfa9f780c0aaa4506a46d2f60825449c46f5faa3f56f9e74053f41c2c564b61"
+      },
+      "semantic_trace": {
+        "path": "tools/fixtures/ultimate_abi3/sparse.trace.json",
+        "bytes": 2201,
+        "sha256": "09124f54ef3532844d4f4684103b2d04aa09b916424ac57dc0fcb6d6629df69d"
+      },
+      "managed_package": {
+        "path": "docs/evidence/routed_stick_abi3/hardware/sparse.package.pb",
+        "bytes": 369,
+        "sha256": "b8083f877c893a719cf081b672559d9e1d1dfd2cefc94c211cc8ef4c7a555291"
+      }
+    },
+    "fixed": {
+      "source": {
+        "path": "tools/fixtures/ultimate_abi3/fixed.json",
+        "bytes": 2741,
+        "sha256": "0354eea89ef39606e24e4275d710df1939ae28598f6ccc14a8fccd9c72922cac"
+      },
+      "body": {
+        "path": "tools/fixtures/ultimate_abi3/fixed.gnp5",
+        "bytes": 200,
+        "sha256": "1cc5479facc53f2ebf5e7fe68fc67c584a3979617fef8b99b31604476525b92f"
+      },
+      "wrapper": {
+        "path": "tools/fixtures/ultimate_abi3/fixed.pb",
+        "bytes": 205,
+        "sha256": "5ef974bdf68a75057da4df7a75c158bba8cabf056712d26f78b5220e5d704406"
+      },
+      "semantic_trace": {
+        "path": "tools/fixtures/ultimate_abi3/fixed.trace.json",
+        "bytes": 2038,
+        "sha256": "36de355e5353d12c568b772fd0cc4d31e1895416971f7d94869cc039202a8a98"
+      },
+      "managed_package": {
+        "path": "docs/evidence/routed_stick_abi3/hardware/fixed.package.pb",
+        "bytes": 241,
+        "sha256": "c09c365cb98d578a48b9d73b90019ab43d497d706355c6900011b3adbcbe1915"
+      }
+    }
+  }
+}
