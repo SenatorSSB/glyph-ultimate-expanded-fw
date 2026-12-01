@@ -131,7 +131,7 @@ class ProfileStore {
     size_t Count() const;
     const Entry *EntryAt(size_t index) const;
     Status Read(uint32_t id, UltimateProfile &into, uint32_t *revision = nullptr) const;
-    const UltimateProfile *Activate(uint32_t id, Status *status = nullptr);
+    const UltimateProfile *Activate(uint32_t id, Status *status = nullptr, const GameModeConfig *row = nullptr);
     const UltimateProfile *ActiveProfile() const;
     const ultimate_native::PreparedView *ActiveNativeView() const { return _active_native.view.valid ? &_active_native.view : nullptr; }
     uint32_t ActiveId() const;

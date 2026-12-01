@@ -34,7 +34,8 @@ bool Eligible(const GameModeConfig &mode, CommunicationBackendId backend) {
     return false;
 }
 bool NativeTemplate(const GameModeConfig &mode) {
-    return !package_ownership::Managed(mode) && mode.mode_id == MODE_ULTIMATE && mode.ultimate_profile_engine == 1;
+    return !package_ownership::Managed(mode) && mode.mode_id == MODE_ULTIMATE &&
+        mode.ultimate_profile_engine == 1 && !mode.socd_pairs_count;
 }
 const ProfileStore::Entry *FindEntry(const ProfileStore &store, uint32_t id) {
     for (size_t i = 0; i < store.Count() && i < ProfileStore::kMaxEntries; ++i) {
@@ -49,7 +50,7 @@ bool BoundPair(const Config &config, const ProfileStore::Entry &entry, size_t ro
         row >= config.game_mode_configs_count || config.game_mode_configs_count > 30 ||
         !entry.id || entry.payload_version != ultimate_native::kSchema) return false;
     const auto &mode = config.game_mode_configs[row];
-    if (mode.mode_id != MODE_ULTIMATE || mode.ultimate_profile_engine != 1 ||
+    if (mode.mode_id != MODE_ULTIMATE || mode.ultimate_profile_engine != 1 || mode.socd_pairs_count ||
         mode.ultimate_profile_id != entry.id || mode.ultimate_profile_config ||
         mode.keyboard_mode_config || mode.custom_mode_config || !Eligible(mode, backend)) return false;
     if (!entry.managed_format) return !mode.managed_format;
