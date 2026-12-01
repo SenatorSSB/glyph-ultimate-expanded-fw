@@ -1,0 +1,7 @@
+# Pikachu and KazTest5 migration target
+
+Begin after owner acceptance of the exact ABI3 firmware and dummy-profile packet. Pikachu and KazTest5 are the owner's rich modern managed profiles with legacy runtime bodies. Capture and privately retain the exact original wrapper, package, Config context, metadata and identity/revision receipts for each. Verify hashes and independent recovery before preparing copies.
+
+Build two new, independently identifiable ABI3 copies. Reconstruct true directions as pre-SOCD bundle contributions where appropriate. Replace arbitrary pair data with native axis policies. Preserve intentional analog forcing through fixed downstream effects. Reproduce each LS and RS map exactly, including sparse RS ownership, asymmetric and neutral slots and combinations. Preserve mixed-source RS lookup using cleaned LS X and cleaned RS Y. Verify gameplay outputs across layer transitions, alias handoffs, tied engagements and modifier combinations against the reconstruction ledger.
+
+Preserve each record's user-facing metadata, settings, backend membership, startup/activation associations, display order, names, RGB, plate and authoring information. Compare exported bytes and semantic fields, read back each new identity, and verify reboot and receiver behavior under a separately authorized procedure. Retain the originals during verification. Update or replace the original managed identities only after the owner verifies both independent copies and the exact recovery backups. This document records future work.
