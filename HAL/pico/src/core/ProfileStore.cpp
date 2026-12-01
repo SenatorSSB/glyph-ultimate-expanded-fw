@@ -1147,9 +1147,12 @@ int ProfileStore::Find(uint32_t id) const {
 }
 
 // End validation-error scratch before record encoding/storage begins.
-__attribute__((noinline)) bool ProfileStore::ValidateProfile(const UltimateProfile &p) const {
+__attribute__((noinline)) bool ProfileStore::ValidateProfile(const UltimateProfile &p, bool managed) const {
     ConfigValidationError e;
-    return validate_ultimate_profile_semantics(p, e);
+    if (!validate_ultimate_profile_semantics(p, e)) return false;
+    // Only managed records own a context-bound row and refuse a previous revision.
+    return managed || p.schema_version != ultimate_native::kSchema ||
+           ultimate_native::CandidateView().engine_abi == ultimate_native::kEngineAbi;
 }
 
 void ProfileStore::ResetDiagnostic() {
@@ -1320,7 +1323,7 @@ bool ProfileStore::ReadProfile(
             !package_storage::RecordSlotsMatch(wire, entry.owned_row1, entry.owned_rgb1,
                                               _directory->compaction_sequence)) return false;
         out = UltimateProfile_init_default;
-        const bool valid=ultimate_native::DecodeProfile(wire + 128, Get32(wire + 20), out, read_lease) && ValidateProfile(out);
+        const bool valid=ultimate_native::DecodeProfile(wire + 128, Get32(wire + 20), out, read_lease) && ValidateProfile(out, true);
         if(valid && rich) {
             package_storage::RecordPayloadView payload;
             if(!package_storage::SplitRecordPayload(wire,n,payload))return false;
@@ -1378,7 +1381,7 @@ ProfileStore::Status ProfileStore::Read(uint32_t id, UltimateProfile &out, uint3
     return Status::Ok;
 }
 
-const UltimateProfile *ProfileStore::Activate(uint32_t id, Status *status) {
+const UltimateProfile *ProfileStore::Activate(uint32_t id, Status *status, const GameModeConfig *row) {
     _active_native.view.valid = false; _active_native_lease.Release();
     ++_native_generation; if (!_native_generation) ++_native_generation;
     if (!id) {
@@ -1397,7 +1400,10 @@ const UltimateProfile *ProfileStore::Activate(uint32_t id, Status *status) {
     const auto &e = _directory->entries[index];
     bool previous = false;
     if (!ReadProfile(id, e.revision, _candidate_profile)) {
-        if (!e.previous_revision || !ReadProfile(id, e.previous_revision, _candidate_profile)) {
+        // Native revisions own their wire semantics. Export/recovery may inspect
+        // history, but activation must never select an older native program.
+        if (e.payload_version == ultimate_native::kSchema || !e.previous_revision ||
+            !ReadProfile(id, e.previous_revision, _candidate_profile)) {
             if (status)
                 *status = Status::Invalid;
             return nullptr;
@@ -1407,6 +1413,12 @@ const UltimateProfile *ProfileStore::Activate(uint32_t id, Status *status) {
     const bool native = _candidate_profile.schema_version == ultimate_native::kSchema;
     if (native != (e.payload_version == ultimate_native::kSchema) || (native && _read_only_recovery)) {
         if (status) *status = Status::Invalid;
+        return nullptr;
+    }
+    if (native && row && row->socd_pairs_count) {
+        // The original record and Config remain readable for offline conversion.
+        if (status) *status = Status::MigrationRequired;
+        _active_id = _active_revision = 0;
         return nullptr;
     }
     _active_profile = _candidate_profile;

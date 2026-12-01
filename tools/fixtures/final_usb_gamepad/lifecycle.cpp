@@ -46,7 +46,7 @@ std::vector<uint8_t> device_descriptor() {
 }
 void set_configuration() {
     request(0, TUSB_REQ_SET_CONFIGURATION, 1, 0);
-    assert(tud_mounted());
+    assert(tud_mounted() && routed_usb_session() != 0);
 }
 }
 // Non-USB backend constructors intentionally carry identity only. Their report
@@ -170,6 +170,7 @@ int main(int argc, char **argv) {
     assert(ep0_reply.size()==75 && ep0_reply[4]==2);
     set_configuration();
     assert((opened == std::vector<uint8_t>{0x81,0x01,0x82}));
+    const auto initial_epoch = routed_usb_session();
     connects = disconnects = delays = 0;
     const CommunicationBackendId ids[] = {COMMS_BACKEND_XINPUT,COMMS_BACKEND_DINPUT,COMMS_BACKEND_NINTENDO_SWITCH,
         COMMS_BACKEND_CONFIGURATOR,COMMS_BACKEND_GAMECUBE,COMMS_BACKEND_N64,COMMS_BACKEND_NES,COMMS_BACKEND_SNES};
@@ -200,6 +201,7 @@ int main(int argc, char **argv) {
     }
     // Co-operating host observes changed pull-up and enumerates from scratch.
     reset_bus();
+    assert(routed_usb_session() == 0);
     const auto final_device=device_descriptor();
     if (final_id==COMMS_BACKEND_XINPUT) {
         const std::array<uint8_t,4> id{0x38,0x07,0x26,0x47};
@@ -212,6 +214,7 @@ int main(int argc, char **argv) {
     const auto configuration=ep0_reply;
     assert(configuration.size()>75 && configuration[4]==3);
     set_configuration();
+    assert(routed_usb_session() == initial_epoch + 1);
     if (final_id==COMMS_BACKEND_XINPUT) {
         // XInput is first after Serial.end resets the configuration; CDC follows.
         assert(configuration[9+5]==TUSB_CLASS_VENDOR_SPECIFIC && configuration[9+6]==0x5d);
@@ -255,7 +258,6 @@ void tud_event_hook_cb(uint8_t, uint32_t, bool) {}
 void tud_hid_report_complete_cb(uint8_t, const uint8_t *, uint16_t) {}
 bool tud_hid_set_idle_cb(uint8_t, uint8_t) { return true; }
 void tud_hid_set_protocol_cb(uint8_t, uint8_t) {}
-void tud_mount_cb() {}
 void tud_resume_cb() {}
 void tud_suspend_cb(bool) {}
 void tud_umount_cb() {}

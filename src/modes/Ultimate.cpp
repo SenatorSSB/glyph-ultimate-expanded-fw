@@ -1,5 +1,6 @@
 /* Ultimate profile by Taker */
 #include "modes/Ultimate.hpp"
+#include "core/RoutedGameplayStream.hpp"
 #include "modes/UltimateProfileConfig.hpp"
 #include "modes/UltimateNativeEvaluator.hpp"
 #include "modes/UltimateProfileEvaluator.hpp"
@@ -784,21 +785,73 @@ void Ultimate::SetConfig(GameModeConfig &config, const UltimateProfile *profile,
     _profile = nullptr; _native = nullptr; _native_generation = 0;
     _engine = config.ultimate_profile_engine == 1 || (profile && profile->schema_version == ultimate_native::kSchema)
         ? Engine::NativeUnavailable : Engine::Legacy;
+    // Legacy profiles can bind any post-pair bit to an ordinary button.
+    // Preserve such packages for READ/export, and require conversion before gameplay.
+    if (config.socd_pairs_count) {
+        _engine = Engine::NativeUnavailable;
+        return;
+    }
     if (_engine == Engine::NativeUnavailable) {
         if (config.ultimate_profile_engine == 1 && profile && profile->schema_version == ultimate_native::kSchema &&
             native && native->published && ultimate_native::IsOwnedView(*native) && ultimate_native::ContextMatches(*native, config)) {
-            _profile = profile; _native = native; _native_generation = native->generation; _engine = Engine::NativeAbi1;
+            if (native->engine_abi == ultimate_native::kEngineAbi) {
+                _engine = Engine::NativeAbi1;
+            } else if ((native->engine_abi == ultimate_native::kRoutedAbi ||
+                        native->engine_abi == ultimate_native::kBundleAbi) && _routed_activation < UINT32_MAX) {
+                // Same-ID reloads and in-place row rebinds are fresh activations.
+                // A serial can never alias an earlier live attachment after wrap.
+                ++_routed_activation;
+                _engine = native->engine_abi == ultimate_native::kBundleAbi ? Engine::NativeAbi3 : Engine::NativeAbi2;
+            } else {
+                return;
+            }
+            _profile = profile; _native = native; _native_generation = native->generation;
         }
     } else _profile = profile;
 }
 
+void Ultimate::UpdateOutputs(const InputState &inputs, OutputState &outputs, CommunicationBackendId backend) {
+    if (UsesRoutedStream() || _engine == Engine::NativeUnavailable) {
+        // A direct call has no gameplay attachment and owns no measured frame.
+        ultimate_native::Neutral(outputs);
+        return;
+    }
+    ControllerMode::UpdateOutputs(inputs, outputs, backend);
+}
+
 void Ultimate::UpdatePreprocessedOutputs(const ResolvedInputContext &context, OutputState &outputs, CommunicationBackendId backend) {
-    if (_engine == Engine::NativeUnavailable) { ultimate_native::Neutral(outputs); return; }
+    // Routed programs require an explicit gameplay stream owner.
+    if (_engine == Engine::NativeUnavailable || UsesRoutedStream()) { ultimate_native::Neutral(outputs); return; }
     if (_engine == Engine::NativeAbi1) {
         if (!_native || _native->generation != _native_generation || !ultimate_native::Evaluate(*_native, context, *this, outputs)) ultimate_native::Neutral(outputs);
         return;
     }
     ControllerMode::UpdatePreprocessedOutputs(context, outputs, backend);
+}
+
+void Ultimate::UpdateRoutedOutputs(const InputState &inputs, OutputState &outputs, RoutedGameplayStream &stream) {
+    const auto *view = _native;
+    const uint32_t activation = _routed_activation;
+    const uint32_t generation = _native_generation;
+    if (!UsesRoutedStream() || !activation || !view || !generation || view->generation != generation) {
+        stream.Retire();
+        ultimate_native::Neutral(outputs);
+        return;
+    }
+    if (stream.activation != activation) stream.Retire();
+    InputState remapped = inputs;
+    HandleRemap(inputs, remapped);
+    // Routed admission excludes generic SOCD pairs. The untouched Nunchuk
+    // tail and the native downstream rules read the same remapped snapshot.
+    const ResolvedInputContext context{inputs, remapped, remapped};
+    if (ultimate_native::EvaluateRouted(*view, context, *this, outputs, stream.axes) &&
+        _native == view && _routed_activation == activation && _native_generation == generation &&
+        view->valid && view->published && view->generation == generation) {
+        stream.activation = activation;
+    } else {
+        stream.Retire();
+        ultimate_native::Neutral(outputs);
+    }
 }
 
 void Ultimate::UpdateDigitalOutputs(const InputState &inputs, OutputState &outputs) {

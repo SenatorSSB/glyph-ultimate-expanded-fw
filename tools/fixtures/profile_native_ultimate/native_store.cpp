@@ -125,10 +125,12 @@ int main(int argc,char **argv) {
     active=store.Activate(1,&status);require(active&&store.ActiveRevision()==3&&store.ActiveNativeView(),"reference reboot activates latest selected native revision");mode.SetConfig(mc,active,store.ActiveNativeView());require(mode.ActiveEngine()==Ultimate::Engine::NativeAbi1,"native reinitialization context valid");
     active=store.Activate(2,&status);require(active&&store.ActiveId()==2&&store.ActiveRevision()==3,"second native selection after reboot");
     test_actual_store_selector(store,mc);
-    // Real integrity corruption falls back only to a same-kind previous record.
+    // The prior bytes remain inspectable after current-record corruption. Gameplay refuses fallback.
     auto path=record_path(1,3);size_t size=0;require(CheckedStorage::Stat(path.c_str(),&size,Kind::Record).outcome==Outcome::Ok,"current native record stat");Bytes corrupted(size);{CheckedStorage::File file;require(bool(CheckedStorage::Open(file,path.c_str(),false,Kind::Record)),"record open");auto result=CheckedStorage::Read(file,corrupted.data(),size);require(bool(result)&&result.bytes==size&&bool(CheckedStorage::Close(file)),"record exact read");}
     corrupted.back()^=1;require(bool(CheckedStorage::WriteFile(path.c_str(),corrupted.data(),corrupted.size(),Kind::Record)),"host corrupt current record");
-    active=store.Activate(1,&status);require(active&&status==Status::RecoveredPrevious&&store.ActiveRevision()==2&&active->schema_version==5,"corrupt native current recovers same-kind previous");
+    require(store.Health(1)==ProfileStore::RecordHealth::RecoveredPrevious,"native previous intact for recovery inspection");
+    active=store.Activate(1,&status,&mc);require(!active&&status==Status::Invalid&&!store.ActiveNativeView(),"corrupt native current refuses previous playback");
+    active=store.Activate(2,&status);require(active&&status==Status::Ok,"healthy native control for context mismatch");
     GameModeConfig wrong=mc;wrong.button_remapping_count=1;wrong.button_remapping[0]={BTN_RF1,BTN_LF1};neutral_unavailable(wrong,active,store.ActiveNativeView());
     wrong=mc;wrong.ultimate_profile_engine=0;neutral_unavailable(wrong,active,store.ActiveNativeView());
     require(store.Activate(999,&status)==nullptr,"missing native reference");neutral_unavailable(mc,nullptr,nullptr);

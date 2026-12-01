@@ -1,0 +1,102 @@
+{
+  "multi": {
+    "name": "ABI3 Multi",
+    "mode": "MODE_ULTIMATE",
+    "ultimate_profile_engine": 1,
+    "layout_plate": "LAYOUT_PLATE_PLATFORM_FIGHTER",
+    "managed_format": 1,
+    "owned_profile_id": "assigned by CREATE",
+    "button_remapping": [],
+    "socd_pairs": [],
+    "activation_binding": [],
+    "menu_button_icon": [],
+    "rgb_config": 0,
+    "applicable_backends": [
+      "COMMS_BACKEND_GAMECUBE",
+      "COMMS_BACKEND_XINPUT",
+      "COMMS_BACKEND_DINPUT",
+      "COMMS_BACKEND_NINTENDO_SWITCH"
+    ],
+    "preprocessing_sha256": "e7298560afc19a2b38cbf554669262e3fadbd4166c9ee0561bfdcc9e4292fce6"
+  },
+  "last": {
+    "name": "ABI3 Last",
+    "mode": "MODE_ULTIMATE",
+    "ultimate_profile_engine": 1,
+    "layout_plate": "LAYOUT_PLATE_PLATFORM_FIGHTER",
+    "managed_format": 1,
+    "owned_profile_id": "assigned by CREATE",
+    "button_remapping": [],
+    "socd_pairs": [],
+    "activation_binding": [],
+    "menu_button_icon": [],
+    "rgb_config": 0,
+    "applicable_backends": [
+      "COMMS_BACKEND_GAMECUBE",
+      "COMMS_BACKEND_XINPUT",
+      "COMMS_BACKEND_DINPUT",
+      "COMMS_BACKEND_NINTENDO_SWITCH"
+    ],
+    "preprocessing_sha256": "e7298560afc19a2b38cbf554669262e3fadbd4166c9ee0561bfdcc9e4292fce6"
+  },
+  "nr": {
+    "name": "ABI3 Nr",
+    "mode": "MODE_ULTIMATE",
+    "ultimate_profile_engine": 1,
+    "layout_plate": "LAYOUT_PLATE_PLATFORM_FIGHTER",
+    "managed_format": 1,
+    "owned_profile_id": "assigned by CREATE",
+    "button_remapping": [],
+    "socd_pairs": [],
+    "activation_binding": [],
+    "menu_button_icon": [],
+    "rgb_config": 0,
+    "applicable_backends": [
+      "COMMS_BACKEND_GAMECUBE",
+      "COMMS_BACKEND_XINPUT",
+      "COMMS_BACKEND_DINPUT",
+      "COMMS_BACKEND_NINTENDO_SWITCH"
+    ],
+    "preprocessing_sha256": "e7298560afc19a2b38cbf554669262e3fadbd4166c9ee0561bfdcc9e4292fce6"
+  },
+  "sparse": {
+    "name": "ABI3 Sparse",
+    "mode": "MODE_ULTIMATE",
+    "ultimate_profile_engine": 1,
+    "layout_plate": "LAYOUT_PLATE_PLATFORM_FIGHTER",
+    "managed_format": 1,
+    "owned_profile_id": "assigned by CREATE",
+    "button_remapping": [],
+    "socd_pairs": [],
+    "activation_binding": [],
+    "menu_button_icon": [],
+    "rgb_config": 0,
+    "applicable_backends": [
+      "COMMS_BACKEND_GAMECUBE",
+      "COMMS_BACKEND_XINPUT",
+      "COMMS_BACKEND_DINPUT",
+      "COMMS_BACKEND_NINTENDO_SWITCH"
+    ],
+    "preprocessing_sha256": "e7298560afc19a2b38cbf554669262e3fadbd4166c9ee0561bfdcc9e4292fce6"
+  },
+  "fixed": {
+    "name": "ABI3 Fixed",
+    "mode": "MODE_ULTIMATE",
+    "ultimate_profile_engine": 1,
+    "layout_plate": "LAYOUT_PLATE_PLATFORM_FIGHTER",
+    "managed_format": 1,
+    "owned_profile_id": "assigned by CREATE",
+    "button_remapping": [],
+    "socd_pairs": [],
+    "activation_binding": [],
+    "menu_button_icon": [],
+    "rgb_config": 0,
+    "applicable_backends": [
+      "COMMS_BACKEND_GAMECUBE",
+      "COMMS_BACKEND_XINPUT",
+      "COMMS_BACKEND_DINPUT",
+      "COMMS_BACKEND_NINTENDO_SWITCH"
+    ],
+    "preprocessing_sha256": "e7298560afc19a2b38cbf554669262e3fadbd4166c9ee0561bfdcc9e4292fce6"
+  }
+}

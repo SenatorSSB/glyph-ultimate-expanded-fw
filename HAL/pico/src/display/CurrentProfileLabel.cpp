@@ -19,13 +19,19 @@ const char *current_profile_label(const InputMode *mode, CommunicationBackendId 
         mode != &ultimate_mode || context->mode_id != MODE_ULTIMATE ||
         config.ultimate_profile_store_format != ProfileStore::kCompactConfigFormat ||
         context->ultimate_profile_engine != 1 || !context->ultimate_profile_id ||
-        ultimate_mode.ActiveEngine() != Ultimate::Engine::NativeAbi1 ||
+        !ultimate_mode.HasNativeEngine() ||
         !profile_store.IsReady() || profile_store.IsReadOnlyRecovery() ||
         context->ultimate_profile_id != profile_store.ActiveId() ||
         ultimate_mode.SelectedProfile() != profile_store.ActiveProfile() ||
         !ultimate_mode.SelectedProfile() ||
         ultimate_mode.SelectedProfile()->schema_version != ultimate_native::kSchema)
         return fallback;
+
+    // The display receives the primary Mk6 backend ID. An unsupported output
+    // transport emits neutral for a routed program.
+    if (ultimate_mode.UsesRoutedStream() && backend != COMMS_BACKEND_GAMECUBE &&
+        backend != COMMS_BACKEND_XINPUT && backend != COMMS_BACKEND_DINPUT &&
+        backend != COMMS_BACKEND_NINTENDO_SWITCH) return fallback;
 
     // SetConfig already validated the native context at boot. Re-check only
     // immutable execution identity here: hashing/validation uses shared scratch

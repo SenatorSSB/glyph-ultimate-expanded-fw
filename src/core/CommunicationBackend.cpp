@@ -2,6 +2,7 @@
 
 #include "core/ControllerMode.hpp"
 #include "core/InputSource.hpp"
+#include "core/NativeTargetMetrics.hpp"
 #include "core/state.hpp"
 
 #include <config.pb.h>
@@ -47,9 +48,63 @@ void CommunicationBackend::ResetOutputs() {
 }
 
 void CommunicationBackend::UpdateOutputs() {
-    //ResetOutputs();
-    if (_gamemode != nullptr) {
-        _gamemode->UpdateOutputs(_inputs, _outputs, BackendId());
+    InputMode *mode = _gamemode.load(std::memory_order_acquire);
+    if (!mode || !mode->UsesRoutedStream()) {
+        DiscardFailedGameplayFrame();
+        if (mode) mode->UpdateOutputs(_inputs, _outputs, BackendId());
+        return;
+    }
+
+    UpdateAttachedRoutedOutputs(mode);
+}
+
+void CommunicationBackend::UpdateAttachedRoutedOutputs(InputMode *mode) {
+    // Only the audited gameplay receivers advance a routed stream. Display,
+    // physical input viewer and LED readers never evaluate a routed frame.
+    const uint32_t session = RoutedSession();
+    if (!session) {
+        _routed.Retire();
+        ResetOutputs();
+#if GLYPH_NATIVE_TARGET_METRICS
+        if (SupportsRoutedGameplay()) {
+            const uint32_t end = native_metrics::Now();
+            native_metrics::RecordFrame(end, end, 0, 0);
+        }
+#endif
+        return;
+    }
+#if GLYPH_NATIVE_TARGET_METRICS
+    const uint32_t begin = native_metrics::Now();
+    const uint32_t generation = mode->DiagnosticNativeGeneration();
+#endif
+    if (_routed.attachment_changed.load(std::memory_order_acquire)) {
+        _routed.attachment_changed.store(false, std::memory_order_release);
+        _routed.Retire();
+    }
+    if (_routed.session != session) {
+        _routed.Retire();
+        _routed.session = session;
+    }
+    mode->UpdateRoutedOutputs(_inputs, _outputs, _routed);
+    if (_routed.attachment_changed.load(std::memory_order_acquire) ||
+        _gamemode.load(std::memory_order_acquire) != mode || RoutedSession() != session) {
+        _routed.Retire();
+        ResetOutputs();
+    }
+#if GLYPH_NATIVE_TARGET_METRICS
+    const uint32_t end = native_metrics::Now();
+    const uint32_t after = mode->DiagnosticNativeGeneration();
+    // A generation mismatch carries its own refusal reason. A same-generation
+    // refusal (including a changed receiver session) uses the zero pair.
+    if (_routed.activation || generation != after) native_metrics::RecordFrame(begin, end, generation, after);
+    else native_metrics::RecordFrame(begin, end, 0, 0);
+#endif
+}
+
+void CommunicationBackend::DiscardFailedGameplayFrame() {
+    if (_routed.activation) {
+        _routed.Retire();
+        ResetOutputs();
     }
 }
 
@@ -58,9 +113,10 @@ CommunicationBackendId CommunicationBackend::BackendId() {
 }
 
 void CommunicationBackend::SetGameMode(InputMode *gamemode) {
-    _gamemode = gamemode;
+    _gamemode.store(gamemode, std::memory_order_release);
+    _routed.attachment_changed.store(true, std::memory_order_release);
 }
 
 InputMode *CommunicationBackend::CurrentGameMode() {
-    return _gamemode;
+    return _gamemode.load(std::memory_order_acquire);
 }

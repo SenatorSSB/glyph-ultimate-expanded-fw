@@ -39,8 +39,11 @@ def dump_profile(profile):
     text=json.dumps(profile,indent=2,ensure_ascii=False)
     return re.sub(r'\[\n\s+(\d+),\n\s+(\d+)\n\s+\]',r'[\1, \2]',text)+'\n'
 
+def parse_json(text):
+    return json.loads(text,object_pairs_hook=_pairs,parse_constant=lambda x:(_ for _ in ()).throw(ValueError('invalid JSON constant '+x)))
+
 def load_json(path):
-    return json.loads(Path(path).read_text(),object_pairs_hook=_pairs,parse_constant=lambda x:(_ for _ in ()).throw(ValueError('invalid JSON constant '+x)))
+    return parse_json(Path(path).read_text())
 
 def _schema_check(value,schema,path='$'):
     """Dependency-free evaluator for the exact finite keywords in our schema."""

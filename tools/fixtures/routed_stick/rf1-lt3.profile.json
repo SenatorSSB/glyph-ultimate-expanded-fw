@@ -1,0 +1,132 @@
+{
+  "format": "glyph-native-ultimate-profile",
+  "formatVersion": 2,
+  "name": "Routed RF1 and LT3 host fixture",
+  "provenance": {
+    "kind": "authoredSourceV2"
+  },
+  "preprocessing": {
+    "mode": "MODE_ULTIMATE",
+    "remaps": [],
+    "socd": []
+  },
+  "tables": {
+    "Grid": {
+      "slot": 0,
+      "directions": {
+        "1": [28, 28],
+        "2": [128, 28],
+        "3": [228, 28],
+        "4": [28, 128],
+        "5": [128, 128],
+        "6": [228, 128],
+        "7": [28, 228],
+        "8": [128, 228],
+        "9": [228, 228]
+      }
+    }
+  },
+  "conditions": [],
+  "directionSources": [
+    {
+      "name": "ls",
+      "left": "false",
+      "right": "false",
+      "down": "false",
+      "up": "false"
+    },
+    {
+      "name": "rs",
+      "left": "false",
+      "right": "false",
+      "down": "false",
+      "up": "false"
+    }
+  ],
+  "defaultTable": "Grid",
+  "leftStickSource": "ls",
+  "rightStickSource": "rs",
+  "gates": {
+    "mode": "false",
+    "leftStickDigital": "true",
+    "rightStickDigital": "true",
+    "dpad": "false"
+  },
+  "dpad": {
+    "routeToDpad": false,
+    "bypassLeftStick": false,
+    "suppressLeftStickDigital": false
+  },
+  "tableRules": [],
+  "digitalBindings": [],
+  "analogEffects": [
+    {
+      "target": "leftStick",
+      "priority": 1,
+      "activation": "true",
+      "gate": "true",
+      "gateInverted": false,
+      "skipWhenDpadBypass": false,
+      "winnerTable": "any",
+      "source": "ls",
+      "coordinates": {
+        "mode": "selectedTable"
+      }
+    }
+  ],
+  "digitalPostMask": {
+    "gate": "false",
+    "set": [],
+    "clear": [],
+    "inverted": false
+  },
+  "metadata": {
+    "description": "Host fixture for logical direction edges and alias continuity.",
+    "character": null
+  },
+  "routingPredicates": [
+    {
+      "name": "layer",
+      "all": [
+        "original:LT3"
+      ],
+      "any": [],
+      "none": []
+    }
+  ],
+  "assignments": [
+    {
+      "physical": "LF3",
+      "base": "leftStickLeft",
+      "overrides": []
+    },
+    {
+      "physical": "RF1",
+      "base": "buttonA",
+      "overrides": [
+        {
+          "predicate": "layer",
+          "priority": 1,
+          "action": "leftStickRight"
+        }
+      ]
+    },
+    {
+      "physical": "RF2",
+      "base": "none",
+      "overrides": [
+        {
+          "predicate": "layer",
+          "priority": 1,
+          "action": "leftStickRight"
+        }
+      ]
+    }
+  ],
+  "axisPolicies": {
+    "lsHorizontal": "last",
+    "lsVertical": "off",
+    "rsHorizontal": "off",
+    "rsVertical": "off"
+  }
+}

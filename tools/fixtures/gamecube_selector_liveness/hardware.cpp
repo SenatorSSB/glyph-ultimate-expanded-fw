@@ -89,7 +89,11 @@ struct CommunicationBackend {
  Outputs _outputs;
  CommunicationBackend(InputState&,InputSource**,size_t){}
  virtual CommunicationBackendId BackendId(){return COMMS_BACKEND_GAMECUBE;}
+ virtual void SendReport(){}
+ virtual bool SupportsRoutedGameplay() const {return false;}
+ virtual uint32_t RoutedSession() const {return 0;}
  void ScanInputs(InputScanSpeed speed){if(speed==InputScanSpeed::FAST){++fast_scans;if(on_fast_scan)on_fast_scan();}}
  void UpdateOutputs(){++updates;}
+ void DiscardFailedGameplayFrame(){}
 };
 struct RP {void idleOtherCore(){++starts;}void resumeOtherCore(){}} rp2040;

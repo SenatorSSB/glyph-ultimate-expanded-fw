@@ -5113,14 +5113,14 @@
       },
       "checker_id": "final_usb_gamepad_enumeration",
       "defines_main": true,
-      "file_size_bytes": 8573,
+      "file_size_bytes": 8624,
       "hard_coded_branch_like_strings": [],
       "imported_local_modules": [],
       "imports_argparse": true,
       "imports_glyph_checker_context": false,
       "invokes_git": false,
       "invokes_subprocess": true,
-      "line_count": 137,
+      "line_count": 138,
       "parse_error": null,
       "path": "tools/check_glyph_final_usb_gamepad_enumeration.py",
       "potential_branch_identity_signals": [],
@@ -5133,6 +5133,7 @@
         "HAL/pico/include/comms/backend_init.hpp",
         "HAL/pico/src/comms/DInputBackend.cpp",
         "HAL/pico/src/comms/NintendoSwitchBackend.cpp",
+        "HAL/pico/src/comms/RoutedUsbSession.cpp",
         "HAL/pico/src/comms/XInputBackend.cpp",
         "HAL/pico/src/comms/backend_init.cpp",
         "include/Adafruit_USBD_XInput.hpp",
@@ -5156,7 +5157,7 @@
         "tools/fixtures/switch_readiness/usb_host"
       ],
       "runtime_config_relevance_signals": [],
-      "sha256": "0259bd3b1bcd7358d53381bfa9097c457cd9af1a37b630387ce3f2707bfc5608",
+      "sha256": "e4e0271a71ccea4d2dca7b0d7cd80a78d5f154c2d4dce16ee224d519f7f7a973",
       "static_signals": {
         "agent_framework": false,
         "candidate_generation": false,
@@ -7963,7 +7964,7 @@
       "runtime_config_relevance_signals": [
         "runtime_config_docs"
       ],
-      "sha256": "a3c53ad219f70dabd4cd491834f8d8707a1bee6f8dfe7143664cb5920cdf1b3f",
+      "sha256": "9f536256c3b601d068e534d74283c279617019f62e68b0f162480cc23b00a80d",
       "static_signals": {
         "agent_framework": false,
         "candidate_generation": false,
@@ -12363,7 +12364,7 @@
       },
       "checker_id": "profile_native_ultimate",
       "defines_main": true,
-      "file_size_bytes": 37947,
+      "file_size_bytes": 38875,
       "hard_coded_branch_like_strings": [
         "design_evidence/maximum-native.body",
         "evidence."
@@ -12373,7 +12374,7 @@
       "imports_glyph_checker_context": false,
       "invokes_git": true,
       "invokes_subprocess": true,
-      "line_count": 428,
+      "line_count": 441,
       "parse_error": null,
       "path": "tools/check_glyph_profile_native_ultimate.py",
       "potential_branch_identity_signals": [
@@ -12411,6 +12412,7 @@
         "src/glyph_config_validation.cpp",
         "src/lfs.c",
         "src/lfs_util.c",
+        "src/modes",
         "src/modes/CustomControllerMode.cpp",
         "src/modes/Ultimate.cpp",
         "src/modes/UltimateNativeEvaluator.cpp",
@@ -12430,7 +12432,7 @@
       "runtime_config_relevance_signals": [
         "runtime_config_docs"
       ],
-      "sha256": "6cddd72b4d56c1ac8dbe12317892b02a3dcd0e915b5a53f287824bbc4a2dd227",
+      "sha256": "c082814c4b80d5210610c59ad92b411623d9d176073100cb67bcbb9f29f77691",
       "static_signals": {
         "agent_framework": false,
         "candidate_generation": false,

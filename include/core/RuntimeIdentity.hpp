@@ -30,7 +30,8 @@ inline Snapshot Observe(CommunicationBackend *primary, const Config &config,
         }
     }
     if (!s.row || context->mode_id != MODE_ULTIMATE) { s.status = Status::ContextUnavailable; return s; }
-    if (ultimate.ActiveEngine() == Ultimate::Engine::NativeUnavailable) {
+    if (ultimate.ActiveEngine() == Ultimate::Engine::NativeUnavailable ||
+        (ultimate.UsesRoutedStream() && !primary->SupportsRoutedGameplay())) {
         s.status = Status::SnapshotUnavailable; return s;
     }
     const UltimateProfile *profile = ultimate.SelectedProfile();
@@ -55,7 +56,7 @@ inline Snapshot Observe(CommunicationBackend *primary, const Config &config,
     const auto *native = ultimate.NativeView();
     const uint32_t native_generation = native ? native->generation : 0;
     if (profile->schema_version == ultimate_native::kSchema &&
-        (context->ultimate_profile_engine != 1 || ultimate.ActiveEngine() != Ultimate::Engine::NativeAbi1 ||
+        (context->ultimate_profile_engine != 1 || !ultimate.HasNativeEngine() ||
          !native || native != store.ActiveNativeView() || !ultimate_native::IsOwnedView(*native) || !native->published ||
          !native_generation || ultimate.NativeGeneration() != native_generation ||
          !ultimate_native::ContextMatches(*native, *context) || !ultimate_native::Lease(*profile) ||

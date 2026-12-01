@@ -1,0 +1,441 @@
+{
+  "commit": "7e65d6c1a0a38a3009a0e57e23dd0b2ab46f2af3",
+  "tree": "74a3824194e4c37a92624898f230812e18038f6f",
+  "target": "glyph_mk6",
+  "source_manifest": "public_package_baseline.v1.json",
+  "source_manifest_sha256": "e8c011a8c41174f842bc651d7ac55b8c8642bae6806d3bef09143e540ffd386a",
+  "protected_inputs": 334,
+  "artifacts": {
+    "firmware.elf": {
+      "bytes": 5768176,
+      "sha256": "45ffd0eb3f5a5de5cd01fa40e0fe12d4e860953db4d6e381192d3558ff6ad3c3"
+    },
+    "firmware.map": {
+      "bytes": 4782990,
+      "sha256": "73621ad319a40c861690136c64c1fae223f8ac94ff28fe3e800406379f3340d5"
+    },
+    "firmware.bin": {
+      "bytes": 673100,
+      "sha256": "a8bd437f45fa442f450f53b495a2d87d6c0be976c41d7b301b98aa3c7460b5ff"
+    },
+    "firmware.uf2": {
+      "bytes": 1346560,
+      "sha256": "57d949ef2c1f619dfb6edd4d2f1427ba7f3f412e7b1f8294602cf29884d72005"
+    }
+  },
+  "compiler": "arm-none-eabi-g++ (GCC) 12.3.0",
+  "compiler_sha256": "ce911118c96964b17d1ba0f7607ca7ec78565981c9f7f5447a1831e1bb8d9a1c",
+  "platformio": "PlatformIO Core, version 6.1.19",
+  "platform": {
+    "directory": "raspberrypi",
+    ".git/.piopm": "6fa7dfec40d44b98c3390ccd5e9d07b171fe5e923ecacc7a56137e813d5a0493",
+    "resolved_spec": {
+      "type": "platform",
+      "name": "raspberrypi",
+      "version": "1.14.0+sha.5e87ae3",
+      "spec": {
+        "owner": null,
+        "id": null,
+        "name": "platform-raspberrypi",
+        "requirements": null,
+        "uri": "git+https://github.com/maxgerhardt/platform-raspberrypi.git#5e87ae34ca025274df25b3303e9e9cb6c120123c"
+      }
+    },
+    "platform.json": "0a231fcd03b7237339210b431260169f426c77dc877121620f9ec524b482c0fd",
+    "revision": "5e87ae34ca025274df25b3303e9e9cb6c120123c"
+  },
+  "packages": [
+    {
+      "directory": "framework-arduinopico",
+      ".git/.piopm": "3247bd444e925f1465a90b4009e7075a826de6dc0f672a275697f9d77958d3a0",
+      "resolved_spec": {
+        "type": "tool",
+        "name": "framework-arduinopico",
+        "version": "1.30603.0+sha.32e74d0",
+        "spec": {
+          "owner": "earlephilhower",
+          "id": null,
+          "name": "framework-arduinopico",
+          "requirements": null,
+          "uri": "git+https://github.com/earlephilhower/arduino-pico.git#3.6.3"
+        }
+      },
+      "package.json": "0aa78013e54caef261f2fd38b12ac84ce16c8f1e5dcba5660be6846e888c8960",
+      "revision": "32e74d024e5e3ee5e7ec9593f5a4101641c61897"
+    },
+    {
+      "directory": "tool-picotool-rp2040-earlephilhower",
+      ".piopm": "846ed1e1a282ff9eb9809a62714e13acab59b517d4390d30fe6be0d79e986996",
+      "resolved_spec": {
+        "type": "tool",
+        "name": "tool-picotool-rp2040-earlephilhower",
+        "version": "5.120300.240827",
+        "spec": {
+          "owner": "platformio",
+          "id": null,
+          "name": "tool-picotool-rp2040-earlephilhower",
+          "requirements": null,
+          "uri": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/2.2.0/aarch64-apple-darwin20.4.picotool-8a9af99.240827.tar.gz"
+        }
+      },
+      "package.json": "71dc135226e9bc30be4b8bdd9f8aed3e1604c9c1b519bec41c24a11b9513446e"
+    },
+    {
+      "directory": "tool-scons",
+      ".piopm": "bac2a7e09eee987cd8fe7a705751e1b85367f4ea6afcb7540a7b366914f952f7",
+      "resolved_spec": {
+        "type": "tool",
+        "name": "tool-scons",
+        "version": "4.40801.0",
+        "spec": {
+          "owner": "platformio",
+          "id": 8192,
+          "name": "tool-scons",
+          "requirements": null,
+          "uri": null
+        }
+      },
+      "package.json": "a9543d5b24b39d0203bc2c4c4e8ae62db6eb8842bd15d09f11d2b7a4628fe4db"
+    },
+    {
+      "directory": "toolchain-rp2040-earlephilhower",
+      ".piopm": "7b8ecbb8232b800261f70c1ea483016181f33dfd1dd04bd163715b11e0f214c8",
+      "resolved_spec": {
+        "type": "tool",
+        "name": "toolchain-rp2040-earlephilhower",
+        "version": "5.120300.240127",
+        "spec": {
+          "owner": "earlephilhower",
+          "id": null,
+          "name": "toolchain-rp2040-earlephilhower",
+          "requirements": null,
+          "uri": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/2.2.0/aarch64-apple-darwin20.4.arm-none-eabi-d04e724.240127.tar.gz"
+        }
+      },
+      "package.json": "2d4cbf63aee9cc13f3b2a8344aebef39338afbf15850602e39a97ce6956ca086"
+    }
+  ],
+  "libraries": [
+    {
+      "directory": "Adafruit BusIO",
+      ".piopm": "771c328575dfedeba2d82d66b318b686bdd6b47e2c241f5a40d733e9809307ce",
+      "resolved_spec": {
+        "type": "library",
+        "name": "Adafruit BusIO",
+        "version": "1.17.4",
+        "spec": {
+          "owner": "adafruit",
+          "id": 6214,
+          "name": "Adafruit BusIO",
+          "requirements": null,
+          "uri": null
+        }
+      },
+      "library.properties": "1f1c13c18d84a15f71e8e833aeaf1ada2d505cc915485174167ea661ed085194"
+    },
+    {
+      "directory": "Adafruit GFX Library",
+      ".piopm": "f8bb427fe1e24fdd1e030afffea197fe5a5bc778a10b1eaa2956c5fd57365e35",
+      "resolved_spec": {
+        "type": "library",
+        "name": "Adafruit GFX Library",
+        "version": "1.12.6",
+        "spec": {
+          "owner": "adafruit",
+          "id": 13,
+          "name": "Adafruit GFX Library",
+          "requirements": null,
+          "uri": null
+        }
+      },
+      "library.properties": "e6b702f2d0463216bf4b89d10c1701ae0de2aabbee42f7088054e9e21949cc31"
+    },
+    {
+      "directory": "Adafruit SSD1306",
+      ".piopm": "c39f52a48dd9d76de5c2b65ffb58035ae6c88af25ed68f6a55b17b43574aaffe",
+      "resolved_spec": {
+        "type": "library",
+        "name": "Adafruit SSD1306",
+        "version": "2.5.16",
+        "spec": {
+          "owner": "adafruit",
+          "id": 135,
+          "name": "Adafruit SSD1306",
+          "requirements": null,
+          "uri": null
+        }
+      },
+      "library.properties": "add4210c5437de9540566ba4834d9e7883fb0981e478b2ae40dc99bb7c86f219"
+    },
+    {
+      "directory": "Adafruit_TinyUSB_XInput",
+      ".git/.piopm": "ba4d4e00dce9a93d0a93824ca4ccd7fc21229638699ebb93501f8c99d59798d5",
+      "resolved_spec": {
+        "type": "library",
+        "name": "Adafruit_TinyUSB_XInput",
+        "version": "0.0.0+20260526010944.sha.4b5617b",
+        "spec": {
+          "owner": null,
+          "id": null,
+          "name": "Adafruit_TinyUSB_XInput",
+          "requirements": null,
+          "uri": "git+https://github.com/JonnyHaystack/Adafruit_TinyUSB_XInput#4b5617b"
+        }
+      },
+      "library.json": "d8d7d30be4177e9357a8804b3d5e5fbc1ddf73488af15b04c08215d877acbd8d",
+      "revision": "4b5617b19294e808ce1d950a69e6e5cc96f4ec06"
+    },
+    {
+      "directory": "CRC32",
+      ".piopm": "413964b58623a8c73c34ace434d25279f49a733a6c7ce1e24873e6e2c217fb5e",
+      "resolved_spec": {
+        "type": "library",
+        "name": "CRC32",
+        "version": "2.0.1",
+        "spec": {
+          "owner": "bakercp",
+          "id": 1202,
+          "name": "CRC32",
+          "requirements": null,
+          "uri": null
+        }
+      },
+      "library.properties": "5be5d90979c0cfe05b5e67ddab7bd23b85d85c7f6b835beefae7819bcf4675ca"
+    },
+    {
+      "directory": "FastLED",
+      ".git/.piopm": "60b5093cec2fc8bba5732a583ee36b1f4f74e3500bafdc2ff2b7fbc5a9c0c115",
+      "resolved_spec": {
+        "type": "library",
+        "name": "FastLED",
+        "version": "3.6.0+sha.6daa7823c8",
+        "spec": {
+          "owner": null,
+          "id": null,
+          "name": "FastLED",
+          "requirements": null,
+          "uri": "git+https://github.com/FastLED/FastLED#6daa782"
+        }
+      },
+      "library.json": "6e1989adaaf462bc80516f325f37e4ec5c85a109d336eb86e2a12a886c4bca30",
+      "library.properties": "e14e8b44eab57d89f2afc5db7e003efd26b40611a1f7b4a5786ceb8e0c8f2676",
+      "revision": "6daa7823c8f936ca171629a2f501a7ea929837ea"
+    },
+    {
+      "directory": "HayBox-proto",
+      ".git/.piopm": "e3c2aae427f4538bd25d277ba2cb76248b3687ce3962d41588d0db8b82b8c1ce",
+      "resolved_spec": {
+        "type": "library",
+        "name": "HayBox-proto",
+        "version": "0.0.0+sha.db4e2f6",
+        "spec": {
+          "owner": null,
+          "id": null,
+          "name": "HayBox-proto",
+          "requirements": null,
+          "uri": "git+https://github.com/GregTurbo/HayBox-proto#db4e2f6"
+        }
+      },
+      "library.json": "2ce5e98b846ef1451168277b67a4138ad5820365f1f09cb8f2fbf7d33a17951e",
+      "revision": "db4e2f68b5c4ddd407e7c11050a920c4b4ec54c8"
+    },
+    {
+      "directory": "HayBox-proto@src-777dd83f5e06d71aba0103adf11d16aa",
+      ".git/.piopm": "0b4c1862132196c8ad5b2d14603093b6cc36c9b72c99e6b67ed05a66e206486d",
+      "resolved_spec": {
+        "type": "library",
+        "name": "HayBox-proto",
+        "version": "0.0.0+sha.5b2bb5d",
+        "spec": {
+          "owner": null,
+          "id": null,
+          "name": "HayBox-proto",
+          "requirements": null,
+          "uri": "git+https://github.com/JonnyHaystack/HayBox-proto#5b2bb5d"
+        }
+      },
+      "library.json": "2ce5e98b846ef1451168277b67a4138ad5820365f1f09cb8f2fbf7d33a17951e",
+      "revision": "5b2bb5d2c2a212647d5aaef7d5dc794be5197ecb"
+    },
+    {
+      "directory": "Nanopb",
+      ".piopm": "c63fbdb590aea3de6ed97475e8d43f7a5d0b2856a92e04a5f28b0be0cfd2aad3",
+      "resolved_spec": {
+        "type": "library",
+        "name": "Nanopb",
+        "version": "0.4.91",
+        "spec": {
+          "owner": "nanopb",
+          "id": 431,
+          "name": "Nanopb",
+          "requirements": null,
+          "uri": null
+        }
+      },
+      "library.json": "bdb2f01ea6da88c811f5f73689c98dda6eb2fea6ab9bb30074d03ff4150531b5"
+    },
+    {
+      "directory": "PCF8575",
+      ".piopm": "8966d39bfce97e0755f8444b10f768e13cc8a39c47bdc342fbfec4193e4539d5",
+      "resolved_spec": {
+        "type": "library",
+        "name": "PCF8575",
+        "version": "0.2.5",
+        "spec": {
+          "owner": "robtillaart",
+          "id": 12096,
+          "name": "PCF8575",
+          "requirements": null,
+          "uri": null
+        }
+      },
+      "library.json": "e5c92f15c9d10b40a895ed96331b2a0ef440710eb60d37020471c75ccc4b887d",
+      "library.properties": "ece7bb50f2808dfaf628ac332f391a26249dfa880bd62c1deeb86d50b9ff76a9"
+    },
+    {
+      "directory": "PacketIO",
+      ".piopm": "1220dbda0e7880899d0a325d1a35ddbe2c22993177b89f1a03b9e9cb94d36ae7",
+      "resolved_spec": {
+        "type": "library",
+        "name": "PacketIO",
+        "version": "0.3.0",
+        "spec": {
+          "owner": "eric-wieser",
+          "id": 1377,
+          "name": "PacketIO",
+          "requirements": null,
+          "uri": null
+        }
+      },
+      "library.json": "1091365aa24ed74b5b8c646edf7c28f2647a0c92f02996665c4b3cd916c02b18"
+    },
+    {
+      "directory": "arduino-nunchuk",
+      ".piopm": "c96e9a926c39cf913c61241e6190a0c86abffa24a3e3b24bd208aecf7108625e",
+      "resolved_spec": {
+        "type": "library",
+        "name": "arduino-nunchuk",
+        "version": "0.0.0+20260526010943",
+        "spec": {
+          "owner": null,
+          "id": null,
+          "name": "arduino-nunchuk",
+          "requirements": null,
+          "uri": "https://github.com/JonnyHaystack/arduino-nunchuk/archive/refs/tags/v1.0.1.zip"
+        }
+      },
+      "library.json": "29e1a5ba318e91aac03eb00ff0f39d76a46f1f6a3afb38c86ab38fff8e83a922"
+    },
+    {
+      "directory": "nanopb-arduino",
+      ".piopm": "0b3c220ed5736fa464cfc9465907e2b807e0977e0748e96b587d2412bcb662aa",
+      "resolved_spec": {
+        "type": "library",
+        "name": "nanopb-arduino",
+        "version": "1.1.0",
+        "spec": {
+          "owner": null,
+          "id": null,
+          "name": "nanopb-arduino",
+          "requirements": null,
+          "uri": "https://github.com/JonnyHaystack/nanopb-arduino/archive/refs/tags/v1.1.1.zip"
+        }
+      },
+      "library.json": "7921e2464098e0d08c15147df7dd0a131b49812be2739ed37c02c550bf08f4a8"
+    },
+    {
+      "directory": "nes-pio",
+      ".git/.piopm": "95d58b86e1fee78e490dbed92b90af09ce47bebd741da383de8db40aff58225e",
+      "resolved_spec": {
+        "type": "library",
+        "name": "nes-pio",
+        "version": "0.0.0+20240730101251.sha.422f16f",
+        "spec": {
+          "owner": null,
+          "id": null,
+          "name": "nes-pio",
+          "requirements": null,
+          "uri": "git+https://github.com/GregTurbo/nes-pio#422f16f"
+        }
+      },
+      "library.json": "7afd8086bfee7907f963b7b38a3a2bcbfe0136c43ab1e47ea8d6e968d5fdd3fa",
+      "revision": "422f16f6b2ea91b4da1c90876fa2a8b7f0e0a88a"
+    }
+  ],
+  "framework_submodules": [
+    "ece6e68f29c6f406a4434659bcbcfe558baaa3a9 ArduinoCore-API (1.2.0-31-gece6e68)",
+    " e2918652339aa3986f66b32c0a592c1aa72aabc8 libraries/Adafruit_TinyUSB_Arduino (2.3.0)",
+    " 255180be140d252605f28667078201fba588b968 libraries/ESP8266SdFat (1.0.8-70-g255180b)",
+    " 29fdcf092a8dd25605c7c15246b05ee153bbdaa6 libraries/FreeRTOS/lib/FreeRTOS-Kernel (V10.4.0-kernel-only-140-g29fdcf092)",
+    " 4eb3e28dc20d44afe676a6c7e0e6264e29f82abb libraries/HID_Joystick (4eb3e28)",
+    " c0f474695f83d63209fe4ad73ec5d90f27cd9e64 libraries/HID_Keyboard (1.0.2-63-gc0f4746)",
+    " 8bd9d96bd9aa20df2923b9db69fda7744843a143 libraries/HID_Mouse (1.0.1-37-g8bd9d96)",
+    " 6a53d76e90af33f0656333c1db09bd337fa75d23 libraries/LittleFS/lib/littlefs (v2.5.1)",
+    " ec8b5ee63f0e51191ea43bb0c6eac7bfbff3141d libraries/http-parser/lib/http-parser (v2.9.0-21-gec8b5ee)",
+    " 6d60d651a4499a64f2e5b21b4cc08d98cb84b5c1 ota/uzlib (v2.9.5-7-g6d60d65)",
+    " 6a7db34ff63345a7badec79ebea3aaef1712f374 pico-sdk (1.5.1)",
+    " 72ef1732c954d938091467961e41f4aa9b976b34 pico-sdk/lib/btstack (v1.4-2371-g72ef1732c)",
+    " 8ef38a6d32c54f850bff8f189bdca19ded33792a pico-sdk/lib/cyw43-driver (v1.0.1)",
+    " 239918ccc173cb2c2a62f41a40fd893f57faf1d6 pico-sdk/lib/lwip (STABLE-2_1_0_RELEASE-548-g239918cc)",
+    " a77287f8fa6b76f74984121fdafc8563147435c8 pico-sdk/lib/mbedtls (v2.26.0-1947-ga77287f8f)",
+    " 86c416d4c0fb38432460b3e11b08b9de76941bf5 pico-sdk/lib/tinyusb (0.15.0)",
+    " 8e5e89e8e132c0fd90e72d5422e5d3d68232b756 pico-sdk/lib/tinyusb/hw/mcu/allwinner (heads/main)",
+    " 91060164afe239fcb394122e8bf9eb24d3194eb1 pico-sdk/lib/tinyusb/hw/mcu/bridgetek/ft9xx/ft90x-sdk (v2.6.0_release-7-g9106016)",
+    " 08370086080759ed54ac1136d62d2ad24c6fa267 pico-sdk/lib/tinyusb/hw/mcu/broadcom (0837008)",
+    " fc62b78f1c1c50374c677b93bd80274b714e359d pico-sdk/lib/tinyusb/hw/mcu/broadcom/firmware.wiki (fc62b78)",
+    " 7eb7bfa9ea4fbeacfafe1d5f77d5a0e6ed3922e7 pico-sdk/lib/tinyusb/hw/mcu/gd/nuclei-sdk (0.3.1-59-g7eb7bfa9)",
+    " daf5500d03cba23e68c2f241c30af79cd9d63880 pico-sdk/lib/tinyusb/hw/mcu/infineon/mtb-xmclib-cat3 (latest-v3.X)",
+    " 9e8b37e307d8404033bb881623a113931e1edf27 pico-sdk/lib/tinyusb/hw/mcu/microchip (9e8b37e)",
+    " 708a7152952ac595d24837069dcc0f7f59a4c30b pico-sdk/lib/tinyusb/hw/mcu/mindmotion/mm32sdk (708a715)",
+    " 281cc2e178fd9a470d844b3afdea9eb322a0b0e8 pico-sdk/lib/tinyusb/hw/mcu/nordic/nrfx (v2.1.0)",
+    " 2204191ec76283371419fbcec207da02e1bc22fa pico-sdk/lib/tinyusb/hw/mcu/nuvoton (heads/master)",
+    " 43c45c85405a5dd114fff0ea95cca62837740c13 pico-sdk/lib/tinyusb/hw/mcu/nxp/lpcopen (43c45c8)",
+    " ae2ab01d9d70ad00cd0e935c2552bd5f0e5c0294 pico-sdk/lib/tinyusb/hw/mcu/nxp/mcux-sdk (MCUX_2.10.0-64-gae2ab01d9)",
+    " 845c8fc49b6fb660f06a5c45225494eacb06f00c pico-sdk/lib/tinyusb/hw/mcu/nxp/nxp_sdk (heads/main)",
+    " 52805e6d92556e67d3738bd8fb10227a45b13a08 pico-sdk/lib/tinyusb/hw/mcu/raspberry_pi/Pico-PIO-USB (0.4-41-g52805e6)",
+    " 706b4e0cf485605c32351e2f90f5698267996023 pico-sdk/lib/tinyusb/hw/mcu/renesas/rx (heads/master)",
+    " f1c31b7887669cb230b3ea63f9b56769078960bc pico-sdk/lib/tinyusb/hw/mcu/silabs/cmsis-dfp-efm32gg12b (f1c31b7)",
+    " 2ec2a1538362696118dc3fdf56f33dacaf8f4067 pico-sdk/lib/tinyusb/hw/mcu/sony/cxd56/spresense-exported-sdk (heads/master-2-g2ec2a15)",
+    " 2fc25ee22264bc27034358be0bd400b893ef837e pico-sdk/lib/tinyusb/hw/mcu/st/cmsis_device_f0 (v2.3.4-1-g2fc25ee)",
+    " 6601104a6397299b7304fd5bcd9a491f56cb23a6 pico-sdk/lib/tinyusb/hw/mcu/st/cmsis_device_f1 (v4.3.2)",
+    " 182fcb3681ce116816feb41b7764f1b019ce796f pico-sdk/lib/tinyusb/hw/mcu/st/cmsis_device_f2 (v2.2.4)",
+    " 5e4ee5ed7a7b6c85176bb70a9fd3c72d6eb99f1b pico-sdk/lib/tinyusb/hw/mcu/st/cmsis_device_f3 (v2.3.4-1-g5e4ee5e)",
+    " 2615e866fa48fe1ff1af9e31c348813f2b19e7ec pico-sdk/lib/tinyusb/hw/mcu/st/cmsis_device_f4 (v2.6.4-1-g2615e86)",
+    " fc676ef1ad177eb874eaa06444d3d75395fc51f4 pico-sdk/lib/tinyusb/hw/mcu/st/cmsis_device_f7 (v1.2.5-1-gfc676ef)",
+    " 08258b28ee95f50cb9624d152a1cbf084be1f9a5 pico-sdk/lib/tinyusb/hw/mcu/st/cmsis_device_g0 (v1.3.0-1-g08258b2)",
+    " ce822adb1dc552b3aedd13621edbc7fdae124878 pico-sdk/lib/tinyusb/hw/mcu/st/cmsis_device_g4 (v1.2.0)",
+    " 60dc2c913203dc8629dc233d4384dcc41c91e77f pico-sdk/lib/tinyusb/hw/mcu/st/cmsis_device_h7 (v1.9.0)",
+    " 06748ca1f93827befdb8b794402320d94d02004f pico-sdk/lib/tinyusb/hw/mcu/st/cmsis_device_l0 (v1.9.0-1-g06748ca)",
+    " 7f16ec0a1c4c063f84160b4cc6bf88ad554a823e pico-sdk/lib/tinyusb/hw/mcu/st/cmsis_device_l1 (v2.3.1)",
+    " 6ca7312fa6a5a460b5a5a63d66da527fdd8359a6 pico-sdk/lib/tinyusb/hw/mcu/st/cmsis_device_l4 (v1.7.0)",
+    " d922865fc0326a102c26211c44b8e42f52c1e53d pico-sdk/lib/tinyusb/hw/mcu/st/cmsis_device_l5 (v1.0.3)",
+    " bc00f3c9d8a4e25220f84c26d414902cc6bdf566 pico-sdk/lib/tinyusb/hw/mcu/st/cmsis_device_u5 (v1.1.0)",
+    " 9c5d1920dd9fabbe2548e10561d63db829bb744f pico-sdk/lib/tinyusb/hw/mcu/st/cmsis_device_wb (v1.10.0)",
+    " 0e95cd88657030f640a11e690a8a5186c7712ea5 pico-sdk/lib/tinyusb/hw/mcu/st/stm32f0xx_hal_driver (v1.7.4-1-g0e95cd8)",
+    " 1dd9d3662fb7eb2a7f7d3bc0a4c1dc7537915a29 pico-sdk/lib/tinyusb/hw/mcu/st/stm32f1xx_hal_driver (v1.1.6)",
+    " c75ace9b908a9aca631193ebf2466963b8ea33d0 pico-sdk/lib/tinyusb/hw/mcu/st/stm32f2xx_hal_driver (v1.2.5)",
+    " 1761b6207318ede021706e75aae78f452d72b6fa pico-sdk/lib/tinyusb/hw/mcu/st/stm32f3xx_hal_driver (v1.5.4)",
+    " 04e99fbdabd00ab8f370f377c66b0a4570365b58 pico-sdk/lib/tinyusb/hw/mcu/st/stm32f4xx_hal_driver (v1.7.9)",
+    " f7ffdf6bf72110e58b42c632b0a051df5997e4ee pico-sdk/lib/tinyusb/hw/mcu/st/stm32f7xx_hal_driver (v1.2.8-1-gf7ffdf6)",
+    " 5b53e6cee664a82b16c86491aa0060e2110c00cb pico-sdk/lib/tinyusb/hw/mcu/st/stm32g0xx_hal_driver (v1.3.0-1-g5b53e6c)",
+    " 8b4518417706d42eef5c14e56a650005abf478a8 pico-sdk/lib/tinyusb/hw/mcu/st/stm32g4xx_hal_driver (v1.2.0)",
+    " d8461b980b59b1625207d8c4f2ce0a9c2a7a3b04 pico-sdk/lib/tinyusb/hw/mcu/st/stm32h7xx_hal_driver (v1.9.0)",
+    " fbdacaf6f8c82a4e1eb9bd74ba650b491e97e17b pico-sdk/lib/tinyusb/hw/mcu/st/stm32l0xx_hal_driver (v1.10.3)",
+    " 44efc446fa69ed8344e7fd966e68ed11043b35d9 pico-sdk/lib/tinyusb/hw/mcu/st/stm32l1xx_hal_driver (v1.4.2)",
+    " aee3d5bf283ae5df87532b781bdd01b7caf256fc pico-sdk/lib/tinyusb/hw/mcu/st/stm32l4xx_hal_driver (v1.12.0)",
+    " 675c32a75df37f39d50d61f51cb0dcf53f07e1cb pico-sdk/lib/tinyusb/hw/mcu/st/stm32l5xx_hal_driver (v1.0.3)",
+    " 2e1d4cdb386e33391cb261dfff4fefa92e4aa35a pico-sdk/lib/tinyusb/hw/mcu/st/stm32u5xx_hal_driver (v1.0.2-1-g2e1d4cd)",
+    " 2c5f06638be516c1b772f768456ba637f077bac8 pico-sdk/lib/tinyusb/hw/mcu/st/stm32wbxx_hal_driver (v1.10.0)",
+    " 143ed6cc20a7615d042b03b21e070197d473e6e5 pico-sdk/lib/tinyusb/hw/mcu/ti (143ed6c)",
+    " 17761f5cf9dbbf2dcf665b7c04934188add20082 pico-sdk/lib/tinyusb/hw/mcu/wch/ch32v307 (17761f5)",
+    " 20285262657d1b482d132d20d755c8c330d55c1f pico-sdk/lib/tinyusb/lib/CMSIS_5 (5.0.0-Beta4-2219-g202852626)",
+    " 2a604f4a2818b8354b5e1a39e388eb5e16cfbc1f pico-sdk/lib/tinyusb/lib/FreeRTOS-Kernel (V10.4.0-kernel-only-66-g2a604f4a2)",
+    " 159e31b689577dbf69cf0683bbaffbd71fa5ee10 pico-sdk/lib/tinyusb/lib/lwip (STABLE-2_1_0_RELEASE-30-g159e31b6)",
+    " e73e04ca63495672d955f9268e003cffe168fcd8 pico-sdk/lib/tinyusb/lib/sct_neopixel (e73e04c)",
+    " 19615407727073e36d81bf239c52108ba92e7660 pico-sdk/lib/tinyusb/tools/uf2 (1961540)",
+    " a6a622ffb680c55da0de787ff93b80280498330f pico-sdk/lib/tinyusb/tools/uf2/hidapi (hidapi-0.7.0-112-ga6a622f)",
+    " f294aa022f82833941ffdf3b0f306c2072e3a26c tools/libbearssl/bearssl (f294aa0)",
+    " 0e7634747568547b8a7f9fd0c48ed74f16af4b23 tools/pyserial (v3.1.1-257-g0e76347)"
+  ],
+  "platformio_native_postprocess": "local canonical target; no hosted postprocessor"
+}

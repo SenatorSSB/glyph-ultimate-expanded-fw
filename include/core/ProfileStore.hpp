@@ -131,7 +131,7 @@ class ProfileStore {
     size_t Count() const;
     const Entry *EntryAt(size_t index) const;
     Status Read(uint32_t id, UltimateProfile &into, uint32_t *revision = nullptr) const;
-    const UltimateProfile *Activate(uint32_t id, Status *status = nullptr);
+    const UltimateProfile *Activate(uint32_t id, Status *status = nullptr, const GameModeConfig *row = nullptr);
     const UltimateProfile *ActiveProfile() const;
     const ultimate_native::PreparedView *ActiveNativeView() const { return _active_native.view.valid ? &_active_native.view : nullptr; }
     uint32_t ActiveId() const;
@@ -312,7 +312,7 @@ class ProfileStore {
     Status PrepareImportedLegacyRecord(LegacyReader,void *,size_t);
     bool FinishImportedLegacyRecord(size_t,uint32_t *);
     bool PrepareProfileWrite(uint32_t id, uint32_t revision, const UltimateProfile &profile);
-    bool ValidateProfile(const UltimateProfile &profile) const;
+    bool ValidateProfile(const UltimateProfile &profile, bool managed = false) const;
     int Find(uint32_t id) const;
     TransactionResult BeginMutation(uint32_t token, uint32_t digest) const;
     void Finish(TransactionResult *result, uint32_t id, uint32_t revision) const;

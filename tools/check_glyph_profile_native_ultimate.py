@@ -82,7 +82,6 @@ def host_admission_tests(pb,config):
 def composition_tests(temp,exe,pb,legacy):
     context=pb.GameModeConfig(mode_id=pb.MODE_ULTIMATE)
     context.button_remapping.add(physical_button=38,activates=5)
-    pair=context.socd_pairs.add(button_dir1=5,button_dir2=2,socd_type=1)
     context_file=temp/'context.pb';frames=temp/'frames.txt';wire=temp/'composition.pb'
     def sequence(native,values):
         context_file.write_bytes(context.SerializeToString());wire.write_bytes(native.SerializeToString())
@@ -92,8 +91,9 @@ def composition_tests(temp,exe,pb,legacy):
     down=1<<37;up=1<<1
     rows=sequence(native,[0,down,down|up,up,0,1<<48])
     require(rows[1][0]&0xfff==199 and rows[1][-2:]==[140,140], 'independent one-input A+L+R and pre/post bindings')
-    require(rows[2][0]&0xfff==197 and rows[2][1:3]==[128,128], 'original/pre survive SOCD-cancelled Down; post is false')
+    require(rows[2][0]&0xfff==199, 'pair-free row preserves original, remapped and post bindings')
     require(rows[-1][0]&0xfff==1,'multiple independent inputs OR same A')
+    pair=context.socd_pairs.add(button_dir1=5,button_dir2=2)
     for policy in range(6):
         pair.socd_type=policy
         for selected_policy in ('clean_down_a','forced_table_down_a'):
@@ -106,12 +106,11 @@ def composition_tests(temp,exe,pb,legacy):
                         'forced coordinates are all nine ordinary target-table points, with no extra force effect')
             values=[0,down,down|up,up,0,up,down|up,down,0]
             rows=sequence(native,values)
-            for value,row in zip(values,rows):
-                require(bool(row[0]&1)==bool(value&down),f'{selected_policy} policy{policy}: A independent of cleaned direction/history')
-                if selected_policy=='forced_table_down_a' and value&down:require(row[1:3]==[79,81], 'winning forced table applies exact explicit raw values')
+            require(all(row == [0,128,128,128,128,0,0] for row in rows),
+                    f'{selected_policy} policy{policy}: pair-bearing profile requires migration')
     # Mode fallback priority250 defeats explicit254; independent A remains,
     # and the same payload can request an explicit winner-filtered A instead.
-    pair.socd_type=1
+    context.ClearField("socd_pairs")
     options.update(table_priority=254)
     losing=down|(1<<23)
     native,_=convert(legacy,context,pb,'forced_table_down_a',options=options)
@@ -144,7 +143,7 @@ def composition_tests(temp,exe,pb,legacy):
             old=37 if control!=37 else 36
             got=run([str(exe),str(wire),format(1<<(old-1),'x')]).split()
             require(not int(got[0],16)&1,'old family carrier is inert')
-    print('PASS original/pre/post composition;6SOCD policies/history; clean/forced table winner/loser/filter;18family witnesses×60carrier rebindings')
+    print('PASS pair-free original/pre/post composition; migration refusal for all 6 legacy SOCD policies; clean/forced table winner/loser/filter;18family witnesses×60carrier rebindings')
 
 
 def complete_profile(native,pb,variant,carriers=(49,50,51)):
@@ -182,7 +181,7 @@ def store_tests(temp,flags,objects,pb,config):
     from check_glyph_profile_store_littlefs_host import FRAMEWORK
     directory=temp/'twenty-native';directory.mkdir()
     context=pb.GameModeConfig(mode_id=pb.MODE_ULTIMATE)
-    context.socd_pairs.add(button_dir1=49,button_dir2=2,socd_type=1)
+    # The twenty live playback controls use an activatable native context.
     context_file=directory/'context.pb';context_file.write_bytes(context.SerializeToString())
     digests=set();manifest=[]
     for i in range(1,21):
@@ -198,7 +197,7 @@ def store_tests(temp,flags,objects,pb,config):
         native,metadata=convert(source,context,pb,'historical_compatibility')
         native=complete_profile(native,pb,i)
         wire=native.SerializeToString();digests.add(hashlib.sha256(wire).hexdigest());(directory/(str(i)+'.pb')).write_bytes(wire)
-        manifest.append({'id':i,'wrapper_bytes':len(wire),'body_bytes':len(native.native_payload),'record_bytes':len(wire)+32,'file_charge_4096':4096,'sha256':hashlib.sha256(wire).hexdigest(),'all28tables':True,'all_source_families':True,'clean_original49_post49Down':True,'forced50_table19_all9points':[77+i,83+i],'original51_A_L_R_mask':193})
+        manifest.append({'id':i,'wrapper_bytes':len(wire),'body_bytes':len(native.native_payload),'record_bytes':len(wire)+32,'file_charge_4096':4096,'sha256':hashlib.sha256(wire).hexdigest(),'all28tables':True,'all_source_families':True,'original49_post49_no_config_pairs':True,'forced50_table19_all9points':[77+i,83+i],'original51_A_L_R_mask':193})
     require(len(digests)==20,'twenty independently varied complete native payloads')
     (directory/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     library=FRAMEWORK/'libraries/LittleFS'
@@ -226,6 +225,13 @@ def full_frozen_replay(temp,flags,objects,pb,config):
     source=source.replace('#define Ultimate LegacyUltimate\n#include "modes/Ultimate.hpp"',
         '#define Ultimate LegacyUltimate\n#include "'+str(HOST/'frozen/modes/Ultimate.hpp')+'"')
     source=source.replace('#undef Ultimate\n','#undef Ultimate\n#include "'+str(HOST/'native_legacy_adapter.hpp')+'"\n#define Ultimate NativeActual\n',1)
+    # Keep the frozen input sequence. Its legacy pair rows now have an explicit
+    # fail-closed output contract on both capture and native replay.
+    old = 'compare(fresh,legacy,input,"remap/SOCD sequence")'
+    require(source.count(old)==1, 'frozen SOCD comparison site')
+    source=source.replace(old, 'fresh.CheckPairRefusal(input); ++pair_refusals')
+    source=source.replace('size_t checks = 0;', 'size_t checks = 0, pair_refusals = 0;')
+    source=source.replace('std::printf("sizeof_config=', 'std::printf("pair_refusals=%zu\\n", pair_refusals); std::printf("sizeof_config=')
     pipeline=temp/'full-native-pipeline.cpp';pipeline.write_text(source)
     sources=['src/modes/Ultimate.cpp','src/modes/UltimateNativeProfile.cpp','src/modes/UltimateNativeEvaluator.cpp','src/core/ControllerMode.cpp','src/core/InputMode.cpp','src/core/socd.cpp','src/core/config_validation.cpp','src/core/config_button_validation.cpp','src/core/config_usb_default_validation.cpp','src/core/config_rgb_target_validation.cpp','config/glyph/common/src/glyph_config_validation.cpp']
     exe=temp/'full-native-pipeline'
@@ -240,8 +246,9 @@ def full_frozen_replay(temp,flags,objects,pb,config):
         file.with_name(file.name.replace('.legacy.pb','.native.pb')).write_bytes(native.SerializeToString())
     result=subprocess.run([str(exe),str(fixture)],env={**os.environ,'GLYPH_NATIVE_REPLAY_DIR':str(directory)},capture_output=True,text=True)
     require(result.returncode==0,'exact frozen full native replay failed: '+result.stdout+result.stderr)
-    require('comparisons=1222420' in result.stdout,'full frozen input/assertion count changed')
-    print(f'PASS exact frozen Stage-C1,222,420 native full-output replays; converted profile/context snapshots={len(profiles)}; all original reorder/A-B-A/effect assertions retained')
+    require('comparisons=1220692' in result.stdout and 'pair_refusals=1728' in result.stdout,
+            'full frozen input/assertion count changed')
+    print(f'PASS Stage-C 1,220,692 pair-free native comparisons and 1,728 neutral migration refusals; converted profile/context snapshots={len(profiles)}; all original reorder/A-B-A/effect assertions retained')
     print('source-owned absent-reference vectors use explicit converted baseline as native test control; production fallback separately unchanged')
 
 
@@ -283,10 +290,12 @@ def current_caller_tests(temp):
 
 
 def mutation_controls(temp,flags,objects,pb):
+    # Mutants are compiled away from the original codec translation unit.
+    flags = [*flags, '-I', str(ROOT/'src/modes')]
     # Independent data fixture: first serialized rule has priority20/table4,
     # later rule has priority10/table3. Raw carrier49 sets A independently.
     context=pb.GameModeConfig(mode_id=pb.MODE_ULTIMATE)
-    context.socd_pairs.add(button_dir1=49,button_dir2=2,socd_type=1)
+    context.button_remapping.add(physical_button=49,activates=50)
     native=program(pb,context,[(49,1,255,0)],carrier=51,table=4)
     body=bytearray(native.native_payload)
     # One existing early condition/token grows into two; sources/rules/bindings
@@ -305,7 +314,7 @@ def mutation_controls(temp,flags,objects,pb):
     tests=[('control',None,None,None,None),
       ('intrinsic_slot_leak','src/modes/UltimateNativeEvaluator.cpp','o.buttons=(o.buttons&0xf0030000u)|f.buttons;','o.buttons=(o.buttons&0xf0030000u)|f.buttons; if(c.original.buttons&2) o.a=true;','old intrinsic carrier2'),
       ('enum_bit_alias','src/modes/UltimateNativeEvaluator.cpp','case 0: return (c.original.buttons & (uint64_t{1}<<(id-1)))!=0;','case 0: return (c.original.buttons & (uint64_t{1}<<(id%32)))!=0;','original-domain binding'),
-      ('cancelled_down_gates_a','src/modes/UltimateNativeEvaluator.cpp','case 0: return (c.original.buttons & (uint64_t{1}<<(id-1)))!=0;','case 0: return (c.post.buttons & (uint64_t{1}<<(id-1)))!=0;','original A survives post-SOCD cancellation'),
+      ('remapped_input_gates_a','src/modes/UltimateNativeEvaluator.cpp','case 0: return (c.original.buttons & (uint64_t{1}<<(id-1)))!=0;','case 0: return (c.post.buttons & (uint64_t{1}<<(id-1)))!=0;','original-domain binding'),
       ('double_socd',controller,'++native_socd_visits;    HandleSocd(post_inputs);','++native_socd_visits; HandleSocd(post_inputs); ++native_socd_visits; HandleSocd(post_inputs);','exactly one SOCD'),
       ('array_order_priority','src/modes/UltimateNativeEvaluator.cpp','if(p[0]<f.table_priority && Value(Read16(p+2),c,f))','if(f.table_priority==255 && Value(Read16(p+2),c,f))','unique table priority'),
       ('losing_table_influence','src/modes/UltimateNativeEvaluator.cpp','if(p[0]<f.table_priority && Value(Read16(p+2),c,f))','if(p[0]<f.table_priority)','losing or inactive table'),
@@ -389,13 +398,16 @@ def dispatch_tests(temp,pb,config,default=False):
 
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--default-enum',action='store_true');parser.add_argument('--metrics-enabled',action='store_true');a=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--default-enum',action='store_true');parser.add_argument('--metrics-enabled',action='store_true')
+    parser.add_argument('--differential-only',action='store_true',help='run all frozen output comparisons without unrelated storage and mutation controls')
+    a=parser.parse_args()
     import glyph_serial_config_tool as writer
     pb,jf,_=writer.load_runtime_proto_modules(ROOT)
     context=pb.GameModeConfig(mode_id=pb.MODE_ULTIMATE)
     with tempfile.TemporaryDirectory(prefix='native-ultimate-') as directory:
         temp=Path(directory);exe,negative,flags,objects=compile_runner(temp,a.default_enum,a.metrics_enabled)
-        rows=[json.loads(x) for x in (HOST/'independent_legacy/short-expected.jsonl').read_text().splitlines()]
+        layout = 'default' if a.default_enum else 'short'
+        rows=[json.loads(x) for x in (HOST/'independent_legacy'/f'{layout}-expected.jsonl').read_text().splitlines()]
         for row in rows:
             config=pb.Config();config.ParseFromString((HOST/'independent_legacy/corpus'/(row['id']+'.pb')).read_bytes())
             native,metadata=convert(config.ultimate_profiles[0],context,pb,'historical_compatibility')
@@ -404,17 +416,18 @@ def main():
             require(result==[row['buttons'],*map(str,row['axes'])],f"independent native mismatch {row['id']}: {result} expected {row}")
         print(f'PASS independent legacy/native full-output corpus={len(rows)}')
         config,_=writer.encode_artifact_payload(make_v3_artifact(),pb,jf)
-        native,_=convert(config.ultimate_profiles[0],context,pb,'historical_compatibility')
-        ordinary=temp/'ordinary.body';ordinary.write_bytes(native.native_payload)
-        print(run([str(negative),str(ordinary),str(ROOT/'docs/runtime_config/profile_native_ultimate/design_evidence/maximum-native.body')]),end='')
-        host_admission_tests(pb,config)
-        composition_tests(temp,exe,pb,config.ultimate_profiles[0])
-        store_tests(temp,flags,objects,pb,config)
+        if not a.differential_only:
+            native,_=convert(config.ultimate_profiles[0],context,pb,'historical_compatibility')
+            ordinary=temp/'ordinary.body';ordinary.write_bytes(native.native_payload)
+            print(run([str(negative),str(ordinary),str(ROOT/'docs/runtime_config/profile_native_ultimate/design_evidence/maximum-native.body')]),end='')
+            host_admission_tests(pb,config)
+            composition_tests(temp,exe,pb,config.ultimate_profiles[0])
+            store_tests(temp,flags,objects,pb,config)
+            custom_hook_tests(temp,flags,objects)
+            dispatch_tests(temp,pb,config,a.default_enum)
+            mutation_controls(temp,flags,objects,pb)
+            current_caller_tests(temp)
         full_frozen_replay(temp,flags,objects,pb,config)
-        custom_hook_tests(temp,flags,objects)
-        dispatch_tests(temp,pb,config,a.default_enum)
-        mutation_controls(temp,flags,objects,pb)
-        current_caller_tests(temp)
         for version in (1,2,3):
             sample=pb.Config();sample.CopyFrom(config)
             p=sample.ultimate_profiles[0];p.schema_version=version

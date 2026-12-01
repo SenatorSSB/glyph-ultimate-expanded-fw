@@ -3,14 +3,16 @@
 from pathlib import Path
 import argparse,hashlib,json,os,re,subprocess,sys
 
-def profile_store_sources(repo):
+def package_admission_sources(repo):
  repo=Path(repo)
- return {repo/'HAL/pico/src/core/ProfileStore.cpp',* (repo/'HAL/pico/src/core').glob('ProfileStore*.inc')}
+ return {repo/'src/modes/UltimateNativeProfile.cpp',repo/'src/modes/UltimateRoutedAdmission.inc',
+         repo/'src/modes/UltimateBundleAdmission.inc',
+         repo/'include/modes/UltimateNativeProfile.hpp',repo/'HAL/pico/src/core/ProfileStore.cpp',* (repo/'HAL/pico/src/core').glob('ProfileStore*.inc')}
 
 def verify_build(repo,out):
  repo=Path(repo).resolve();out=Path(out).resolve()
  manifest=json.loads((out/'source-manifest.json').read_text())
- for p in profile_store_sources(repo):
+ for p in package_admission_sources(repo):
   if str(p.relative_to(repo)) not in manifest['files']:
    raise RuntimeError('build manifest omits compiled source; rebuild required: '+str(p))
  for name,wanted in manifest['files'].items():
@@ -58,7 +60,7 @@ def build(repo,out,framework=None,nanopb=None,sanitize=True,boot_probe=False):
  for p in cpp+cs:
   if not p.exists():raise FileNotFoundError(p)
  binary=out/'package-fault-harness';run([cxx,'-std=c++17',*flags,*args,*cpp,*objects,'-o',binary])
- files=set(cpp+cs+[version_header]) | profile_store_sources(repo)
+ files=set(cpp+cs+[version_header]) | package_admission_sources(repo)
  files.update(here.glob('*.py'))
  if boot_probe:
   files.update([here/'boot_probe.hpp',gen/'extracted_boot.inc',repo/'config/glyph/common/src/config.cpp'])

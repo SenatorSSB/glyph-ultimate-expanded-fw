@@ -76,6 +76,11 @@ of every implemented engine, authored profile and constructed backend.
 See [Profile System](PROFILE_SYSTEM.md) for evaluator order, ownership, input
 domains, priorities and coordinated input design.
 
+The opt-in routed candidate supports GameCube through the official Nintendo
+WUP-028 and the Mk6 XInput, DInput and Switch USB gameplay backends in source.
+Managed package STATUS bit `0x400` identifies firmware that admits the new body.
+Physical qualification for routed behavior is pending. [Routed native contract](architecture/ROUTED_STICK_ABI2.md)
+
 The current [v1 authoring entry point](../profiles/README.md) supports offline
 validate/compile/report using profile-owned symbolic tables and finite rules.
 Production bounds come from the [native validator](../src/modes/UltimateNativeProfile.cpp)

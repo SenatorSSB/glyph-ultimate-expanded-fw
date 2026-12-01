@@ -17,7 +17,7 @@ struct Reader:p::NamespaceReader{
  bool Row(const char*p,size_t i,p::RowFacts&f)override{return c.row(p,i,&f);}
  bool Rgb(const char*p,size_t i,unsigned char*h)override{return c.rgb(p,i,h);}
  bool Native(const char*p,size_t i,const unsigned char*b,size_t n)override{return c.native(p,i,b,n);}
- bool LegacyProfile(const unsigned char*b,size_t n)override{return c.legacy(b,n);}
+ bool Profile(const unsigned char*b,size_t n,bool)override{return c.legacy(b,n);}
  bool AppendConfig(const char*b,const char*a)override{return c.append(b,a);}
 };
 extern "C" const char* classify(Callbacks*c,int*out){

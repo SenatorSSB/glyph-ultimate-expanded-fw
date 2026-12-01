@@ -1,5 +1,7 @@
 # Native Ultimate profile authoring v1
 
+For ABI3 on the contribution-bundle feature branch, use the [successor wire contract](../docs/architecture/ULTIMATE_NATIVE_ABI3.md) and [fixture and compiler guide](../tools/fixtures/ultimate_abi3/README.md).
+
 Status: current offline authoring contract. The compiler emits the existing
 schema-5 `UltimateProfile`, GNP5 encoding 1, engine ABI 1. It changes no firmware,
 ProfileStore, selector, communication backend, GameCube behavior or native limit.

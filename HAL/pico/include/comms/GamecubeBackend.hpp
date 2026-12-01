@@ -17,8 +17,10 @@ class GamecubeBackend : public CommunicationBackend {
         int sm = -1,
         int offset = -1
     );
-    CommunicationBackendId BackendId();
-    void SendReport();
+    CommunicationBackendId BackendId() override;
+    void SendReport() override;
+    bool SupportsRoutedGameplay() const override { return true; }
+    uint32_t RoutedSession() const override { return 1; }
     int GetOffset();
     bool SelectionIdleAdmitted() const {
         return _gamecube.IsIdleAdmitted();

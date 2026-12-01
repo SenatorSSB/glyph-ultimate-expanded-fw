@@ -1,0 +1,146 @@
+{
+  "revision": "704ec9ebb31085ec1cfb10244eff152b4d07328f",
+  "firmware_commit": "7e65d6c1a0a38a3009a0e57e23dd0b2ab46f2af3",
+  "status": "PASS",
+  "canonical_proof": "MATCH",
+  "checks": [
+    {
+      "id": "gp_config_007_transaction_stage_schema",
+      "status": "PASS",
+      "exit_code": 0,
+      "isolated_proof": "MATCH"
+    },
+    {
+      "id": "runtime_config_storage_fallback",
+      "status": "PASS",
+      "exit_code": 0,
+      "isolated_proof": "MATCH"
+    },
+    {
+      "id": "validation_health",
+      "status": "PASS",
+      "exit_code": 0,
+      "isolated_proof": "MATCH"
+    },
+    {
+      "id": "validation_publication_workflow",
+      "status": "PASS",
+      "exit_code": 0,
+      "isolated_proof": "MATCH"
+    },
+    {
+      "id": "artifact_postprocessor_workflow",
+      "status": "PASS",
+      "exit_code": 0,
+      "isolated_proof": "MATCH"
+    },
+    {
+      "id": "build_input_provenance_inventory",
+      "status": "PASS",
+      "exit_code": 0,
+      "isolated_proof": "MATCH"
+    },
+    {
+      "id": "build_input_resolution_observations",
+      "status": "PASS",
+      "exit_code": 0,
+      "isolated_proof": "MATCH"
+    },
+    {
+      "id": "prebuild_git_identity",
+      "status": "PASS",
+      "exit_code": 0,
+      "isolated_proof": "MATCH"
+    },
+    {
+      "id": "build_input_non_selector_configuration",
+      "status": "PASS",
+      "exit_code": 0,
+      "isolated_proof": "MATCH"
+    },
+    {
+      "id": "nuker_source_lineage",
+      "status": "PASS",
+      "exit_code": 0,
+      "isolated_proof": "MATCH"
+    },
+    {
+      "id": "checker_context",
+      "status": "PASS",
+      "exit_code": 0,
+      "isolated_proof": "MATCH"
+    },
+    {
+      "id": "validation_aggregate_adversarial",
+      "status": "PASS",
+      "exit_code": 0,
+      "isolated_proof": "MATCH"
+    },
+    {
+      "id": "source_sync",
+      "status": "PASS",
+      "exit_code": 0,
+      "isolated_proof": "MATCH"
+    },
+    {
+      "id": "generator_modes",
+      "status": "PASS",
+      "exit_code": 0,
+      "isolated_proof": "MATCH"
+    },
+    {
+      "id": "overlay_preserve",
+      "status": "PASS",
+      "exit_code": 0,
+      "isolated_proof": "MATCH"
+    },
+    {
+      "id": "source_authority_intake",
+      "status": "PASS",
+      "exit_code": 0,
+      "isolated_proof": "MATCH"
+    },
+    {
+      "id": "source_owned_cpp_preview",
+      "status": "PASS",
+      "exit_code": 0,
+      "isolated_proof": "MATCH"
+    },
+    {
+      "id": "candidate_diff",
+      "status": "PASS",
+      "exit_code": 0,
+      "isolated_proof": "MATCH"
+    },
+    {
+      "id": "activation_alternatives",
+      "status": "PASS",
+      "exit_code": 0,
+      "isolated_proof": "MATCH"
+    },
+    {
+      "id": "docs_navigation",
+      "status": "PASS",
+      "exit_code": 0,
+      "isolated_proof": "MATCH"
+    },
+    {
+      "id": "hardware_artifact_custody",
+      "status": "PASS",
+      "exit_code": 0,
+      "isolated_proof": "MATCH"
+    },
+    {
+      "id": "candidate_generation",
+      "status": "PASS",
+      "exit_code": 0,
+      "isolated_proof": "MATCH"
+    },
+    {
+      "id": "gp_config023_usb_index_validation",
+      "status": "PASS",
+      "exit_code": 0,
+      "isolated_proof": "MATCH"
+    }
+  ]
+}

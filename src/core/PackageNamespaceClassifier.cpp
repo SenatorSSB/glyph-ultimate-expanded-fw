@@ -274,7 +274,7 @@ class Classifier {
    if(Get32(owners.record+20)!=n-32)return Fail("migration: revision extent");
    if(Crc32(owners.record,24)!=Get32(owners.record+24))return Fail("migration: revision header CRC");
    if(Crc32(owners.record+32,n-32)!=Get32(owners.record+28))return Fail("migration: revision payload CRC");
-   if(!reader.LegacyProfile(owners.record+32,n-32))return Fail("migration: profile validation");
+   if(!reader.Profile(owners.record+32,n-32,false))return Fail("migration: profile validation");
    Hash(owners.record+32,n-32,w.digest);if(!Eq(w.digest,p+136+i*32))return Fail("migration: payload hash");
   }return true;
  }
@@ -485,7 +485,7 @@ Put32(scratch.word,Incarnation((*scratch.root)));Put32(scratch.word+4,scratch.ma
   if(n>4128||!reader.Read(path,0,owners.record,n)||!RecordValid(owners.record,n)){result.diagnostic="managed record invalid";return result;}
   const auto *record=owners.record;
   Hash(record,n,w.record_sha);Hash(record,128,w.digest);
-  if(n<130||Get32(record+16)!=intent.revision||(Get16(record+116)==2&&Get16(record+118)!=intent.operation)||n!=intent.record_bytes||!Eq(w.record_sha,intent.record)||!Eq(w.digest,intent.receipt)||Get32(record+8)!=intent.incarnation||Get32(record+12)!=intent.id||Get64(record+32)!=intent.token||!Eq(record+40,intent.digest)||Get32(record+72)!=intent.row||Get32(record+76)!=intent.rgb||!Eq(record+80,intent.baseline_config)||Get32(record+120)!=intent.generation||Get32(record+124)!=intent.sequence||record[128]!=8||record[129]!=5||!reader.LegacyProfile(record+128,Get32(record+20))){result.diagnostic="managed receipt/native mismatch";return result;}
+  if(n<130||Get32(record+16)!=intent.revision||(Get16(record+116)==2&&Get16(record+118)!=intent.operation)||n!=intent.record_bytes||!Eq(w.record_sha,intent.record)||!Eq(w.digest,intent.receipt)||Get32(record+8)!=intent.incarnation||Get32(record+12)!=intent.id||Get64(record+32)!=intent.token||!Eq(record+40,intent.digest)||Get32(record+72)!=intent.row||Get32(record+76)!=intent.rgb||!Eq(record+80,intent.baseline_config)||Get32(record+120)!=intent.generation||Get32(record+124)!=intent.sequence||record[128]!=8||record[129]!=5||!reader.Profile(record+128,Get32(record+20),true)){result.diagnostic="managed receipt/native mismatch";return result;}
    if(intent.operation==18||intent.operation==19){
     Hash(record+128,n-128,w.digest);
     if(!Eq(w.digest,w.old_wrapper_sha))return result;

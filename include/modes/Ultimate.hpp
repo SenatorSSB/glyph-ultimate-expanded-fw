@@ -9,10 +9,14 @@ class Ultimate : public ControllerMode {
   public:
     Ultimate();
     void SetConfig(GameModeConfig &config, const UltimateProfile *profile, const ultimate_native::PreparedView *native = nullptr);
-    enum class Engine : uint8_t { Legacy, NativeAbi1, NativeUnavailable };
+    enum class Engine : uint8_t { Legacy, NativeAbi1, NativeUnavailable, NativeAbi2, NativeAbi3 };
     Engine ActiveEngine() const { return _engine; }
+    bool HasNativeEngine() const { return _engine == Engine::NativeAbi1 || UsesRoutedStream(); }
+    bool UsesRoutedStream() const override { return _engine == Engine::NativeAbi2 || _engine == Engine::NativeAbi3; }
+    void UpdateOutputs(const InputState &, OutputState &, CommunicationBackendId) override;
+    void UpdateRoutedOutputs(const InputState &, OutputState &, RoutedGameplayStream &) override;
     uint32_t DiagnosticNativeGeneration() const override {
-        return _engine == Engine::NativeAbi1 && _native && _native->valid && _native->published &&
+        return HasNativeEngine() && _native && _native->valid && _native->published &&
             ultimate_native::IsOwnedView(*_native) && _native_generation &&
             _native->generation == _native_generation ? _native_generation : 0;
     }
@@ -28,6 +32,7 @@ class Ultimate : public ControllerMode {
     const ultimate_native::PreparedView *_native = nullptr;
     Engine _engine = Engine::Legacy;
     uint32_t _native_generation = 0;
+    uint32_t _routed_activation = 0;
     void UpdatePreprocessedOutputs(const ResolvedInputContext &, OutputState &, CommunicationBackendId) override;
     void UpdateDigitalOutputs(const InputState &inputs, OutputState &outputs) override;
     void UpdateAnalogOutputs(const InputState &inputs, OutputState &outputs, CommunicationBackendId backend_id) override;

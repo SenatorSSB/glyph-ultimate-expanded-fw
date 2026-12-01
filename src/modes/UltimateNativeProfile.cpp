@@ -105,16 +105,19 @@ bool ScanProfile(const uint8_t *bytes, size_t size, PayloadLease &lease) {
     lease.Release(); return !native;
 }
 }
+#include "UltimateRoutedAdmission.inc"
+#include "UltimateBundleAdmission.inc"
 static __attribute__((noinline)) bool PrepareStructure(const uint8_t *b, size_t n, uint32_t generation, PreparedView &v) {
-    v.valid=false;v.published=false;v.owner=nullptr;
-    if(!b || n<608 || n>kBodyMax || std::memcmp(b,"GNP5",4) || Read16(b+4)!=kEncoding ||
-       Read16(b+6)!=kEngineAbi || Read16(b+8)!=n || Read16(b+94)) return false;
+    if (n<608 || Read16(b+94)) return false;
+    const uint16_t encoding = Read16(b+4), abi = Read16(b+6);
+    const bool routed = encoding == kRoutedEncoding && abi == kRoutedAbi;
+    if (!routed && (encoding != kEncoding || abi != kEngineAbi)) return false;
     const uint8_t count=b[10],early=b[11],sources=b[12],rules=b[13],bindings=b[14],effects=b[15];
     if(count>96 || early>count || !sources || sources>8 || rules>32 || bindings>32 || effects>16 ||
        b[16]>=28 || !b[17] || b[17]>sources || !b[18] || b[18]>sources || b[19]>7 || Read16(b+92)>768) return false;
     const size_t expected=608+size_t(count)*3+size_t(Read16(b+92))*2+size_t(sources)*9+
         size_t(rules)*4+size_t(bindings)*6+size_t(effects)*32;
-    if(expected!=n) return false;
+    if(routed ? expected+8>n : expected!=n) return false;
     uint16_t offset=600+count*3,used=0;
     for(uint8_t i=0;i<count;++i) {
         const uint8_t *p=b+600+i*3; const uint16_t packed=Read16(p+1);
@@ -177,12 +180,17 @@ static __attribute__((noinline)) bool PrepareStructure(const uint8_t *b, size_t 
     v.source_count=sources;v.rule_count=rules;v.binding_count=bindings;v.effect_count=effects;
     v.default_table=b[16];v.ls_source=b[17];v.rs_source=b[18];v.dpad_flags=b[19];
     v.mode_gate=Read16(b+20);v.ls_digital_gate=Read16(b+22);v.rs_digital_gate=Read16(b+24);v.dpad_gate=Read16(b+26);
-    v.engine_abi=kEngineAbi;return true;
+    v.engine_abi=abi;return true;
 }
 bool Prepare(const uint8_t *b, size_t n, uint32_t generation, PreparedView &v) {
     // Structural-priority scratch is gone before SHA scratch is allocated.
     // These sequential phases cannot retain overlapping local workspaces.
-    if (!PrepareStructure(b,n,generation,v)) return false;
+    v.valid=false;v.published=false;v.owner=nullptr;
+    if (!b || n<10 || n>kBodyMax || std::memcmp(b,"GNP5",4) || Read16(b+8)!=n) return false;
+    if (Read16(b+4)==kBundleEncoding && Read16(b+6)==kBundleAbi) {
+        if (!PrepareBundle(b,n,generation,v) || !BundleDigestMatches(v)) return false;
+    } else if (!PrepareStructure(b,n,generation,v)) return false;
+    if (v.engine_abi == kRoutedAbi && !RoutedAdmission(v,nullptr)) return false;
     BodyDigest(b,n,v.body_digest);v.valid=true;return true;
 }
 bool CopyProgram(const PreparedView &source, OwnedProgram &out, uint32_t generation, bool publish) {
@@ -211,7 +219,9 @@ bool ContextDigest(const GameModeConfig &c, uint8_t digest[32]) {
 bool IsOwnedView(const PreparedView &v) {
     return v.valid && v.owner && &v.owner->view == &v && v.body == v.owner->body && v.generation;
 }
-bool ContextMatches(const PreparedView &v,const GameModeConfig &c) { uint8_t digest[32];return v.valid && ContextDigest(c,digest) && !std::memcmp(digest,v.body+28,32); }
+bool ContextMatches(const PreparedView &v,const GameModeConfig &c) { uint8_t digest[32];return v.valid && ContextDigest(c,digest) && !std::memcmp(digest,v.body+28,32) &&
+    (v.engine_abi != kRoutedAbi || RoutedAdmission(v,&c)) &&
+    (v.engine_abi != kBundleAbi || BundleContext(v,c)); }
 const PayloadLease *Lease(const UltimateProfile &p) { return p.native_payload.funcs.encode==Encode?static_cast<const PayloadLease *>(p.native_payload.arg):nullptr; }
 void Bind(UltimateProfile &p,PayloadLease &l) { p.native_payload.funcs.encode=Encode;p.native_payload.arg=&l; }
 bool BindOwned(UltimateProfile &p,const OwnedProgram &o,PayloadLease &l) {

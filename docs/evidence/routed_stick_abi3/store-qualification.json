@@ -1,0 +1,52 @@
+{
+  "old_commit": "b188147a37faafc436f78a8760317573416175f4",
+  "candidate_checkout": "b8160b9fb7d8b41828dc620c4c5caf09a5619993",
+  "test_sha256": "bf0f4c23001c10a0c25e67331a0c9cab2fc082e7cc49992be0d190754abfcad8",
+  "abi2_harness_sha256": "30b9a3e56e6c104f2f6b1438751f06e984bacfb14673cd695574f9ed4f17bdfe",
+  "abi3_harness_sha256": "b236378fb69602f0ff45e60602c11779ac7880a7651634dec62585b640583da0",
+  "abi2_harness_source_digest": "b6ccae0fdee60e0426e3e3065e099c6ff24df90edd0a32014b0a3468005fea8e",
+  "abi3_harness_source_digest": "ba727671b3d90cf43e6b5d1740f69de84c6aacbf4dc1ded83fefaba59b8f5e74",
+  "capabilities": {
+    "abi2": 2047,
+    "abi3": 4095
+  },
+  "installed_dummy_names": [
+    "multi",
+    "last",
+    "nr",
+    "sparse",
+    "fixed"
+  ],
+  "rich_abi3_create_update_read": true,
+  "unknown_root_floor_refused": true,
+  "update_phase_cuts": [
+    0,
+    35,
+    36,
+    65,
+    66,
+    101,
+    102,
+    137,
+    138,
+    173,
+    174,
+    1027,
+    1028,
+    1073,
+    1074,
+    1077,
+    1078,
+    1113,
+    1114,
+    1149
+  ],
+  "cut_outcomes": {
+    "prior": 1,
+    "unfinished": 18,
+    "current": 1
+  },
+  "abi1_rich_metadata_sha256": "d20c5e3f5a5bf9243fa86c02307f6931e70754fb893a92e3a6e5e0710d305e5d",
+  "status": "PASS",
+  "hardware_operations": 0
+}

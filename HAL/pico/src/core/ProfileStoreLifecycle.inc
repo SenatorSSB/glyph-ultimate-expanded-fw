@@ -148,7 +148,7 @@ bool ProfileStore::PrepareLifecycleTransaction(glyph_package::EnvelopePhase &pha
             _candidate_profile.schema_version=5;
             ultimate_native::Bind(_candidate_profile,lease);
             prepared_record.stream=pb_ostream_from_buffer(prepared_record.record+128,3341);
-            const bool valid=ValidateProfile(_candidate_profile) &&
+            const bool valid=ValidateProfile(_candidate_profile, true) &&
                 ultimate_native::ContextMatches(ultimate_native::CandidateView(),mode) &&
                 pb_encode(&prepared_record.stream,UltimateProfile_fields,&_candidate_profile);
             prepared_record.n=128+prepared_record.stream.bytes_written;

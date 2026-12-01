@@ -67,8 +67,9 @@ def main():
         package.row.applicable_backends.extend(routes)
         package.row.button_remapping.add(physical_button=cfg.BTN_RF1,
                                          activates=cfg.BTN_LF1 if profile_id == 1 else cfg.BTN_RF2)
-        package.row.socd_pairs.add(button_dir1=cfg.BTN_LF3, button_dir2=cfg.BTN_LF1,
-                                   socd_type=cfg.SOCD_NEUTRAL if profile_id == 1 else cfg.SOCD_2IP)
+        # These fixtures exercise activatable destinations. Pair-bearing legacy
+        # records have their own migration/refusal test in the ABI3 store suite.
+        del package.row.socd_pairs[:]
         program = bytearray(native(package.row, False))
         program[96:114] = bytes([64 + profile_id, 120 + profile_id]) * 9
         programs[profile_id] = package.native_body = bytes(program)

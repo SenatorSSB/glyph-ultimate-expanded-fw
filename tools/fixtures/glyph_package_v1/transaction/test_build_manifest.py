@@ -7,7 +7,7 @@ import sys
 import tempfile
 import unittest
 
-from build import profile_store_sources, verify_build
+from build import package_admission_sources, verify_build
 
 
 class CachedBuildTest(unittest.TestCase):
@@ -21,10 +21,13 @@ class CachedBuildTest(unittest.TestCase):
         (self.out / 'build').mkdir(parents=True)
         for name in ('ProfileStore.cpp', 'ProfileStorePackage.inc', 'ProfileStoreLifecycle.inc'):
             (self.core / name).write_text('// ' + name + '\n')
+        for path in package_admission_sources(self.repo):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.touch()
         self.binary = self.out / 'build/package-fault-harness'
         self.binary.write_bytes(b'cached harness bytes')
         self.files = {str(p.relative_to(self.repo)): hashlib.sha256(p.read_bytes()).hexdigest()
-                      for p in profile_store_sources(self.repo)}
+                      for p in package_admission_sources(self.repo)}
         self.publish()
 
     def publish(self):
@@ -58,6 +61,10 @@ class CachedBuildTest(unittest.TestCase):
     def test_new_profile_store_include_requires_rebuild(self):
         (self.core / 'ProfileStoreFuture.inc').write_text('// new dependency\n')
         self.cli_refuses('build manifest omits compiled source; rebuild required:')
+
+    def test_stale_routed_admission_is_refused(self):
+        (self.repo / 'src/modes/UltimateRoutedAdmission.inc').write_text('// changed admission')
+        self.cli_refuses('source/tool changed since build:')
 
     def test_binary_replacement_is_refused(self):
         self.binary.write_bytes(b'another binary')

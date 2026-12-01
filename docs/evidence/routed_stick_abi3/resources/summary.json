@@ -1,0 +1,85 @@
+{
+  "source": "b8160b9fb7d8b41828dc620c4c5caf09a5619993",
+  "elf_sha256": "61e0ae05ac97668195f137815fdd9a32cebef97d7942a9902166de7d9fe1191b",
+  "map_sha256": "9f831f853f4b35902b267052c7dc1da724338f06dd736ffec794423df59c5e8e",
+  "whole_core0_retained_routes": 50,
+  "core0_retained_bound": 2048,
+  "core1_setup": 968,
+  "core1_loop": 984,
+  "core1_envelope": 1068,
+  "core0_additional_admission_bounds": {
+    "package.direct_native_validation": 1748,
+    "package.direct_native_context": 1248,
+    "mode.boot_context": 1188,
+    "mode.chord_context": 1060,
+    "classifier.migration.raw_profile_validation": 1944,
+    "classifier.intent.managed_profile_validation": 1848,
+    "rich.read.native_context": 1248,
+    "classifier.native_validation": 1984,
+    "classifier.native_context": 1484,
+    "rich.read.native_validation": 1916,
+    "identity.legacy_digest": 1972,
+    "identity.native_context": 1220,
+    "identity.native_digest": 1500,
+    "configurator.read_packet": 1004
+  },
+  "routed_frame_plus_foreground_and_irq": 1072,
+  "stack_reservations": [
+    2048,
+    2048
+  ],
+  "elf_static_bytes": 198708,
+  "heap_capacity": 63240,
+  "flash_program_bytes": 669836,
+  "flash_program_delta": 12832,
+  "initialized_flash_span": 681868,
+  "flash_partition_bytes": 1568768,
+  "filesystem_bytes": 524288,
+  "shape_changes": 74,
+  "hardware_peak_and_timing": "NOT_MEASURED",
+  "legacy_frame_plus_foreground_and_irq": 1000,
+  "accepted_frame_plus_foreground_and_irq": 984,
+  "proposed_additional_hot_stack_bytes": 88,
+  "arm_layout_bytes": {
+    "short": {
+      "communication_backend": 48,
+      "native_active": 3896,
+      "native_body": 3336,
+      "native_candidate": 3904,
+      "native_frame": 48,
+      "native_view": 560,
+      "routed_history": 4,
+      "routed_stream": 16,
+      "routed_validator_inputs": 32,
+      "routed_validator_roles": 12
+    },
+    "no-short": {
+      "communication_backend": 48,
+      "native_active": 3896,
+      "native_body": 3336,
+      "native_candidate": 3904,
+      "native_frame": 48,
+      "native_view": 560,
+      "routed_history": 4,
+      "routed_stream": 16,
+      "routed_validator_inputs": 32,
+      "routed_validator_roles": 12
+    }
+  },
+  "hot_frame_allocations": 0,
+  "routed_admission_subtree_bytes": 148,
+  "hard_checks": {
+    "both_stack_reservations": true,
+    "native_objects": true,
+    "static": true,
+    "core1": true,
+    "core0": true,
+    "flash": true,
+    "filesystem": true
+  },
+  "initial_engineering_targets": {
+    "additional_routed_stack_at_most_16": false,
+    "additional_abi1_stack_at_most_16": true,
+    "additional_flash_at_most_4096": false
+  }
+}

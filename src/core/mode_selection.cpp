@@ -146,7 +146,7 @@ void set_mode(CommunicationBackend *backend, GameModeConfig &mode_config, Config
                 const uint32_t activation_begin = native_selected ? native_metrics::Now() : 0;
 #endif
                 ProfileStore::Status status;
-                const UltimateProfile *profile = profile_store.Activate(mode_config.ultimate_profile_id, &status);
+                const UltimateProfile *profile = profile_store.Activate(mode_config.ultimate_profile_id, &status, &mode_config);
                 // A failed selected record remains diagnostic in the store; the
                 // runtime uses only the established source-owned fallback.
                 if (mode_config.ultimate_profile_id != 0 && status != ProfileStore::Status::Ok &&

@@ -70,6 +70,7 @@ def main():
         'lib/TUCompositeHID/src/TUCompositeHID.cpp','lib/TUCompositeHID/src/TUGamepad.cpp',
         'lib/TUCompositeHID/src/TUKeyboard.cpp','HAL/pico/src/comms/NintendoSwitchBackend.cpp',
         'HAL/pico/src/comms/XInputBackend.cpp','HAL/pico/src/comms/DInputBackend.cpp',
+        'HAL/pico/src/comms/RoutedUsbSession.cpp',
         'src/core/CommunicationBackend.cpp','src/core/InputSource.cpp','src/core/config_usb_default_validation.cpp')]
     with tempfile.TemporaryDirectory(prefix='glyph-final-usb-') as temp:
         tmp=Path(temp)

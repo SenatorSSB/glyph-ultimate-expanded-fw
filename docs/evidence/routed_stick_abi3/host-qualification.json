@@ -1,0 +1,47 @@
+{
+  "firmware_source_commit": "b8160b9fb7d8b41828dc620c4c5caf09a5619993",
+  "scope": "Host parser, evaluator, stream, receiver and current firmware compatibility checks; no device operations.",
+  "result": "PASS",
+  "current_firmware": {
+    "command": "python tools/glyph_ci_current_firmware.py",
+    "exit": 0,
+    "stdout_sha256": "9b89e2c1c57990fd849886bff8787b42ab46345e739cd1f8c6c5cb6a908ddede",
+    "abi3": {
+      "profiles_against_independent_oracle": 50,
+      "chronological_frames": 14368,
+      "boundary_profiles": 10,
+      "negative_bodies": 300,
+      "retained_fixture_admissions": 8,
+      "minimum_golden_bytes": 130,
+      "minimum_golden_exact": true,
+      "receiver_fixture_frames": 52,
+      "stale_generation_frames": 2,
+      "address_undefined_sanitizer_cases_per_enum_layout": 3639,
+      "layouts": [
+        "short",
+        "default"
+      ]
+    },
+    "other_coverage": [
+      "ABI2/ABI3 production stream handoff, remount, idle-poll, rebind, direct-call and invalid-generation refusal in both layouts",
+      "Mode-owned axis restrictions and canonical-axis control in both layouts",
+      "Historical pair-free Stage-C 1220692 full-output comparisons plus 1728 explicitly neutral pair-admission refusals per layout",
+      "Keyboard key reports and release, CustomController modifier bounds, Config/RGB, USB selector, mutation controls"
+    ]
+  },
+  "abi1_differential": {
+    "entry_point": "tools/check_glyph_profile_native_ultimate.py --differential-only (native_runner matrix portion)",
+    "stdout_sha256": "0b9db047eccddd4feebcd3bdd73f91701de3806587f140076526c24adb918e30",
+    "cases": [
+      "layout=short, schema=1, PASS native/full-output frozen legacy comparisons=1122304 pair-free/Nunchuk; pair-bearing neutral refusals=1728",
+      "layout=short, schema=2, PASS native/full-output frozen legacy comparisons=1122304 pair-free/Nunchuk; pair-bearing neutral refusals=1728",
+      "layout=short, schema=3, PASS native/full-output frozen legacy comparisons=1122304 pair-free/Nunchuk; pair-bearing neutral refusals=1728",
+      "layout=default, schema=1, PASS native/full-output frozen legacy comparisons=1122304 pair-free/Nunchuk; pair-bearing neutral refusals=1728",
+      "layout=default, schema=2, PASS native/full-output frozen legacy comparisons=1122304 pair-free/Nunchuk; pair-bearing neutral refusals=1728",
+      "layout=default, schema=3, PASS native/full-output frozen legacy comparisons=1122304 pair-free/Nunchuk; pair-bearing neutral refusals=1728"
+    ],
+    "pair_free_output_comparisons": 6733824,
+    "mismatches": 0,
+    "pair_bearing_neutral_refusals": 10368
+  }
+}

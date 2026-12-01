@@ -55,7 +55,8 @@ int main(int argc,char **argv) {
         const auto context_raw=bytes(argv[3]);auto decoder=pb_istream_from_buffer(context_raw.data(),context_raw.size());
         require(pb_decode(&decoder,GameModeConfig_fields,&mc),"sequence context decode");mc.ultimate_profile_engine=1;
     }
-    Ultimate mode;mode.SetConfig(mc,&p,&active.view);require(mode.ActiveEngine()==Ultimate::Engine::NativeAbi1,"context and engine accepted");
+    Ultimate mode;mode.SetConfig(mc,&p,&active.view);require(mode.ActiveEngine()==(mc.socd_pairs_count ? Ultimate::Engine::NativeUnavailable : Ultimate::Engine::NativeAbi1),
+        "pair-free context accepted; legacy pair context requires migration");
     if(!std::strcmp(argv[2],"sequence")) {
         std::ifstream frames(argv[4]);unsigned long long value;
         while(frames>>std::hex>>value) {
@@ -80,6 +81,7 @@ int main(int argc,char **argv) {
     for(uint32_t special=0;special<128;++special)for(uint32_t sample=0;sample<512;++sample){rng=rng*1664525u+1013904223u;in.buttons=mask_tokens(special,specials,7)|mask_tokens(rng,mixed,21)|mask_tokens(sample,dirs,4);compare(mode,legacy,in);}
     for(int state=0;state<8;++state)for(uint32_t mask=0;mask<1024;++mask){in.buttons=mask_tokens(mask,specials,7)|bits({1,19,25,43,45});in.nunchuk_buttons=state;in.nunchuk_x=-37;in.nunchuk_y=91;compare(mode,legacy,in);}
     in = {};
+    size_t refusal_checks=0;
     for(int type=0;type<=5;++type) {
         GameModeConfig transformed=lc;
         transformed.button_remapping_count=3;
@@ -97,10 +99,18 @@ int main(int argc,char **argv) {
         require(ultimate_native::Prepare(active.body,active.view.body_length,7,active.view),"transformed prepared test context");
         require(ultimate_native::CopyProgram(active.view,active,7,true),"context fixture publication");
         require(ultimate_native::BindOwned(p,active,active_lease),"context fixture rebind");
-        Ultimate fresh;LegacyUltimate old;old.SetConfig(transformed,&config.ultimate_profiles[0]);
+        Ultimate fresh;
         transformed.ultimate_profile_engine=1;fresh.SetConfig(transformed,&p,&active.view);
         const uint64_t sequence[]={0,bits({3}),bits({3,1}),bits({1}),0,bits({1}),bits({1,3}),bits({3}),0};
-        for(int repeat=0;repeat<32;++repeat)for(uint64_t state:sequence){in.buttons=state|bits({27,28,19,45});compare(fresh,old,in);}
+        require(fresh.ActiveEngine()==Ultimate::Engine::NativeUnavailable, "pair-bearing ABI1 refused");
+        for(int repeat=0;repeat<32;++repeat) for(uint64_t state:sequence) {
+            in.buttons=state|bits({27,28,19,45}); OutputState out{}; out.buttons=~0u;
+            fresh.UpdateOutputs(in,out,COMMS_BACKEND_XINPUT);
+            const OutputState neutral{};
+            require(!out.buttons && std::equal(out.analog_axes,out.analog_axes+6,neutral.analog_axes),
+                    "migration-only ABI1 emitted gameplay");
+            ++refusal_checks;
+        }
     }
-    std::printf("PASS native/full-output frozen legacy comparisons=%zu including all6SOCD histories/many-to-one remap/Nunchuk\n",checks);
+    std::printf("PASS native/full-output frozen legacy comparisons=%zu pair-free/Nunchuk; pair-bearing neutral refusals=%zu\n",checks,refusal_checks);
 }

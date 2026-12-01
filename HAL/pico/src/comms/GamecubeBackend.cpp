@@ -77,6 +77,7 @@ void  __no_inline_not_in_flash_func(GamecubeBackend::SendReport()) {
     if (_gamecube.WaitForPollEnd() != PollStatus::ERROR) {
         _gamecube.SendReport(&_report);
     } else {
+        DiscardFailedGameplayFrame();
         _gamecube.ResetAfterInvalidPoll();
     }
     rp2040.resumeOtherCore();

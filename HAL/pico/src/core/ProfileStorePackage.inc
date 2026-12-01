@@ -145,7 +145,7 @@ void InitPackageResponse(PackageResponse &r, uint64_t token) {
     r.package_schema_version=2; r.max_create_request_bytes=4938;
     r.max_create_frame_bytes=4960; r.max_query_request_bytes=57;
     r.max_response_bytes=250; r.max_response_frame_bytes=253;
-    r.max_query_frame_bytes=60; r.capability_bits=1023; r.max_package_body_bytes=4865;
+    r.max_query_frame_bytes=60; r.capability_bits=glyph_package::kPackageCapabilityBits; r.max_package_body_bytes=4865;
     r.max_authoring_metadata_bytes=371; r.authoring_manifest_version=1; r.rich_readback_version=1;
     r.max_rich_read_request_bytes=49; r.max_rich_read_response_bytes=3816;
     r.max_rich_read_response_frame_bytes=3834;
@@ -667,7 +667,7 @@ __attribute__((noinline)) bool ProfileStore::PreparePackageDispatch() {
         in.response->protocol_version=4;
         in.response->capability_version=3;
         in.response->supported_receipt_format=2;
-        in.response->capability_bits=1023;
+        in.response->capability_bits=glyph_package::kPackageCapabilityBits;
         in.response->max_lifecycle_request_bytes=4954;
         in.response->max_lifecycle_frame_bytes=4976;
         in.response->max_response_bytes=262;
@@ -814,7 +814,7 @@ bool ProfileStore::PreparePackageTransaction(glyph_package::EnvelopePhase &phase
     native_lease.bytes=phase.native.bytes; native_lease.size=phase.native.size; native_lease.live=true;
     _candidate_profile=UltimateProfile_init_default; _candidate_profile.schema_version=5;
     ultimate_native::Bind(_candidate_profile,native_lease);
-    const bool native_ok=ValidateProfile(_candidate_profile)&&
+    const bool native_ok=ValidateProfile(_candidate_profile, true)&&
         ultimate_native::ContextMatches(ultimate_native::CandidateView(),candidate.game_mode_configs[work.current.rows]);
     prepared_record.stream=pb_ostream_from_buffer(prepared_record.record+128,3341);
     const bool encoded=native_ok&&pb_encode(&prepared_record.stream,UltimateProfile_fields,&_candidate_profile);

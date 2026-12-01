@@ -60,6 +60,7 @@ These are independent version domains, not one “profile version”.
 | --- | --- | --- |
 | Human authoring `formatVersion` | Integer 1 for current authored sources; 0 remains supported for archival byte-preserving representation | [codec](../tools/glyph_native_profile_json.py), `_profile_version` |
 | Native body/evaluator | UltimateProfile schema **5**; magic **GNP5**; encoding **1**; engine ABI **1** | [native constants](../include/modes/UltimateNativeProfile.hpp) |
+| Opt-in routed candidate | Schema **5**, GNP5 encoding **2**, engine ABI **2**. Managed install requires STATUS bit **0x400** and a Config row with zero SOCD pairs. | [ABI2 wire layout, grammar and compiler](architecture/ROUTED_STICK_ABI2.md) |
 | Complete managed package body/schema | `PackageBody.version = 1`, advertised `package_schema_version = 1` | [wire admission](../include/core/PackageRequestWire.hpp), [package implementation](../HAL/pico/src/core/ProfileStorePackage.inc) |
 | Package envelope protocol | **3** for CREATE; **3/4** for STATUS/QUERY; **4** for UPDATE/RENAME/REORDER/DELETE (operations 17–20) | [PackageRequestWire.hpp](../include/core/PackageRequestWire.hpp) |
 | Package capability version | Protocol 3 advertises **1**; protocol 4 advertises **2** | [ProfileStorePackage.inc](../HAL/pico/src/core/ProfileStorePackage.inc) |
@@ -80,6 +81,11 @@ the original inputs, the first entry for each physical input wins, remapped
 sources are not chained, and multiple physical inputs may OR into one destination.
 Unremapped inputs pass through. SOCD pairs then run in declared order with their
 selected policies, including stateful second-input policies. Array order matters.
+
+The routed candidate takes a separate path from the same original and statically
+remapped snapshot. A held physical input selects one authored action, eligible
+aliases combine, and four independent axis policies clean the resulting stick
+directions before downstream rules and tables run.
 
 | Token | Observes |
 | --- | --- |
