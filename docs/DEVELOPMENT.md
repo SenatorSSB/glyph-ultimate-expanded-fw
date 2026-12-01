@@ -126,6 +126,27 @@ waive them or relabel them PASS. An active source change cannot merge on build
 proof alone. For source touched without an active behavior change, build proof is
 still required; unresolved runtime uncertainty needs resolution or hardware proof.
 
+### Owner-approved Ultimate ABI3 integration exception
+
+On 2026-12-01 the owner approved the observed Switch behavior and exact-candidate
+host qualification as sufficient to integrate Ultimate ABI3 into `configurator`
+and proceed to a separate profile migration. This one-time exception to the
+canonical hardware PASS gate applies only to the following identities together.
+
+- Firmware candidate `b8160b9fb7d8b41828dc620c4c5caf09a5619993` and firmware
+  tree `237a287c7c00f9a1824403e922b47f9e2c433b3f`.
+- Retained `glyph_mk6` UF2, 1,363,968 bytes, SHA-256
+  `2aa11774399092ee6210e848baf8c3cbb703939d29baf5ec4acc20726a3f4552`.
+- Physical-result commit `0873fd468c5df68b6b90183a06fe8ff4833388bd` on
+  `codex/abi3-wup028-01-physical-result-20261201` and packet
+  `GLYPH-ABI3-WUP028-01`. [Immutable physical result](https://github.com/SenatorSSB/glyph-ultimate-expanded-fw/blob/0873fd468c5df68b6b90183a06fe8ff4833388bd/docs/evidence/routed_stick_abi3/hardware/results/20261201-switch-owner-session/README.md).
+
+Merge the physical-result commit so the owner-session evidence enters canonical
+history with the implementation. Preserve the formal result as `INCONCLUSIVE`.
+Exact receiver fields, the remaining transport smokes, and physical stack and
+timing measurements remain follow-up. Future candidates and rebuilt artifacts
+remain subject to the ordinary hardware gate.
+
 ## Testing strategy
 
 Run focused/unit checks first, then affected contracts, the current aggregate,
@@ -221,6 +242,8 @@ This guide retires no checker and changes no current applicability.
 6. Run affected contracts and current validation; retain actual outcomes.
 7. Build when inputs or classification require it.
 8. Obtain exact hardware acceptance before merging active behavior changes.
+   Apply the [named Ultimate ABI3 exception](#owner-approved-ultimate-abi3-integration-exception)
+   only to its listed identities.
 9. Update the canonical current documentation owner.
 10. Preserve detailed evidence without copying it into introductory current prose.
 

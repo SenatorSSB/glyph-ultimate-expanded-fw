@@ -93,6 +93,10 @@ CI artifact does not inherit that acceptance. Preserve accepted artifact identit
 Nunchuk remains NOT_TESTED unless the user explicitly reports a test. Root cause
 remains unproven without direct evidence.
 
+Apply the [named Ultimate ABI3 integration exception](docs/DEVELOPMENT.md#owner-approved-ultimate-abi3-integration-exception)
+only to the exact candidate, artifact and physical-result commit listed there.
+Its hardware result remains `INCONCLUSIVE`.
+
 Do not expand runtime-loaded configuration, schemas, protocols, persistent
 formats, backend writes or export semantics without explicit task authority and
 source support. Maintain compatibility and refusal/preservation guarantees.
