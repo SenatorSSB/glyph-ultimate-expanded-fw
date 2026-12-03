@@ -6,4 +6,4 @@ Build two new, independently identifiable ABI3 copies. Reconstruct true directio
 
 Preserve each record's user-facing metadata, settings, backend membership, startup/activation associations, display order, names, RGB, plate and authoring information. Compare exported bytes and semantic fields, read back each new identity, and verify reboot and receiver behavior under a separately authorized procedure. Retain the originals during verification. Update or replace the original managed identities only after the owner verifies both independent copies and the exact recovery backups. Use the [Switch diagnostic profile convention](../testing/SWITCH_DIAGNOSTIC_PROFILE_CONVENTION.md) for temporary transport fixtures.
 
-The [candidate architecture and qualification report](ULTIMATE_ABI3_DAILY_PROFILE_ARCHITECTURES.md) records the first two real ABI3 designs and their independent device copies.
+The migration completed on 2026-12-03. The [daily profile architecture and final device result](ULTIMATE_ABI3_DAILY_PROFILE_ARCHITECTURES.md#final-migration-on-2026-12-03) records the approved bodies, identity-preserving updates, startup selections and cleanup.

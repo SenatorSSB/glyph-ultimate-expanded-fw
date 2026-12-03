@@ -1,4 +1,4 @@
-# Pikachu and KazTest5 ABI3 candidate architectures
+# Pikachu and KazTest5 daily ABI3 profiles
 
 On 2026-12-01 an owner-present Configurator session began on canonical `16015011f9c84a82c8c5346a08380c4117331508`. The Mk6 reported `b8160b9f`, package STATUS `0xfff`, and exactly two rich records. Both original records, wrappers, native bodies, authoring manifests, Config rows and RGB references matched private recovery material. Each wrapper was decoded and recompiled byte-for-byte, and each rich recovery package was reconstructed and reopened. GameCube startup selected Pikachu. The formal result for the earlier firmware packet remains **INCONCLUSIVE**. [Continuation decision](../evidence/routed_stick_abi3/hardware/OWNER_CONTINUATION_DECISION_20261201.md)
 
@@ -48,6 +48,19 @@ The linked legacy evaluator and a decoded ABI1 oracle agreed on every field exer
 | Switch ABI3 Diag | 70 / 1 | 4 | `a3eee7825218c5dbab5cd230c3f08375bc57817503b089a96dc81a73a0b5bf8a` |
 
 Immediate READs matched the compiled wrappers, CREATE record digests, backed rows and intended authoring bytes. A final same-session read verified both original records and rows. The diagnostic has a separate input for each of 12 ordinary outputs and eight cardinals, plus independent mixed, fixed and layer controls. Its 73 linked host frames passed. These receipts identify the copies installed for owner testing. [Switch diagnostic convention](../testing/SWITCH_DIAGNOSTIC_PROFILE_CONVENTION.md)
+
+## Final migration on 2026-12-03
+
+**Pikachu and KazTest5 are the only two managed profiles in the final device LIST.** The owner tested all three temporary profiles on a GameCube adapter, exercised most of the test card, and accepted the two gameplay profiles based on the observed outputs and in-game reactions. The owner subsequently confirmed the expected output for the six-button KazTest5 vertical-conflict test. Physical coverage is a grouped owner observation. Exact receiver fields, separate physical XInput and native Switch USB smokes, and a DInput diagnostic smoke were unreported.
+
+| Daily profile | Stable ID / revision | Config row / display rank | ABI3 body bytes | Config SOCD pairs |
+| --- | --- | --- | ---: | ---: |
+| Pikachu | 61 / 2 | 0 / 0 | 1,510 | 0 |
+| KazTest5 | 62 / 2 | 1 / 156 | 1,607 | 0 |
+
+Guarded in-place UPDATE preserved both names and identities. For each profile, the immediate and final rich READs matched the tested copy's full wrapper and native body byte-for-byte, including the body SHA-256 in the table above. The returned schema-5 wrappers contain GNP5 encoding 3, engine ABI 3. Both original authoring manifests matched byte-for-byte. The backed rows retained their plate, RGB reference, remaps, activation and menu settings, and ordered backend memberships.
+
+The two updated records were read again after the owner reconnected the controller. GameCube and Switch USB default selections were restored from temporary rows to Pikachu. Every saved backend selection then matched the pre-test Config. The three receipt-matched temporary IDs 70, 69 and 68 were deleted. A fresh LIST, Config read and rich READ of each surviving ID established final store generation 297, Config generation 2382700174 and Config SHA-256 `91f64d452d554ef1a113936bcbb64b60f5296dead75f7a911b36c65b0ef0856f`. The two legacy recovery packages and their checksum manifest remain in private custody.
 
 ## Senscope handoff
 
