@@ -1,6 +1,6 @@
 {
   "schema": "glyph_public_package_baseline.v1",
-  "accepted_source_contract": "GLYPH_ULTIMATE_CONTRIBUTION_ABI3_CANDIDATE",
+  "accepted_source_contract": "GLYPH_GUARDED_APPLY_CANDIDATE",
   "protected_prefixes": [
     "HAL/",
     "include/",
@@ -238,7 +238,7 @@
     {
       "path": "HAL/pico/include/core/Persistence.hpp",
       "git_mode": "100644",
-      "sha256": "cd80ea0289b0ab7a42da664e6045678fce67614c2f322a916d75afa4a1818b40"
+      "sha256": "ec84b44e238ca0fd74d6de8e25270d27470f223bb430aed9b32022586774e2e2"
     },
     {
       "path": "HAL/pico/include/display/ConfigMenu.hpp",
@@ -363,7 +363,7 @@
     {
       "path": "HAL/pico/src/comms/ConfiguratorBackend.cpp",
       "git_mode": "100644",
-      "sha256": "d06cfb939a3bd5674fe0897a7fb0bd1f87ffc99f6e1942fdaaa7fe5a75e0e97a"
+      "sha256": "fbd0cfb520993eb10965ed28f5df1ab44e9d876ff7b52ce574896c6f94f2c75d"
     },
     {
       "path": "HAL/pico/src/comms/DInputBackend.cpp",
@@ -423,7 +423,7 @@
     {
       "path": "HAL/pico/src/core/GlyphPackageSourceReader.cpp",
       "git_mode": "100644",
-      "sha256": "54f392d1a38ca4b36bef07ee1ae2c51f9c16def8321b356561765a3d998f56d9"
+      "sha256": "b94891c938a917da307ce861b920b7cd5fed3bf9e32136cc5a5caa7f0554bc22"
     },
     {
       "path": "HAL/pico/src/core/KeyboardMode.cpp",
@@ -443,22 +443,22 @@
     {
       "path": "HAL/pico/src/core/Persistence.cpp",
       "git_mode": "100644",
-      "sha256": "8727612b565922c85d51c8ed11ae6fb443a81b51051eb210c1855450df22f95d"
+      "sha256": "2ccc25e4b4ed7489162fed78895e00f86fddf7ffa7fc2215eb38a36d957018ff"
     },
     {
       "path": "HAL/pico/src/core/ProfileStore.cpp",
       "git_mode": "100644",
-      "sha256": "f6bb8820c057a237d4a39e756e964283cdb551e3023aa547b5723cfa2097c086"
+      "sha256": "537e374d6b4ee12e02f89df2dbe1c7e005a23029589f0c6a05b5eb970ef12daa"
     },
     {
       "path": "HAL/pico/src/core/ProfileStoreLifecycle.inc",
       "git_mode": "100644",
-      "sha256": "2e50cbab0c6cdca750989ff133e86ad2cfc808272c935c8ebc0dc56f52ed01db"
+      "sha256": "50ad8ac6f82768ee988ff87291a58b6e490d0dc5ebed45033aa6a2ad2d01ffb3"
     },
     {
       "path": "HAL/pico/src/core/ProfileStorePackage.inc",
       "git_mode": "100644",
-      "sha256": "6b54c34a490829656e92573777bf96aa36f0e6902e0edc391f28079adbb49a4e"
+      "sha256": "fb199abeffc5df685f5fc556ae28430543020adee48505616ca58320ae943287"
     },
     {
       "path": "HAL/pico/src/core/ResourceDiagnostics.cpp",
@@ -823,7 +823,7 @@
     {
       "path": "include/core/PackageNamespaceClassifier.hpp",
       "git_mode": "100644",
-      "sha256": "5bb27cb8ab75193364e5dfc8c35f5bdf3aca4cdd27d79b919fadb6dfd9052362"
+      "sha256": "77e84639bbe005af5b58cead81b22ab342432ce3381ef87c4cbe028cc70db933"
     },
     {
       "path": "include/core/PackageOwnership.hpp",
@@ -833,7 +833,7 @@
     {
       "path": "include/core/PackageRequestWire.hpp",
       "git_mode": "100644",
-      "sha256": "57531c6c086ee711817485958517cf5e1566480eb0cd6275832ff4c488223fc3"
+      "sha256": "5e3e9a4cd4570e88ab941903a3c50219b3be4f99b1245d1676ce6d8c502eb6d1"
     },
     {
       "path": "include/core/PackageStorageFence.hpp",
@@ -843,17 +843,17 @@
     {
       "path": "include/core/PackageStorageFormat.hpp",
       "git_mode": "100644",
-      "sha256": "d9a3dc48fab89bd68ce9f8fa2683a19a2dba00a0549d7e9cb516f95dde0f53dd"
+      "sha256": "e69ef7a084ce250ed15ffce92c46e2b544fd2024468de9b26078ef3e836ef50f"
     },
     {
       "path": "include/core/ProfileSelection.hpp",
       "git_mode": "100644",
-      "sha256": "38392bd1dd4525268f88709909b66ffa6a14999802d87a41313ec80a50092869"
+      "sha256": "75ac65eebf76f6f1b0904745373d837bfff915f1283d940cf7973bc0cae061ea"
     },
     {
       "path": "include/core/ProfileStore.hpp",
       "git_mode": "100644",
-      "sha256": "d4f6afa7aa39eda6b0ce93a7b9fdb6cecc23c8ff932c3d84fef981ec391d6df2"
+      "sha256": "48a4549831e40fdca3a971058b10baf0cc99d2014ae4afb095943ed99775c8ee"
     },
     {
       "path": "include/core/ProfileStoreAtomicCommit.hpp",
@@ -1363,12 +1363,12 @@
     {
       "path": "schema/haybox/package.options",
       "git_mode": "100644",
-      "sha256": "9195a4c8b11849b9203264c6fd2f4c1abd101e387d1ffff798acb77b69f6ff07"
+      "sha256": "49f44a8f66cde349621ac840a3a5aac4349a55471695f47f374021ddc67ac13f"
     },
     {
       "path": "schema/haybox/package.proto",
       "git_mode": "100644",
-      "sha256": "720f38dbd0a09856fafd203ae4ea1d213e6448ecfbe720378df8bed6f7b064e3"
+      "sha256": "cf3c5797ec02082d94a81906a13d513e96be2160a93a30ef8ec9b263eeca03e9"
     },
     {
       "path": "scripts/build-glyph-mk6-quiet.sh",
@@ -1428,7 +1428,7 @@
     {
       "path": "src/core/PackageNamespaceClassifier.cpp",
       "git_mode": "100644",
-      "sha256": "14d3850064d17c9a3ba5504badddf4208b6cbcad760f9decf6fe08b4d15f81e4"
+      "sha256": "cf72ed91c6470dae1631485dc8550a611dbe19eb9184e574260a11cef7ce9b21"
     },
     {
       "path": "src/core/PackageStorageFence.cpp",
@@ -1438,7 +1438,7 @@
     {
       "path": "src/core/PackageStorageFormat.cpp",
       "git_mode": "100644",
-      "sha256": "f784eb0efdfae24812b8f62edec90b07c89ccf4542932c087530f83fa63e1b12"
+      "sha256": "f6088def145ebf24931a592f6a7d2580e6fa99444daf61fc51b92fd12045295a"
     },
     {
       "path": "src/core/ProfileStore_stub.cpp",
@@ -1478,7 +1478,7 @@
     {
       "path": "src/core/profile_selection.cpp",
       "git_mode": "100644",
-      "sha256": "12f3175aa0077507cffddf28e824c7a96cea79562e941feb20c4cbb9f4e93b3e"
+      "sha256": "256dfaae0ae00db91b823b825003f3bcf8597f7a0f6de7cf63d9f8ad20cb5e8d"
     },
     {
       "path": "src/core/socd.cpp",
@@ -1745,7 +1745,7 @@
     "No hardware acceptance for exported or rebuilt artifacts.",
     "No glyph_nuker source, license, purpose, byte transformation or reproducibility proof.",
     "No requirement for provenance commit objects in a public repository.",
-    "ABI3 candidate source correspondence is host-only. Hardware acceptance requires a separate owner test."
+    "Guarded Apply candidate evidence is host-only. Hardware acceptance requires a separate owner test."
   ],
   "flashing_guard_existing_declarations": [
     {
@@ -1758,24 +1758,24 @@
   ],
   "implementation_authority": {
     "repository": "SenatorSSB/glyph-ultimate-expanded-fw",
-    "architecture_commit": "11094f5889a58e158eff48385ce7e1cb1beb9652",
-    "document": "docs/architecture/ULTIMATE_NATIVE_ABI3.md",
-    "glyph_base": "b290493d00c708df158915844cc34673681a9bef",
-    "source_commit": "b8160b9fb7d8b41828dc620c4c5caf09a5619993",
-    "authority": "Owner-assigned ABI3 contribution bundle work order",
+    "architecture_commit": "cd62d5bdaf063a256ab699789cca4cc7d3fdda88",
+    "document": "docs/runtime_config/guarded_apply/PROTOCOL.md",
+    "glyph_base": "16015011f9c84a82c8c5346a08380c4117331508",
+    "source_commit": "cd62d5bdaf063a256ab699789cca4cc7d3fdda88",
+    "authority": "Owner-approved GLYPH-APPLY-001 work order",
     "hardware_acceptance": false,
     "publication_scope": "candidate branch only"
   },
   "previous_contract": {
-    "receipt_sha256": "e8c011a8c41174f842bc651d7ac55b8c8642bae6806d3bef09143e540ffd386a",
-    "source_commit": "7e65d6c1a0a38a3009a0e57e23dd0b2ab46f2af3",
+    "receipt_sha256": "651e844d7ce1886aeef05dafe5e8caf9f472552df7b973de3fab19fda7deed58",
+    "source_commit": "b8160b9fb7d8b41828dc620c4c5caf09a5619993",
     "implementation_authority": {
       "repository": "SenatorSSB/glyph-ultimate-expanded-fw",
-      "architecture_commit": "219fe6d7a436ff0bedc778f09dc7bf6095c4c67a",
-      "document": "docs/architecture/ROUTED_STICK_SOCD_DESIGN.md",
+      "architecture_commit": "11094f5889a58e158eff48385ce7e1cb1beb9652",
+      "document": "docs/architecture/ULTIMATE_NATIVE_ABI3.md",
       "glyph_base": "b290493d00c708df158915844cc34673681a9bef",
-      "source_commit": "7e65d6c1a0a38a3009a0e57e23dd0b2ab46f2af3",
-      "authority": "Owner-assigned routed-stick candidate work order",
+      "source_commit": "b8160b9fb7d8b41828dc620c4c5caf09a5619993",
+      "authority": "Owner-assigned ABI3 contribution bundle work order",
       "hardware_acceptance": false,
       "publication_scope": "candidate branch only"
     },
@@ -1783,8 +1783,8 @@
       "No hardware acceptance for exported or rebuilt artifacts.",
       "No glyph_nuker source, license, purpose, byte transformation or reproducibility proof.",
       "No requirement for provenance commit objects in a public repository.",
-      "Routed-stick candidate source correspondence is host-only. Hardware acceptance requires a separate owner test."
+      "ABI3 candidate source correspondence is host-only. Hardware acceptance requires a separate owner test."
     ]
   },
-  "receipt_semantic_digest": "a4201dac2b6700ceb2ce83c588e0316d763ead461a102b9753ee4bd3914fc457"
+  "receipt_semantic_digest": "9d7fee0a97220581797f0b5122293a217b2c3c1176f7c75e8ce08b212f18bb3b"
 }

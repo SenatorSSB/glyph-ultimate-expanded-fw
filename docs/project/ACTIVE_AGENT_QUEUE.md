@@ -1,6 +1,6 @@
 # Active Agent Queue
 
-## GLYPH-APPLY-001 READY
+## GLYPH-APPLY-001 REVIEW
 
 [Guarded managed Apply work order](../runtime_config/guarded_apply/WORK_ORDER.md)
 records the direct owner authorization for the dedicated feature candidate.

@@ -1,6 +1,6 @@
 # GLYPH-APPLY-001 · Guarded managed Apply
 
-- **Status** READY
+- **Status** REVIEW
 - **Branch** `codex/guarded-profile-apply`
 - **Classification** H3 active firmware behavior, protocol and persistence
 
@@ -31,5 +31,6 @@ token tests, and before/after persistence cuts with byte-exact NOR reboot
 comparison. Build the committed candidate with `pio run -e glyph_mk6` and record
 the candidate and artifact identities when available. Hardware evidence is
 pending under the repository exact candidate and artifact acceptance rules.
-The owner's stop applies before any device flash or merge. No completion or
-hardware PASS is claimed by this READY record.
+The committed source and exhaustive simulated reboot results are recorded in the
+[host evidence](host-test-evidence.json). The owner's stop applies before any
+device flash or merge.
