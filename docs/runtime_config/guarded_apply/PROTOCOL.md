@@ -1,6 +1,6 @@
 # Glyph guarded Apply protocol
 
-**Implemented in the GLYPH-APPLY-001 candidate.** The live base and the Senscope ABI3 acceptance pin at approval both resolved to `16015011f9c84a82c8c5346a08380c4117331508` on `origin/configurator`. The current package schema SHA-256 is `720f38dbd0a09856fafd203ae4ea1d213e6448ecfbe720378df8bed6f7b064e3`. Its newest schema and strict decoder commit is `482ad28d2e7213e25b51534786db681d19325cfe`. At the pin, `REORDER_PACKAGE` accepts one target ID, revision and replacement rank. Legacy `SET_MODE_REFERENCE` refuses both a managed Config row and a managed target ID. [Verified ref](https://github.com/SenatorSSB/glyph-ultimate-expanded-fw/commit/16015011f9c84a82c8c5346a08380c4117331508) · [Package schema](https://github.com/SenatorSSB/glyph-ultimate-expanded-fw/blob/16015011f9c84a82c8c5346a08380c4117331508/schema/haybox/package.proto) · [Legacy refusal](https://github.com/SenatorSSB/glyph-ultimate-expanded-fw/blob/16015011f9c84a82c8c5346a08380c4117331508/HAL/pico/src/comms/ConfiguratorBackend.cpp#L822)
+Guarded Apply is integrated on `configurator` and the [guarded-save scope passed on Mk6](../../evidence/guarded_apply/README.md). The starting Senscope ABI3 acceptance pin was `16015011f9c84a82c8c5346a08380c4117331508`. At that pin, `REORDER_PACKAGE` accepts one target ID, revision and replacement rank. Legacy `SET_MODE_REFERENCE` refuses both a managed Config row and a managed target ID. [Verified baseline ref](https://github.com/SenatorSSB/glyph-ultimate-expanded-fw/commit/16015011f9c84a82c8c5346a08380c4117331508) · [Package schema](https://github.com/SenatorSSB/glyph-ultimate-expanded-fw/blob/16015011f9c84a82c8c5346a08380c4117331508/schema/haybox/package.proto) · [Legacy refusal](https://github.com/SenatorSSB/glyph-ultimate-expanded-fw/blob/16015011f9c84a82c8c5346a08380c4117331508/HAL/pico/src/comms/ConfiguratorBackend.cpp#L822)
 
 ## Wire contract
 
@@ -46,7 +46,13 @@ For verification, fetch raw `GET_CONFIG` (command 3, response command 4) and all
 
 Reuse scoped package admission, segmented checkpoints, baseline rereads, Config staging, and durable receipt classification. Keep exact baseline and candidate root/Config identities in the intent. Use Config installation as the publish point for the matching directory and Config pair. Before that point, expose the proved baseline pair even if the candidate root is already present or only the prior Config exists. After it, expose the proved complete new pair even if the terminal acknowledgement was lost. Keep uncertain storage write-fenced and expose its coherent readback through the recovery service where appropriate. Verified coherent snapshots must be distinguishable from arbitrary incomplete or corrupt storage. Existing protocol 3 CREATE, legacy reference refusal, and one-rank REORDER remain supported with their current wire and behavior.
 
-The [owner-approved work order](WORK_ORDER.md) covers the candidate and the following validation. Hardware acceptance remains a separate exact-artifact gate.
+These operations add a version 3 persisted transaction intent. The ABI3 baseline
+at `16015011` rejects that intent. After a guarded save, a firmware-only downgrade
+to the baseline can leave the managed store unavailable or fenced. No supported
+downgrade procedure has been established for that stored state.
+
+The [work order](WORK_ORDER.md) records the exact accepted candidate and
+integration. The following validation defines the scope and its limits.
 
 | Check | Acceptance evidence |
 | --- | --- |

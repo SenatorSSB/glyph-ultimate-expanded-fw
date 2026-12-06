@@ -43,6 +43,12 @@ menu work and saved-reference management are distinct from a finished ordinary
 backend-filtered managed-package selection workflow. That product workflow remains
 outstanding; stored names alone do not establish which profile is executing.
 
+Compatible configuration tools can save the startup profile for a configured
+backend and the complete managed display order. Both changes use the persisted
+snapshot for validation. A saved default takes effect on a later normal boot.
+After reconnect, the host can query the original receipt and confirm the saved
+state. [Guarded Apply protocol](runtime_config/guarded_apply/PROTOCOL.md)
+
 Native/store and complete-package host tooling exists, but offline compilation
 is not installation permission or a finished Senscope Builder/install path.
 Senscope complete-path acceptance against the eventual frozen firmware remains

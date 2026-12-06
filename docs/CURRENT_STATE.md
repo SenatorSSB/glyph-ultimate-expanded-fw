@@ -3,13 +3,11 @@
 <!-- current-state-v1:start -->
 ## Current snapshot
 
-Canonical branch: **configurator**. Canonical source integration is **COMPLETE**.
-Current documentation/CI descendants retain the physically tested firmware source,
-defaults, schemas and build configuration; they are not newly tested firmware.
-Later host-tool/checker changes are distinct from those firmware inputs. Obtain
-the live branch tip from Git when needed; it is not the tested artifact identity.
+Canonical branch: **configurator**. Guarded Apply source integration is **COMPLETE**.
+Each physical qualification below belongs to its tested source and retained
+artifact. Obtain the current branch tip from live Git.
 
-| Stable tested identity | Value |
+| Selected first-beta tested identity | Value |
 | --- | --- |
 | Source commit | `dcf6e29589f558a95c021bef491578f87e41750f` |
 | Source tree | `a7731388430ea70dbe666298953795f4018069b0` |
@@ -46,11 +44,24 @@ browser qualification follows. Root cause of the browser discrepancy remains
 UNPROVEN. Focused host proof and historical aggregate failures remain distinct;
 no full aggregate PASS is claimed.
 
+## Guarded Apply on Mk6
+
+Configurator protocol 4 supports saving a default for one connection backend
+and saving the complete managed profile order. Each operation has its own
+capability bit. A host can run both in one Apply session using separate commits
+and a fresh snapshot after the first save. After reconnect, the host can query
+the original receipt and read the saved Config and order. [Protocol](runtime_config/guarded_apply/PROTOCOL.md)
+
+Candidate `d3639363e8a3c0dcef2aea58b4a20f887904c29a` passed the guarded save,
+reboot readback and receipt-query scope. The owner also reported a successful
+Pikachu smoke test through a GameCube adapter and approved integration. The
+wider hardware checklist remains partial. [Exact hardware evidence](evidence/guarded_apply/README.md)
+
 ## Release and product status
 
-The opt-in routed-stick ABI2 candidate is on `feature/routed-stick-socd-abi2`.
-Its physical WUP-028 result is **NOT_TESTED**. The later owner test uses the
-retained candidate UF2 and the two managed profile fixtures. [Candidate evidence](evidence/routed_stick_abi2/QUALIFICATION.md)
+Ultimate ABI3 entered `configurator` at `16015011f9c84a82c8c5346a08380c4117331508`
+under the owner-approved ABI3 integration exception. The original ABI3
+WUP-028 hardware result remains INCONCLUSIVE. [ABI3 exception](DEVELOPMENT.md#owner-approved-ultimate-abi3-integration-exception)
 
 Beta freeze: **PREPARED_NOT_ACTIVATED**. Public release: **NOT_RELEASED**.
 This repository is being prepared for public beta/release; no public beta or

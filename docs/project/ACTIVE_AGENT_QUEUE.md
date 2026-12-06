@@ -1,9 +1,9 @@
 # Active Agent Queue
 
-## GLYPH-APPLY-001 REVIEW
+## GLYPH-APPLY-001 INTEGRATED
 
-[Guarded managed Apply work order](../runtime_config/guarded_apply/WORK_ORDER.md)
-records the direct owner authorization for the dedicated feature candidate.
+The [guarded managed Apply work order](../runtime_config/guarded_apply/WORK_ORDER.md)
+records the owner-approved hardware scope and exact source integration.
 
 
 ## GP-NATIVE-002 DONE after exact tested-source integration — 2026-10-23

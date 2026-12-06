@@ -58,6 +58,14 @@ release, [complete-path acceptance](../ARCHITECTURE.md#senscope-boundary)
 requires physical DInput with an appropriate supported Senscope-authored profile
 against an owner-frozen target. That future work cannot broaden this packet.
 
+## Guarded Apply on Mk6
+
+The [guarded Apply acceptance record](../evidence/guarded_apply/README.md) covers
+the exact `d3639363e8a3c0dcef2aea58b4a20f887904c29a` artifact, saved Switch USB
+default, complete managed order, reboot readback and both receipt queries. The
+GameCube adapter smoke applies to the owner's Pikachu observation. The broader
+checklist remains partial.
+
 ## Profile and gameplay-specific acceptance
 
 Controller-firmware route acceptance and character-profile gameplay acceptance

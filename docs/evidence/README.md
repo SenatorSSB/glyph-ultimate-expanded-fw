@@ -36,8 +36,10 @@ readback/gameplay limits. Archival v0 is not the current authoring template.
 publication, refusal and ownership. [Selection](../ARCHITECTURE.md#selection--activation-architecture)
 separates source machinery from unfinished ordinary managed-selection product
 acceptance. [Decisions](../history/DECISIONS.md) retain the dedicated row/record
-ownership and compatibility boundaries. Linking these facts does not complete
-Senscope Builder/install acceptance.
+ownership and compatibility boundaries. The [guarded Apply Mk6 result](guarded_apply/README.md)
+records the exact tested UF2, persisted saves, post-reboot receipts and the owner
+smoke test through a GameCube adapter. Senscope Builder/install acceptance
+remains separate.
 
 ## Backend, USB and console qualification
 

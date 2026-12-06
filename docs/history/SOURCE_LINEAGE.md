@@ -42,6 +42,15 @@ The UF2 hash/size come from the accepted retained-artifact records, not Git tree
 identity or a rebuild. No private retained artifact was read by this extraction.
 See [hardware acceptance](HARDWARE_ACCEPTANCE.md) for installation-attestation limits.
 
+## Guarded Apply lineage
+
+The [guarded Apply evidence](../evidence/guarded_apply/README.md) identifies
+tested commit `d3639363e8a3c0dcef2aea58b4a20f887904c29a` and its retained
+Mk6 UF2. The source-free evidence commit is
+`88cb4a65cf454bc1e82bfa80efbbf8d40141ba78`. Those commits are the two parents of
+integration `93ee3a550898f76f02ee64669448ad7b07fc5312`. The integration and its
+documentation successor match the tested commit on all non-documentation paths.
+
 ## Build-input equivalence
 
 The original source-equivalence record establishes complete mode/type/blob/path

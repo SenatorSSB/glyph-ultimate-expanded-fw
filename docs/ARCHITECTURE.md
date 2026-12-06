@@ -223,14 +223,18 @@ Package handling separates observation from admitted mutation:
 | STATUS / QUERY | Observe/classify storage and durable transaction outcome; do not publish mutations |
 | UPDATE | Replaces dedicated row/body and adjusts dedicated RGB, preserving stable ID |
 | RENAME | Synchronizes record and row names |
-| REORDER | Changes display rank |
+| REORDER_PACKAGE | Changes the display rank of one managed package |
 | DELETE | Removes owned objects and compacts affected indices, with destination/reference/share protections |
+| SET_PACKAGE_DEFAULT | Saves one configured backend's eligible profile destination by stable ID |
+| SAVE_PACKAGE_ORDER | Assigns dense ranks to a complete revision-guarded managed ID list |
 
-All lifecycle operations refuse the currently executing record ID. DELETE also
-protects backend destinations, reference receipts and shared references. Matching
-durable receipts allow retries to report prior outcomes without publishing again;
-this is separate from granting a new request permission. A failed operation cannot
-casually clear a sticky fence or be assumed to have rolled back successfully.
+The single-package UPDATE, RENAME, REORDER and DELETE operations refuse the
+currently executing record ID. DELETE also protects backend destinations,
+reference receipts and shared references. The two guarded Apply operations
+preserve the running profile and stored records. Config installation selects the
+matching new Config and directory pair. Interrupted persistence can expose a
+verified snapshot while retaining the write fence. A durable receipt query
+reports outcome without repeating the write. [Guarded Apply protocol](runtime_config/guarded_apply/PROTOCOL.md)
 
 [PackageStorageFormat](../include/core/PackageStorageFormat.hpp) and its
 [implementation](../src/core/PackageStorageFormat.cpp) define stored control/intent/

@@ -16,8 +16,9 @@ release remains **NOT_RELEASED**.
 | Senscope complete-path acceptance | Verify the complete authoring/package/install/readback/execution path against eventual frozen firmware; firmware acceptance alone does not complete it. |
 | Physical DInput coverage | Select an appropriate supported profile and separately qualify the route; the selected first-beta packet recorded N/A. |
 
-Complete-package firmware primitives exist, while ordinary managed selection and
-Senscope Builder/install productization remain outstanding. Preserve the logical
+Complete-package firmware includes guarded saved defaults and managed ordering.
+Ordinary managed selection and Senscope Builder/install productization remain
+outstanding. Preserve the logical
 profile's dedicated Config row and ProfileStore record, selected plate and exact
 readback through that work. See [capabilities](CAPABILITIES.md) and
 [usage](USAGE.md) for the current workflow limits.
