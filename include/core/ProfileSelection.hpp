@@ -19,6 +19,11 @@ static_assert(kMaxTargets < 256, "menu keys represent list indices, never IDs");
 #if defined(GLYPH_PACKAGE_V1) && GLYPH_PACKAGE_V1
 // Only a row already bound to this record can be a normal profile destination.
 bool BoundPair(const Config &, const ProfileStore::Entry &, size_t row, CommunicationBackendId);
+// Resolve one existing, eligible boot row. Binding 0 is managed native, 1
+// is an unmanaged legacy wrapper, and 2 is an unmanaged native wrapper.
+bool SavedDefaultRow(const Config &, uint32_t id, uint32_t binding,
+                     CommunicationBackendId, size_t &row);
+CommunicationBackendConfig *UniqueSavedBackend(Config &, CommunicationBackendId);
 #endif
 const ProfileStore::Entry *FindEntry(const ProfileStore &store, uint32_t id);
 size_t BuildTargets(const Config &config, const ProfileStore &store,

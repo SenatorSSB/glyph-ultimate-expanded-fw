@@ -31,6 +31,10 @@ __attribute__((noinline)) void ReadIntentFacts(const uint8_t *p,IntentFacts &i){
 #define U(name,offset) i.name=Get32(p+offset)
  U(operation,8);U(phase,12);U(terminal,16);U(flags,20);U(incarnation,64);U(id,68);U(revision,72);U(baseline_generation,76);U(generation,80);U(sequence,84);U(baseline_crc,88);U(final_crc,92);U(row,96);U(rgb,100);U(record_bytes,360);U(config_bytes,364);U(baseline_sequence,368);U(baseline_rows,372);U(final_rows,376);U(baseline_rgbs,380);U(final_rgbs,384);U(baseline_high_id,396);U(old_revision,400);U(old_row,404);U(old_rgb,408);
 #undef U
+ if(ManagementOperation(i.operation)){
+  i.connection_backend=i.old_revision;i.default_binding=i.old_row;
+  i.old_revision=i.old_row=0;
+ }
  i.token=Get64(p+24);i.baseline_token=Get64(p+388);
 #define H(name,offset) std::memcpy(i.name,p+offset,32)
  H(digest,32);H(baseline_config,104);H(final_config,136);H(record,168);H(row_sha,200);H(rgb_sha,232);H(baseline_root,264);H(aggregate,296);H(receipt,328);
@@ -79,6 +83,11 @@ class Classifier {
   for(size_t i=0;i<w.namespace_files;++i){bool eof=false;if(!reader.ObjectAt(i,w.object,eof)||eof)return false;
    auto *p=owners.root0;const auto n=w.object.bytes;const size_t head=n<320?n:320;
    if(head&&!reader.Read(w.object.path,0,p,head))return false;
+   if(Is(w.object.path,kManagementControlTemp)||Is(w.object.path,kManagementConfigTemp)||
+      Is(w.object.path,kManagementRootTemp[0])||Is(w.object.path,kManagementRootTemp[1])){
+    w.management_temporary=true;
+    continue; // scratch bytes never participate in a published snapshot
+   }
    if(ConfigPath(w.object.path)){
     w.scan_config={};if(!reader.Config(w.object.path,65536,w.scan_config)){
      if(Is(w.object.path,"/config.bin")&&HistoricalRetained())continue;
@@ -156,6 +165,8 @@ class Classifier {
   if(ga!=gb&&((ga&1u)!=0||(gb&1u)!=1))return false;
   if(a.format==3&&b.format==3){
    if(Sequence(newer)<Sequence(older))return false;
+   if(ga!=gb && ManagementOperation(newer.intent.operation) && Generation(newer)==newer.intent.generation)
+    return ManagementRootChange(older.prefix,newer.prefix,newer.intent.operation);
    if(ga!=gb && LifecycleOperation(newer.intent.operation) && Generation(newer)==newer.intent.generation)
     return LifecycleRootChange(older.prefix,newer.prefix,newer.intent.operation,newer.intent.id,
                                newer.intent.old_revision,newer.intent.old_row,newer.intent.old_rgb,newer.intent.rgb);
@@ -174,6 +185,10 @@ class Classifier {
   for(size_t i=0;i<w.namespace_files;++i){bool eof=false;if(!reader.ObjectAt(i,w.object,eof)||eof||TempPath(w.object.path))return false;}return true;
  }
  bool RootAppend(const RootFacts &base,const RootFacts &next,const IntentFacts &intent){
+  if (ManagementOperation(intent.operation))
+   return Generation(next)==intent.generation && Sequence(next)==intent.sequence &&
+    Incarnation(next)==Incarnation(base) && Eq(base.prefix+20,next.prefix+20,4) &&
+    Eq(base.prefix+80,next.prefix+80,184) && ManagementRootChange(base.prefix,next.prefix,intent.operation);
   if (LifecycleOperation(intent.operation))
    return Generation(next)==intent.generation && Incarnation(next)==Incarnation(base) &&
     Eq(base.prefix+20,next.prefix+20,4) && Eq(base.prefix+80,next.prefix+80,184) &&
@@ -320,7 +335,7 @@ Put32(scratch.word,Incarnation((*scratch.root)));Put32(scratch.word+4,scratch.ma
    if(Get32(r+8)!=Incarnation((*scratch.root))||Get32(r+12)!=scratch.id||Get32(r+16)!=Get32(scratch.e+4)||!RecordSlotsMatch(r,scratch.e[54],scratch.e[55],Get32(scratch.root->prefix+304))||Get32(r+120)>Generation((*scratch.root))||scratch.sequence>Sequence((*scratch.root))||scratch.token>Token((*scratch.root))||scratch.token==(*scratch.config).reference_token||!reader.Native(scratch.config_path,scratch.e[54]-1,r,scratch.n))return false;
    Hash(r,scratch.n,w.record_sha);
    const auto &intent=(*scratch.root).intent;
-   if(intent.operation&&scratch.id==intent.id){
+   if(intent.operation&&!ManagementOperation(intent.operation)&&scratch.id==intent.id){
     Hash(r,128,w.digest);
     if(scratch.n!=intent.record_bytes||!Eq(w.record_sha,intent.record)||!Eq(w.digest,intent.receipt)||scratch.token!=intent.token||!Eq(r+40,intent.digest)||!Eq(r+80,intent.baseline_config)||Get32(r+120)!=intent.generation||scratch.sequence!=intent.sequence||!Eq(w.row_sha,intent.row_sha)||(intent.flags?!Eq(w.rgb_sha,intent.rgb_sha):!Zero(intent.rgb_sha,32)))return false;
    }
@@ -398,7 +413,7 @@ Put32(scratch.word,Incarnation((*scratch.root)));Put32(scratch.word+4,scratch.ma
    const auto &selected=Generation(w.roots[0])>=Generation(w.roots[1])?w.roots[0]:w.roots[1];
    result.incarnation=Incarnation(selected);result.generation=Generation(selected);return result;
   }
-  if(control.format!=3||(intent.operation!=15&&!LifecycleOperation(intent.operation))||Incarnation(control)!=intent.incarnation||HighId(control)<intent.id||Token(control)<intent.token){result.diagnostic="invalid package reservation";return result;}
+  if(control.format!=3||(intent.operation!=15&&!LifecycleOperation(intent.operation)&&!ManagementOperation(intent.operation))||Incarnation(control)!=intent.incarnation||HighId(control)<intent.id||Token(control)<intent.token){result.diagnostic="invalid package reservation";return result;}
 
   for(unsigned i=0;i<2;++i){const auto &r=w.roots[i];
    if(Eq(r.sha,intent.baseline_root))run_state.baseline_root_found=true;
@@ -428,7 +443,67 @@ Put32(scratch.word,Incarnation((*scratch.root)));Put32(scratch.word+4,scratch.ma
    }
   }
   if(run_state.selected)for(unsigned i=0;i<3;++i)if(!Eq(w.roots[i].prefix+20,run_state.selected->prefix+20,4)||!Eq(w.roots[i].prefix+80,run_state.selected->prefix+80,184)){result.diagnostic="migration provenance changed";return result;}
-  run_state.next_phase=2; return result;
+  run_state.next_phase=ManagementOperation(intent.operation)?6:2; return result;
+ }
+ __attribute__((noinline)) void RunManagement(){
+  auto &result=w.classification;
+  const auto &state=w.run;
+  const auto &control=w.roots[2];
+  const auto &intent=control.intent;
+  const RootFacts *baseline=nullptr;
+  for(unsigned i=0;i<2;++i)
+   if(Eq(w.roots[i].sha,intent.baseline_root))baseline=&w.roots[i];
+  if(!SharedReceipts())return;
+
+  // Config installation is the commit point. The pre-install directory is
+  // still in its original slot, even after the new root has been staged.
+  const bool prior_only=!w.current.body_bytes&&state.baseline_prior;
+  if(state.baseline_current||prior_only){
+   const auto &config=prior_only?w.prior:w.current;
+   const char *path=prior_only?kPrior:kCurrent;
+   if(intent.terminal||intent.phase>=4||!baseline||baseline->format!=3||
+      (prior_only&&!state.store_published)||(!state.store_published&&intent.phase>=3)||
+      (state.store_published&&(!Eq(state.selected->intent.immutable,intent.immutable)||
+                               state.selected->intent.phase!=3))||config.crc!=intent.baseline_crc||
+      config.rows!=intent.baseline_rows||config.rgbs!=intent.baseline_rgbs||
+      config.reference_token>intent.baseline_token||Token(*baseline)>intent.baseline_token||
+      !Migration(*baseline,config)||
+      !OwnedSet(*baseline,path,config))return;
+   result.logical=intent.phase==1?Logical::ProvenAborted:Logical::Incomplete;
+   result.diagnostic="management save interrupted before Config installation";
+   result.management_snapshot=true;
+   result.use_prior_config=prior_only;
+   result.generation=Generation(*baseline);
+   result.package_sequence=Sequence(*baseline);
+   result.incarnation=Incarnation(*baseline);
+   return;
+  }
+
+  if(!state.store_published || !state.selected || !w.current.body_bytes ||
+     !Eq(state.selected->intent.immutable,intent.immutable) ||
+     !Migration(*state.selected,w.current) || !OwnedSet(*state.selected,kCurrent,w.current))return;
+  const bool terminal=control.control_phase==3 && Eq(control.sha,state.selected->sha);
+  if(intent.terminal&&!terminal)return;
+  if(!terminal||state.baseline_prior){
+   if(!state.baseline_prior||!w.prior.source_valid||
+      !Eq(w.current.sha,intent.final_config)||w.current.crc!=intent.final_crc||
+      w.current.body_bytes!=intent.config_bytes||
+      (baseline ? !OwnedSet(*baseline,kPrior,w.prior) :
+                  (!terminal||Generation(*state.selected)<=intent.generation||!HistoricalPrior(intent)))||
+      !reader.LifecycleConfig(kPrior,kCurrent,intent))return;
+  }else if(w.prior.body_bytes){
+   bool matched=false;
+   for(unsigned i=0;i<2;++i)if(OwnedSet(w.roots[i],kPrior,w.prior,true))matched=true;
+   if(!matched||w.current.reference_token<w.prior.reference_token)return;
+  }
+  result.logical=Logical::Committed;
+  result.write_fenced=!terminal;
+  result.floor=terminal?Floor::Supported:Floor::Unresolved;
+  result.diagnostic=terminal?"management save committed":"management save committed; checkpoint incomplete";
+  result.management_snapshot=true;
+  result.incarnation=Incarnation(*state.selected);
+  result.generation=Generation(*state.selected);
+  result.package_sequence=Sequence(*state.selected);
  }
  __attribute__((noinline)) Classification &RunBaseline(){
   auto &result=w.classification;
@@ -566,7 +641,19 @@ static __attribute__((noinline)) void FinishClassification(NamespaceReader &read
    if(Token(r)>classified.high_token)classified.high_token=Token(r);
    if(i<2&&(!selected||Generation(r)>Generation(*selected)))selected=&r;
   }
-  if(selected){classified.incarnation=Incarnation(*selected);classified.generation=Generation(*selected);classified.package_sequence=Sequence(*selected);}
+  if(selected&&!classified.management_snapshot){
+   classified.incarnation=Incarnation(*selected);
+   classified.generation=Generation(*selected);
+   classified.package_sequence=Sequence(*selected);
+  }
+  if(owners.work.management_temporary){
+   if(classified.floor==Floor::Supported && classified.logical==Logical::Committed){
+    classified.management_snapshot=true;
+    classified.diagnostic="management staging interrupted; published snapshot retained";
+   }
+   classified.write_fenced=true;
+   classified.floor=Floor::Unresolved;
+  }
   if(owners.work.current.reference_token>classified.high_token)classified.high_token=owners.work.current.reference_token;
   if(owners.work.prior.reference_token>classified.high_token)classified.high_token=owners.work.prior.reference_token;
  }
@@ -582,6 +669,7 @@ void ClassifyNamespaceInto(NamespaceReader &reader,const ClassifierOwners &owner
  if(owners.work.run.next_phase==3)classifier.RunFinal();
  if(owners.work.run.next_phase==4)classifier.RunProjection();
  if(owners.work.run.next_phase==5)classifier.RunInstalled();
+ if(owners.work.run.next_phase==6)classifier.RunManagement();
  FinishClassification(reader,owners);
  reader.EndClassification();
 }

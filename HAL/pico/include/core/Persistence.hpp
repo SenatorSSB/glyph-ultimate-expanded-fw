@@ -65,7 +65,7 @@ class Persistence {
     LoadResult ObserveHistoricalRetainedConfig(PackageConfigFacts &, bool &source_valid);
     bool PreparePackageConfig(Config &, const PackageConfigFacts &baseline,
                                    const PackageConfigFacts &expected,
-                                   const void *package_owner, uint64_t token);
+                                   const void *package_owner, uint64_t token, const char *temporary = nullptr);
     SaveResult PublishPreparedPackageConfig();
 
     bool IsConfigMutationFenced() const { return _mutation_fenced; }

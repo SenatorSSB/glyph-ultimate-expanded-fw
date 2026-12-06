@@ -226,6 +226,7 @@ class ProfileStore {
 #if defined(GLYPH_PACKAGE_V1) && GLYPH_PACKAGE_V1
     friend class GlyphPackageSourceReader;
     bool BeginPackageObservation(bool recovery);
+    bool PrepareManagementTransaction(glyph_package::EnvelopePhase &, PackageResponse &);
     bool PrepareLifecycleTransaction(glyph_package::EnvelopePhase &, PackageResponse &);
     bool PreparePackageTransaction(glyph_package::EnvelopePhase &, PackageResponse &);
     bool ObservePackageTransaction(glyph_package::EnvelopePhase &, PackageResponse &);
@@ -239,6 +240,8 @@ class ProfileStore {
     void FinishPackageDispatch(bool);
     bool ReleasePackageDispatch();
     bool _package_visible = false;
+    bool _management_snapshot_readable = false;
+    bool ManagedInventoryVisible() const;
 #endif
     bool ValidateManagedCompactReceipt(const Config &) const;
     bool PublishManagedDirectory(const Directory &);

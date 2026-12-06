@@ -121,10 +121,13 @@ unsigned SelectedObservedRoot(const ClassificationWorkspace &w) {
 // This pure noinline frame ends before any persistent operation.
 __attribute__((noinline)) bool PackageCreateDigest(const glyph_package::EnvelopePhase &phase,uint8_t out[32]) {
     const bool lifecycle=glyph_package::LifecycleOperation(phase.request.operation);
-    if(!lifecycle && (phase.request.operation!=PackageOperation_CREATE_PACKAGE||!phase.package.seen))return false;
+    const bool management=glyph_package::ManagementOperation(phase.request.operation);
+    if(!lifecycle && !management && (phase.request.operation!=PackageOperation_CREATE_PACKAGE||!phase.package.seen))return false;
     PackageEnvelope semantic=phase.request;semantic.request_token=0;
     Sha256 hash;static constexpr char domain[]="Glyph.Package.Create.v1";static constexpr char lifecycle_domain[]="Glyph.Package.Lifecycle.v2";
-    if(lifecycle)hash.Update(lifecycle_domain,sizeof(lifecycle_domain));
+    static constexpr char management_domain[]="Glyph.Package.Management.v1";
+    if(management)hash.Update(management_domain,sizeof(management_domain));
+    else if(lifecycle)hash.Update(lifecycle_domain,sizeof(lifecycle_domain));
     else hash.Update(domain,sizeof(domain));
     pb_ostream_t stream{};stream.state=&hash;stream.max_size=SIZE_MAX;
     stream.callback=[](pb_ostream_t *s,const pb_byte_t *bytes,size_t size)->bool {
@@ -155,7 +158,7 @@ void ClearPackageReceipt(PackageResponse &r) {
     r.has_row_index=false; r.row_index=0; r.rgb_index=0;
     r.has_semantic_digest=false; r.has_config_sha=false; r.has_record_sha=false;
     std::memset(r.semantic_digest,0,32); std::memset(r.config_sha,0,32);
-    std::memset(r.record_sha,0,32); r.record_publication_generation=0;
+    std::memset(r.record_sha,0,32); r.record_publication_generation=0; r.result_store_generation=0;
 }
 void UnavailablePackageResponse(PackageResponse &r) {
     PackageStorageFence::Fence();
@@ -176,7 +179,7 @@ void ObservedPackageResponse(PackageResponse &r, const Classification &c,
         PackageStorageFloor_FLOOR_UNRESOLVED;
     if(c.logical!=Logical::Unresolved) {
         r.store_incarnation=c.incarnation; r.store_generation=c.generation;
-        r.config_generation=w.current.body_bytes ? w.current.crc : 0;
+        r.config_generation=c.use_prior_config ? w.prior.crc : w.current.crc;
         r.transaction_token_high_water=c.high_token;
     }
     r.status=c.floor==Floor::Unsupported ? ProfileStoreStatus_PROFILE_STORE_UNSUPPORTED :
@@ -186,12 +189,19 @@ void ObservedPackageResponse(PackageResponse &r, const Classification &c,
 void IntentReceipt(PackageResponse &r,const IntentFacts &i,const ClassificationWorkspace &w,
                    Logical logical) {
     r.profile_id=i.id; r.profile_revision=i.revision; r.transaction_operation=i.operation;
-    r.has_row_index=true; r.row_index=i.row; r.rgb_index=i.rgb;
-    r.has_semantic_digest=r.has_config_sha=r.has_record_sha=true;
+    r.has_row_index=i.operation!=22; r.row_index=i.row; r.rgb_index=i.rgb;
+    r.has_semantic_digest=r.has_config_sha=true;
     std::memcpy(r.semantic_digest,i.digest,32);
-    std::memcpy(r.config_sha,logical==Logical::Committed?w.current.sha:i.final_config,32);
-    std::memcpy(r.record_sha,i.record,32);
-    r.record_publication_generation=i.generation;
+    if(package_storage::ManagementOperation(i.operation)) {
+        const bool committed=logical==Logical::Committed;
+        std::memcpy(r.config_sha,committed?i.final_config:i.baseline_config,32);
+        r.result_store_generation=committed?i.generation:i.baseline_generation;
+    } else {
+        r.has_record_sha=true;
+        std::memcpy(r.config_sha,logical==Logical::Committed?w.current.sha:i.final_config,32);
+        std::memcpy(r.record_sha,i.record,32);
+        r.record_publication_generation=i.generation;
+    }
     r.logical=logical==Logical::Committed ? PackageLogicalDisposition_COMMITTED :
         logical==Logical::ProvenAborted ? PackageLogicalDisposition_PROVEN_ABORTED :
         PackageLogicalDisposition_INCOMPLETE;
@@ -301,7 +311,7 @@ __attribute__((noinline)) bool QueryObservedPackage(NamespaceReader &reader,cons
 } // namespace
 namespace {
 enum class PackageWritePhase : uint8_t { Idle, Control, Record, Root, Config, Garbage };
-struct PackageCallState { ProfileStore *owner=nullptr; uint64_t token=0; PackageWritePhase phase=PackageWritePhase::Idle; ProfileStoreStorage *storage=nullptr; } package_call;
+struct PackageCallState { ProfileStore *owner=nullptr; uint64_t token=0; PackageWritePhase phase=PackageWritePhase::Idle; ProfileStoreStorage *storage=nullptr; bool management=false; } package_call;
 bool SamePath(const char *a,const char *b) {
     if(!a||!b)return false;
     if(*a=='/')++a;
@@ -316,10 +326,10 @@ bool PackageWriteAuthorized(void *context,PackageStorageFence::WriteKind kind,ui
         return operation==CheckedStorage::Operation::Remove && !destination && SamePath(path,prepared_record.path);
     const char *temporary=nullptr,*final=nullptr;
     switch(call.phase) {
-    case PackageWritePhase::Control: temporary=kControlTemp; final=kControl; break;
+    case PackageWritePhase::Control: temporary=call.management?package_storage::kManagementControlTemp:kControlTemp; final=kControl; break;
     case PackageWritePhase::Record: temporary=prepared_record.temp; final=prepared_record.path; break;
     case PackageWritePhase::Root: temporary=directory_publication_temp; final=directory_publication_path; break;
-    case PackageWritePhase::Config: temporary=kPackageStaged; final=kPackageCurrent; break;
+    case PackageWritePhase::Config: temporary=call.management?package_storage::kManagementConfigTemp:kPackageStaged; final=kPackageCurrent; break;
     default: return false;
     }
     if(operation==CheckedStorage::Operation::Rename) {
@@ -332,7 +342,10 @@ bool PackageWriteAuthorized(void *context,PackageStorageFence::WriteKind kind,ui
             operation==CheckedStorage::Operation::Sync||operation==CheckedStorage::Operation::Close)&&
             SamePath(path,temporary)&&!destination;
 }
-const char *SegmentTemp() { return publication_owner.package.prefix_bytes==3920?kControlTemp:directory_publication_temp; }
+const char *SegmentTemp() {
+    if(publication_owner.package.prefix_bytes!=3920)return directory_publication_temp;
+    return package_call.management?package_storage::kManagementControlTemp:kControlTemp;
+}
 const char *SegmentFinal() { return publication_owner.package.prefix_bytes==3920?kControl:directory_publication_path; }
 size_t SegmentBytes() { return publication_owner.package.prefix_bytes+516; }
 __attribute__((noinline)) void SegmentOpenWrite() {
@@ -432,7 +445,9 @@ __attribute__((noinline)) bool PreparePackageRoot(ProfileStoreStorage *storage) 
     FinishRoot(directory_publication_wire,initialization_owner.intent,directory_publication_wire+3904);
     const unsigned slot=Get32(directory_publication_wire+8)&1;
     RootPath(directory_publication_path,sizeof(directory_publication_path),slot);
-    RootTemp(directory_publication_temp,sizeof(directory_publication_temp),slot);
+    if(package_call.management)
+        std::strcpy(directory_publication_temp,package_storage::kManagementRootTemp[slot]);
+    else RootTemp(directory_publication_temp,sizeof(directory_publication_temp),slot);
     ::new(&publication_owner.package)PackagePublication{directory_publication_wire,initialization_owner.intent,
         directory_publication_wire+3904,3904,0,0,storage};
     package_call.phase=PackageWritePhase::Root;
@@ -470,7 +485,7 @@ bool ProtectedReference(const ClassificationWorkspace &w,size_t ordinal,uint32_t
     } else if(slot<130) {
         const size_t i=slot-128; if(i>=Get32(root.prefix+84))return false;
         id=Get32(root.prefix+120+i*4); revision=Get32(root.prefix+128+i*4);
-    } else if(root.intent.operation && root.intent.operation!=20) { id=root.intent.id; revision=root.intent.revision; managed=true; }
+    } else if(root.intent.operation && root.intent.operation!=20 && !package_storage::ManagementOperation(root.intent.operation)) { id=root.intent.id; revision=root.intent.revision; managed=true; }
     return id&&revision;
 }
 __attribute__((noinline)) bool PackageProtectedBytes(NamespaceReader &reader,ClassificationWorkspace &w,
@@ -627,9 +642,12 @@ bool ProfileStore::BeginPackageObservation(bool recovery) {
     auto &work=PackageWorkspace();
     bool legacy_bootstrap=false, result=false;
     _package_visible=false;
+    _management_snapshot_readable=false;
     if(classification.logical!=Logical::Unresolved&&classification.floor!=Floor::Unsupported) {
         if(work.roots[0].present&&work.roots[1].present) {
-            const unsigned selected=SelectedObservedRoot(work);
+            unsigned selected=SelectedObservedRoot(work);
+            if(classification.management_snapshot &&
+               Get32(work.roots[selected].prefix+8)!=classification.generation)selected=1-selected;
             const auto &root=work.roots[selected];
             result=(!_expected_incarnation||classification.incarnation==_expected_incarnation)&&
                 DecodeDirectory(root.prefix,3908,_directory,root.format==3);
@@ -643,6 +661,7 @@ bool ProfileStore::BeginPackageObservation(bool recovery) {
                 _read_only_recovery=recovery||classification.write_fenced;
                 _uncertain=classification.write_fenced;
                 _package_visible=!classification.write_fenced;
+                _management_snapshot_readable=classification.management_snapshot && _read_only_recovery;
                 const auto &other=work.roots[1-selected];
                 DecodeDirectory(other.prefix,3908,_other,other.format==3);
             }
@@ -679,6 +698,8 @@ __attribute__((noinline)) bool ProfileStore::PreparePackageDispatch() {
     // Release the CREATE preparation frame entirely on lifecycle requests.
     if(glyph_package::LifecycleOperation(in.phase->request.operation))
         return PrepareLifecycleTransaction(*in.phase,*in.response);
+    if(glyph_package::ManagementOperation(in.phase->request.operation))
+        return PrepareManagementTransaction(*in.phase,*in.response);
     return PreparePackageTransaction(*in.phase,*in.response);
 }
 __attribute__((noinline)) void ProfileStore::FinishPackageDispatch(bool success) {
@@ -905,7 +926,8 @@ __attribute__((noinline)) bool ProfileStore::PreparePackageConfigStage() {
         baseline.bytes=uint32_t(prepared_record.n);
         std::memcpy(final.sha,initialization_owner.intent+136,32);
         final.crc=Get32(initialization_owner.intent+92); final.bytes=Get32(initialization_owner.intent+364);
-        if(success)success=persistence.PreparePackageConfig(candidate,baseline,final,package_call.owner,package_call.token);
+        if(success)success=persistence.PreparePackageConfig(candidate,baseline,final,package_call.owner,
+            package_call.token,package_call.management?package_storage::kManagementConfigTemp:nullptr);
     return success;
 }
 
@@ -929,7 +951,7 @@ bool ProfileStore::PublishPackageTransaction() {
 
     if(!package_call.owner->BeginPackageWriteScope())return false;
     bool success=PreparePackageControl(1,package_call.storage)&&ExecuteSegmentedPublication();
-    if(success && Get32(initialization_owner.intent+8)!=20) {
+    if(success && !package_call.management && Get32(initialization_owner.intent+8)!=20) {
         package_call.phase=PackageWritePhase::Record;
         publication_owner.legacy={package_call.storage,prepared_record.temp,prepared_record.path,
             prepared_record.record,prepared_record.n,Kind::Record,&_last_io_stage};
@@ -944,7 +966,7 @@ bool ProfileStore::PublishPackageTransaction() {
     if(success)success=package_call.owner->PublishPackageConfigStage();
     if(success) { Put32(initialization_owner.intent+12,4);
         success=PreparePackageControl(2,package_call.storage)&&ExecuteSegmentedPublication(); }
-    if(success && Get32(initialization_owner.intent+8)>=17)success=RetirePreviousPackageRecord();
+    if(success && package_storage::LifecycleOperation(Get32(initialization_owner.intent+8)))success=RetirePreviousPackageRecord();
     if(success) { Put32(initialization_owner.intent+12,5); Put32(initialization_owner.intent+16,3);
         success=PreparePackageRoot(package_call.storage)&&ExecuteSegmentedPublication(); }
     if(success)success=PreparePackageControl(3,package_call.storage)&&ExecuteSegmentedPublication();

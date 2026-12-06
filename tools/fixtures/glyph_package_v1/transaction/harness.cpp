@@ -3,6 +3,7 @@
 // exactly 512 KiB raw NOR images; neither formats nor recreates namespace files.
 #include "ProfileStore.cpp"
 #include "core/ProfileSelection.hpp"
+#include "core/RecoveryInitialization.hpp"
 #include "glyph_config_validation.hpp"
 #include "comms/ConfiguratorBackend.hpp"
 #include <lfs.h>
@@ -57,7 +58,9 @@ CheckedStorage::Fault hook(CheckedStorage::Kind kind,CheckedStorage::Operation o
 }
 void response(const PackageResponse &r,const std::string &name){size_t bytes=0;need(pb_get_encoded_size(&bytes,PackageResponse_fields,&r),"response size");Bytes out(bytes);auto stream=pb_ostream_from_buffer(out.data(),out.size());need(pb_encode(&stream,PackageResponse_fields,&r),"response encode");output(path(name+".pb"),out);}
 bool dispatch(const Bytes &bytes,PackageResponse &response){glyph_package::EnvelopePhase phase{};if(!glyph_package::DecodeCanonicalRequest(bytes.data(),bytes.size(),phase))return false;const bool result=profile_store.DispatchPackage(phase,response);
- need(!phase.package.bytes&&!phase.native.bytes&&!phase.metadata.bytes&&!phase.request.package_body.funcs.decode,"dispatch releases borrowed request callbacks");no_handles();return result;}
+ need(!phase.package.bytes&&!phase.native.bytes&&!phase.metadata.bytes&&!phase.order.bytes&&
+      !phase.request.package_body.funcs.decode&&!phase.request.ordered_profiles.funcs.decode,
+      "dispatch releases borrowed request callbacks");no_handles();return result;}
 Bytes encoded_envelope(const PackageEnvelope &request){size_t n=0;need(pb_get_encoded_size(&n,PackageEnvelope_fields,&request),"request encode size");Bytes out(n);auto stream=pb_ostream_from_buffer(out.data(),out.size());need(pb_encode(&stream,PackageEnvelope_fields,&request),"request encode");return out;}
 void hidden_id(uint32_t id){if(!id)return;for(size_t i=0;i<profile_store.Count();++i)need(profile_store.EntryAt(i)->id!=id,"pending absent from LIST");UltimateProfile scratch=UltimateProfile_init_default;need(profile_store.Read(id,scratch)!=ProfileStore::Status::Ok,"pending absent from READ");ProfileStore::Status state;need(!profile_store.Activate(id,&state),"pending cannot activate");++hidden_checks;}
 // Geometry contradiction injection at the existing ProfileStoreStorage seam.
@@ -491,17 +494,33 @@ if(!std::strcmp(argv[1],"native-snapshot") || !std::strcmp(argv[1],"native-requi
 }
 // Real package transport over the existing mounted NOR fixture.
 // Uses real ConfiguratorBackend, PacketIO, Persistence, ProfileStore and mounted NOR.
-if(!std::strcmp(argv[1],"transport")||!std::strcmp(argv[1],"recovery-transport")||!std::strcmp(argv[1],"runtime-transport")||!std::strcmp(argv[1],"local-fence-transport")||!std::strcmp(argv[1],"status-read-failure-transport")){
- const bool recovery=!std::strcmp(argv[1],"recovery-transport");
+if(!std::strcmp(argv[1],"transport")||!std::strcmp(argv[1],"management-transport")||!std::strcmp(argv[1],"recovery-transport")||!std::strcmp(argv[1],"runtime-transport")||!std::strcmp(argv[1],"local-fence-transport")||!std::strcmp(argv[1],"status-read-failure-transport")){
+ bool recovery=!std::strcmp(argv[1],"recovery-transport");
+ const bool management=!std::strcmp(argv[1],"management-transport");
  const auto initial_nor=nor;
- need(argc==5,"transport NOR REQUESTS OUTDIR");
+ need(argc==5||(management&&argc==6),"transport NOR REQUESTS OUTDIR [ACTIVE_ID]");
  Config saved=Config_init_default;
  need(persistence.LoadConfigChecked(saved)==Persistence::LoadResult::Loaded,"transport saved Config load");
  if(recovery) {
   profile_store.BeginRecovery(saved.ultimate_profile_store_incarnation,saved.ultimate_profile_root_format);
   need(persistence.ReconcileConfig(ConfigWriteCandidate())==Persistence::SaveResult::Uncertain,"fenced/prior reconciliation cannot establish authority");
- } else need(profile_store.Begin(saved.ultimate_profile_store_incarnation,saved.ultimate_profile_root_format),"normal package-aware startup");
+ } else {
+  const bool ready=profile_store.Begin(saved.ultimate_profile_store_incarnation,saved.ultimate_profile_root_format);
+  if(management && (!ready||profile_store.IsReadOnlyRecovery())) {
+   const auto state=initialize_recovery(persistence,profile_store,saved,ConfigWriteCandidate(),validate_glyph_config);
+   need(state.storage_available&&!state.config_invalid,"management reboot exposes exact Config");
+   recovery=true;
+  } else need(ready,"normal package-aware startup");
+ }
  need(nor==initial_nor,"all startup Config observation is read-only");
+ if(management && argc==6) {
+  const auto id=uint32_t(std::stoul(argv[5]));
+  const GameModeConfig *row=nullptr;
+  for(size_t i=0;i<saved.game_mode_configs_count;++i)
+   if(saved.game_mode_configs[i].ultimate_profile_id==id)row=&saved.game_mode_configs[i];
+  ProfileStore::Status status;
+  need(row&&profile_store.Activate(id,&status,row)&&status==ProfileStore::Status::Ok,"active management precondition");
+ }
  if(!std::strcmp(argv[1],"runtime-transport"))PackageStorageFence::Fence();
  if(!std::strcmp(argv[1],"local-fence-transport")) {
   static bool hit=false;
@@ -524,10 +543,16 @@ if(!std::strcmp(argv[1],"transport")||!std::strcmp(argv[1],"recovery-transport")
  }
  const auto active_id=profile_store.ActiveId();
  const auto *active_profile=profile_store.ActiveProfile();
+ const auto *active_native=profile_store.ActiveNativeView();
+ uint8_t active_digest[32]{};
+ if(active_native)std::memcpy(active_digest,active_native->body_digest,32);
  VectorStream duplex;
  for(const auto &request:requests(argv[3])){
   packetio::COBSPrint packet(duplex);
-  need(packet.write(uint8_t(CMD_PROFILE_STORE))==1&&packet.write(request.data(),request.size())==request.size()&&packet.end(),"real PacketIO request framing");
+  need(!management||!request.empty(),"management command byte");
+  const auto command=management?request.front():uint8_t(CMD_PROFILE_STORE);
+  const size_t offset=management?1:0;
+  need(packet.write(command)==1&&packet.write(request.data()+offset,request.size()-offset)==request.size()-offset&&packet.end(),"real PacketIO request framing");
  }
  duplex.input=std::move(duplex.output);duplex.output.clear();
  output(path("requests.cobs"),duplex.input);
@@ -538,6 +563,9 @@ if(!std::strcmp(argv[1],"transport")||!std::strcmp(argv[1],"recovery-transport")
   need(guard<duplex.input.size()+8,"bounded transport pump");backend.SendReport();
  }
  need(profile_store.ActiveId()==active_id&&profile_store.ActiveProfile()==active_profile,"package transport cannot activate/reload profile");
+ const auto *after_native=profile_store.ActiveNativeView();
+ need(after_native==active_native && (!after_native||!std::memcmp(active_digest,after_native->body_digest,32)),
+      "package transport cannot replace the running native program");
  CheckedStorage::SetFaultHook(nullptr);
  no_handles();output(path("responses.cobs"),duplex.output);
  // Emit both snapshots; Python asserts byte-exact equality after successful
@@ -605,6 +633,26 @@ if(!std::strcmp(argv[1],"transport")||!std::strcmp(argv[1],"recovery-transport")
   if(kind=="migration")proposal.ultimate_profile_migration_receipt[0]^=1;
   else {proposal.profile_reference_token=700;Sha256 hash;hash.Update("invalidG6",9);hash.Final(proposal.profile_reference_digest);proposal.profile_reference_result_id=UINT32_MAX;proposal.profile_reference_result_store_generation=UINT32_MAX;proposal.profile_reference_result_mode_index=0;}
   need(!persistence.SaveConfig(proposal),"public Config save rejects invalid managed receipt tuple");need(nor==baseline&&programs==0&&erases==0,"invalid receipt proposal zero-write");dump_files(path("namespace.bin"));output(path("after.nor"),nor);summary(true,true,0);shutdown();return 0;
+ }
+ if(!std::strcmp(argv[1],"management-raw-create")){
+  need(argc==5,"management-raw-create NOR NATIVE_CREATE OUTDIR");
+  const auto source=input(argv[3]);
+  glyph_package::EnvelopePhase request{};
+  need(glyph_package::DecodeCanonicalRequest(source.data(),source.size(),request),"raw create payload fixture");
+  need(profile_store.Begin(request.request.expected_store_incarnation,3),"management receipt boots before raw create");
+  UltimateProfile profile=UltimateProfile_init_default;
+  profile.schema_version=5;
+  ultimate_native::PayloadLease lease;
+  lease.bytes=request.native.bytes;lease.size=request.native.size;lease.live=true;
+  ultimate_native::Bind(profile,lease);
+  const auto token=profile_store.LastTransactionToken()+1;
+  ProfileStore::TransactionIdentity identity{};
+  identity.token=token;
+  Sha256 digest;digest.Update("raw-compatibility",17);digest.Final(identity.digest);
+  need(profile_store.Create(profile,"Raw compatibility",17,identity).status==ProfileStore::Status::Ok,
+       "raw create preserves management receipt and managed inventory");
+  lease.Release();profile.native_payload={};request.Release();
+  no_handles();dump_files(path("namespace.bin"));output(path("after.nor"),nor);shutdown();return 0;
  }
  if(!std::strcmp(argv[1],"regress")){
   need(argc==5,"regress NOR NATIVE_CREATE OUTDIR");auto source=input(argv[3]);glyph_package::EnvelopePhase request{};need(glyph_package::DecodeCanonicalRequest(source.data(),source.size(),request),"native regression input");need(profile_store.Begin(request.request.expected_store_incarnation,3),"healthy managed regression boot");

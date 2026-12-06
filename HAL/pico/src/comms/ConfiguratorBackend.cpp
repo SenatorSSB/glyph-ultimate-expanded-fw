@@ -715,7 +715,8 @@ __attribute__((noinline)) bool ConfiguratorBackend::HandlePackageRequest(size_t 
     if (!profile_store.DispatchPackage(phase, package_response)) return false;
     if (package_response.protocol_version != phase.request.protocol_version ||
         package_response.request_token != phase.request.request_token) return false;
-    if (glyph_package::LifecycleOperation(phase.request.operation) &&
+    if ((glyph_package::LifecycleOperation(phase.request.operation) ||
+         phase.request.operation == PackageOperation_SET_PACKAGE_DEFAULT) &&
         package_response.logical == PackageLogicalDisposition_COMMITTED)
         _package_reboot_pending = true;
     if (phase.request.operation == PackageOperation_CREATE_PACKAGE &&

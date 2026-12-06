@@ -1,3 +1,4 @@
+#include "core/ProfileSelection.hpp"
 #if defined(GLYPH_PACKAGE_V1) && GLYPH_PACKAGE_V1
 #include "core/GlyphPackageSourceReader.hpp"
 #include "core/CheckedStorage.hpp"
@@ -402,6 +403,18 @@ bool ProjectLifecycleConfig(::Config &c, const package_storage::IntentFacts &i, 
         c.rgb_configs_count != (before ? i.baseline_rgbs : i.final_rgbs) ||
         c.managed_sequence != (before ? i.baseline_sequence : i.sequence) ||
         c.managed_format != 1 || c.ultimate_profile_root_format != 3) return false;
+    if (package_storage::ManagementOperation(i.operation)) {
+        if (i.operation == 21) {
+            const auto connection=static_cast<CommunicationBackendId>(i.connection_backend);
+            size_t row=0;
+            auto *backend=profile_selection::UniqueSavedBackend(c,connection);
+            if(!backend || !profile_selection::SavedDefaultRow(c,i.id,i.default_binding,connection,row) ||
+               row!=i.row || (!before && backend->default_mode_config!=row+1))return false;
+            backend->default_mode_config = 0;
+        }
+        c.managed_sequence = i.baseline_sequence;
+        return true;
+    }
     if (before && erase) {
         if (c.profile_reference_token && (c.profile_reference_result_mode_index >= i.row ||
                                           c.profile_reference_result_id == i.id)) return false;

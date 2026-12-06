@@ -16,7 +16,13 @@ namespace glyph_package {
 // PackageResponse.capability_bits, available with both package envelope versions.
 constexpr uint32_t kRoutedStickSocdAbi2 = 1u << 10;
 constexpr uint32_t kContributionBundlesAbi3 = 1u << 11;
-constexpr uint32_t kPackageCapabilityBits = 1023u | kRoutedStickSocdAbi2 | kContributionBundlesAbi3;
+constexpr uint32_t kSetPackageDefault = 1u << 12;
+constexpr uint32_t kSavePackageOrder = 1u << 13;
+constexpr uint32_t kPackageCapabilityBits = 1023u | kRoutedStickSocdAbi2 |
+    kContributionBundlesAbi3 | kSetPackageDefault | kSavePackageOrder;
+constexpr size_t kOrderEntryBytes = 8;
+constexpr size_t kMaxOrderBytes = 30 * kOrderEntryBytes;
+constexpr size_t kMaxManagementBytes = 320;
 constexpr size_t SafeFrameCap(size_t raw) { return raw+3+(raw+1)/254; }
 static_assert(SafeFrameCap(4938)==4960 && SafeFrameCap(4954)==4976 &&
               SafeFrameCap(57)==60 && SafeFrameCap(250)==253 && SafeFrameCap(262)==266 &&
@@ -29,10 +35,11 @@ struct BorrowedSpan {
 };
 struct EnvelopePhase {
     PackageEnvelope request;
-    BorrowedSpan package, native, metadata;
+    BorrowedSpan package, native, metadata, order;
     void Release() {
         request.package_body = {};
-        package = {}; native = {}; metadata = {};
+        request.ordered_profiles = {};
+        package = {}; native = {}; metadata = {}; order = {};
     }
 };
 static_assert(sizeof(EnvelopePhase) <= sizeof(ProfileStoreRequest), "package request exceeds owner");
@@ -40,6 +47,9 @@ static_assert(sizeof(PackageBody) <= 3908, "package body exceeds initialization 
 static_assert(sizeof(PackageResponse) <= sizeof(ProfileStoreResponse), "package response exceeds owner");
 inline bool LifecycleOperation(PackageOperation operation) {
     return operation >= PackageOperation_UPDATE_PACKAGE && operation <= PackageOperation_DELETE_PACKAGE;
+}
+inline bool ManagementOperation(PackageOperation operation) {
+    return operation == PackageOperation_SET_PACKAGE_DEFAULT || operation == PackageOperation_SAVE_PACKAGE_ORDER;
 }
 namespace wire {
 enum class Message : uint8_t { Envelope, Body, Mode, Socd, Remap, Rgb, Color };
@@ -52,6 +62,8 @@ inline bool RuleFor(Message message, unsigned tag, Rule &r) {
         switch (tag) {
         case 1: case 3: case 4: case 13: case 21: return true;
         case 27: case 28: case 30: return true;
+        case 31: r.maximum = COMMS_BACKEND_PASSTHROUGH_PS5; return true;
+        case 32: r = {Kind::Bytes, kMaxOrderBytes, 1, {}}; return true;
         case 29: r = {Kind::String, 17, 1, {}}; return true;
         case 2: return true; // only full-width uint64 field in requests
         case 24: r = {Kind::Child, 4865, 1, Message::Body}; return true;
@@ -152,7 +164,7 @@ inline bool Scan(const uint8_t *b, size_t size, Message message, unsigned depth 
         if (r.kind == Kind::Scalar) {
             if (type != 0 || !Varint(b, size, i, v) || (!v && !(message == Message::Envelope && tag == 30))) return false;
             if (!(message == Message::Envelope && tag == 2) && v > r.maximum) return false;
-            if (message == Message::Envelope && tag == 3 && v != 1 && (v < 15 || v > 20)) return false;
+            if (message == Message::Envelope && tag == 3 && v != 1 && (v < 15 || v > 22)) return false;
             if (message == Message::Color && tag == 1 && !PhysicalRgb(v)) return false;
             if (message == Message::Body && tag == 1) body_version = v;
             continue;
@@ -276,7 +288,13 @@ inline bool DecodeCanonicalRequest(const uint8_t *bytes, size_t size, EnvelopePh
     phase.Release(); phase.request = PackageEnvelope_init_zero;
     if (!size || size > 4954 || !wire::Scan(bytes, size, wire::Message::Envelope)) return false;
     phase.package.maximum = 4865; phase.native.maximum = 3336; phase.metadata.maximum = 371;
-    if (!wire::FindSpan(bytes, size, 24, phase.package)) return false;
+    phase.order.maximum = kMaxOrderBytes;
+    if (!wire::FindSpan(bytes, size, 24, phase.package) ||
+        !wire::FindSpan(bytes, size, 32, phase.order)) return false;
+    if (phase.order.bytes) {
+        phase.request.ordered_profiles.funcs.decode = wire::DecodeSpan;
+        phase.request.ordered_profiles.arg = &phase.order;
+    }
     if (phase.package.bytes) {
         if (!wire::FindSpan(phase.package.bytes, phase.package.size, 5, phase.native) ||
             !wire::FindSpan(phase.package.bytes, phase.package.size, 7, phase.metadata)) { phase.Release(); return false; }
@@ -290,8 +308,10 @@ inline bool DecodeCanonicalRequest(const uint8_t *bytes, size_t size, EnvelopePh
         (r.operation != PackageOperation_PACKAGE_STATUS && !r.expected_store_incarnation)) { phase.Release(); return false; }
     const bool target = r.target_id && r.expected_revision;
     const bool extras = r.target_id || r.expected_revision || r.replacement_name[0] || r.has_replacement_rank;
-    if ((r.protocol_version == 3 && (extras || size > 4938)) ||
-        (!LifecycleOperation(r.operation) && extras)) { phase.Release(); return false; }
+    const bool management = ManagementOperation(r.operation);
+    if ((r.protocol_version == 3 && (management || extras || size > 4938)) ||
+        (!LifecycleOperation(r.operation) && !management && extras) ||
+        (!management && (r.connection_backend || phase.order.seen))) { phase.Release(); return false; }
     bool valid = false;
     if (r.operation == PackageOperation_PACKAGE_STATUS) valid = size <= 15 && !r.expected_store_generation &&
         !r.expected_config_generation && !r.expected_store_incarnation && !phase.package.bytes &&
@@ -307,7 +327,17 @@ inline bool DecodeCanonicalRequest(const uint8_t *bytes, size_t size, EnvelopePh
             bool(r.replacement_name[0]) == (r.operation == PackageOperation_RENAME_PACKAGE) &&
             r.has_replacement_rank == (r.operation == PackageOperation_REORDER_PACKAGE);
     }
+    else if (management) {
+        const bool set_default = r.operation == PackageOperation_SET_PACKAGE_DEFAULT;
+        valid = r.protocol_version == 4 && size <= kMaxManagementBytes &&
+            r.expected_store_generation && r.has_expected_config_sha256 &&
+            !r.has_expected_digest && !phase.package.seen && !r.replacement_name[0] &&
+            !r.has_replacement_rank &&
+            (set_default ? (target && r.connection_backend && !phase.order.seen) :
+                (!extras && !r.connection_backend && phase.order.size % kOrderEntryBytes == 0));
+    }
     if (!valid) { phase.Release(); return false; }
+    if (phase.order.seen) phase.request.ordered_profiles.funcs.encode = wire::EncodeSpan;
     if (phase.package.seen) {
         // Body1 retains its historical raw envelope limits.
         const bool rich=phase.metadata.bytes!=nullptr;
@@ -338,7 +368,7 @@ inline bool TrustedOuterHeader(const uint8_t *bytes,size_t size,EnvelopePhase &p
             switch(tag) {
             case 1:phase.request.protocol_version=uint32_t(value);break;
             case 2:phase.request.request_token=value;break;
-            case 3:if((value!=1&&(value<15||value>20)) || (phase.request.protocol_version==3 && value>16))return false;
+            case 3:if((value!=1&&(value<15||value>22)) || (phase.request.protocol_version==3 && value>16))return false;
                 phase.request.operation=static_cast<PackageOperation>(value);break;
             case 21:phase.request.expected_store_incarnation=uint32_t(value);break;
             default:break;
@@ -351,7 +381,7 @@ inline bool TrustedOuterHeader(const uint8_t *bytes,size_t size,EnvelopePhase &p
     if(phase.request.protocol_version==3 && size>4938)return false;
     return (phase.request.protocol_version==3||phase.request.protocol_version==4)&&phase.request.request_token&&
         (phase.request.operation==PackageOperation_PACKAGE_STATUS||
-         ((phase.request.operation==PackageOperation_CREATE_PACKAGE||phase.request.operation==PackageOperation_QUERY_PACKAGE||LifecycleOperation(phase.request.operation))&&
+         ((phase.request.operation==PackageOperation_CREATE_PACKAGE||phase.request.operation==PackageOperation_QUERY_PACKAGE||LifecycleOperation(phase.request.operation)||ManagementOperation(phase.request.operation))&&
           phase.request.expected_store_incarnation));
 }
 // Caller supplies the existing initialization owner; not a local/max-size body.

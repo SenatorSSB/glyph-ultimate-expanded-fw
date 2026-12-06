@@ -57,6 +57,31 @@ bool BoundPair(const Config &config, const ProfileStore::Entry &entry, size_t ro
     return entry.managed_format == 1 && mode.managed_format == 1 &&
         entry.owned_row1 == row + 1 && entry.owned_rgb1 == mode.rgb_config;
 }
+bool SavedDefaultRow(const Config &config, uint32_t id, uint32_t binding,
+                     CommunicationBackendId backend, size_t &row) {
+    row=config.game_mode_configs_count;
+    if(!id || backend==COMMS_BACKEND_UNSPECIFIED || backend==COMMS_BACKEND_CONFIGURATOR)return false;
+    for(size_t i=0;i<config.game_mode_configs_count;++i) {
+        const auto &mode=config.game_mode_configs[i];
+        if(mode.ultimate_profile_id!=id || mode.mode_id!=MODE_ULTIMATE ||
+           mode.ultimate_profile_config || mode.custom_mode_config || mode.keyboard_mode_config ||
+           mode.managed_format!=unsigned(binding==0) || mode.ultimate_profile_engine!=unsigned(binding!=1) ||
+           (binding!=1 && mode.socd_pairs_count) || !Eligible(mode,backend))continue;
+        if(row!=config.game_mode_configs_count)return false;
+        row=i;
+    }
+    return row!=config.game_mode_configs_count;
+}
+CommunicationBackendConfig *UniqueSavedBackend(Config &config, CommunicationBackendId backend) {
+    CommunicationBackendConfig *target=nullptr;
+    for(size_t i=0;i<config.communication_backend_configs_count;++i) {
+        auto &candidate=config.communication_backend_configs[i];
+        if(candidate.backend_id!=backend)continue;
+        if(target)return nullptr;
+        target=&candidate;
+    }
+    return target;
+}
 #endif
 size_t BuildTargets(const Config &config, const ProfileStore &store,
     CommunicationBackendId backend, Target *targets, size_t capacity) {
