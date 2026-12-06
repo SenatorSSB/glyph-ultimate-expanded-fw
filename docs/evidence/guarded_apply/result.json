@@ -1,0 +1,73 @@
+{
+  "packet_id": "GLYPH-APPLY-001-MK6-D3639363",
+  "work_order_id": "GLYPH-APPLY-001",
+  "date": "2026-12-06",
+  "candidate_git_sha": "d3639363e8a3c0dcef2aea58b4a20f887904c29a",
+  "candidate_git_tree": "b5834beffe0a8670a91f9bd9d38727b9e7106a5d",
+  "base_configurator_sha": "16015011f9c84a82c8c5346a08380c4117331508",
+  "firmware": {
+    "target": "glyph_mk6",
+    "uf2_sha256": "354598fe11448ac2df9f42d7fdc4d246bd56747bff85deca5a6628281330bbff",
+    "uf2_bytes": 1382400,
+    "preserved_uf2_rehash": "PASS",
+    "observed_device_version": "d3639363",
+    "installation": "Owner reports flashing the exact handed-off UF2."
+  },
+  "scope": {
+    "guarded_apply": "PASS",
+    "full_checklist": "PARTIAL",
+    "owner_integration_approval": "APPROVED_FOR_RECORDED_SCOPE"
+  },
+  "observations": [
+    {
+      "id": "default",
+      "status": "PASS",
+      "basis": "CONFIGURATOR_WIRE_AND_PERSISTED_READBACK",
+      "detail": "Saved the alternate managed profile as the Switch USB default. The other backend defaults, global selectors, managed ranks and record hashes matched the baseline."
+    },
+    {
+      "id": "order",
+      "status": "PASS",
+      "basis": "CONFIGURATOR_WIRE_AND_PERSISTED_READBACK",
+      "detail": "Saved the reversed complete two-profile order with dense ranks. Both stable IDs, revisions and managed record hashes matched the baseline. The new Switch USB default persisted."
+    },
+    {
+      "id": "receipts",
+      "status": "PASS",
+      "basis": "CONFIGURATOR_WIRE_AND_PERSISTED_READBACK",
+      "detail": "Queried both original receipts after serial reconnect and after physical reboot. The earlier receipt retained its result generation and resulting Config identity. A changed digest for the order token conflicted. The host verified the order via query with its original acknowledgement withheld from the Apply verifier."
+    },
+    {
+      "id": "reboot",
+      "status": "PASS",
+      "basis": "CONFIGURATOR_WIRE_AND_PERSISTED_READBACK",
+      "detail": "After the owner reconnected, raw Config and full inventory matched the post-Apply snapshot. The Mac enumerated Switch USB as 0f0d:0092 and the owner observed KazTest5 on the Glyph dashboard."
+    },
+    {
+      "id": "refusals",
+      "status": "PASS",
+      "basis": "CONFIGURATOR_WIRE_AND_PERSISTED_READBACK",
+      "detail": "Stale generation, duplicate order member and incompatible backend were refused. Config identity and inventory matched preflight."
+    },
+    {
+      "id": "restoration",
+      "status": "PASS",
+      "basis": "CONFIGURATOR_WIRE_AND_PERSISTED_READBACK",
+      "detail": "Restored Pikachu as Switch USB default and the original relative display order. The owner approved final dense ranks 0 and 1 in place of baseline ranks 0 and 156. Both managed record hashes matched the baseline."
+    },
+    {
+      "id": "gamecube_adapter_pikachu",
+      "status": "PASS",
+      "basis": "OWNER_REPORTED_SMOKE",
+      "detail": "The owner tested Pikachu on a GameCube adapter connection, reported that all looked good, and approved merging the guarded Apply candidate. Adapter model, downstream console or host, and individual inputs were not supplied."
+    }
+  ],
+  "gaps": [
+    "Exact running stable ID and revision telemetry on normal Switch USB.",
+    "Raw Stick or button reports in normal Switch USB mode.",
+    "A direct pre-flash device snapshot comparison.",
+    "A normal Switch USB boot after restoration.",
+    "Instrumented receiver input coverage and exact adapter identification for the GameCube smoke."
+  ],
+  "publishable_data": "Sanitized observations and artifact identity. Raw Config, receipt tokens, capture payloads and private locators remain private."
+}
