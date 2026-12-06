@@ -79,22 +79,33 @@ bool IntentValid(const uint8_t *p) {
     const uint32_t format = Get16(p + 4), op = Get32(p + 8);
     if (!op) return format == 1 && Zero(p + 8, kIntentBytes - 8);
     const bool create = op == 15, erase = op == 20;
-    if (create ? (format != 1 || !Zero(p + 400, 112)) :
+    const bool management = ManagementOperation(op);
+    if (management) {
+        if (format != 3 || !Zero(p + 408, 104)) return false;
+    } else if (create ? (format != 1 || !Zero(p + 400, 112)) :
                  (!LifecycleOperation(op) || format != 2 || (!Zero(p + 476, 36) || Zero(p + 444, 32)))) return false;
     const auto phase = Get32(p + 12), terminal = Get32(p + 16), flags = Get32(p + 20);
     const auto id = Get32(p + 68), revision = Get32(p + 72), generation = Get32(p + 76);
     const auto sequence = Get32(p + 368), baseline_id = Get32(p + 396);
     if (phase < 1 || phase > 5 || terminal > 4 || ((phase == 5) != (terminal == 3)) ||
         flags > 1 || flags != bool(Get32(p + 100)) || Get64(p + 24) <= Get64(p + 388) ||
-        !Get32(p + 64) || !id || !generation || generation == UINT32_MAX ||
+        !Get32(p + 64) || (!id && op != 22) || !generation || generation == UINT32_MAX ||
         Get32(p + 80) != generation + 1 || sequence == UINT32_MAX || Get32(p + 84) != sequence + 1)
         return false;
     const auto rows = Get32(p + 372), rgbs = Get32(p + 380), row = Get32(p + 96), rgb = Get32(p + 100);
     const auto final_rows = Get32(p + 376), final_rgbs = Get32(p + 384);
     const auto record = Get32(p + 360), config = Get32(p + 364);
     if (rgbs > 30 || rows > 30 || final_rgbs > 30 || final_rows > 30 || !config ||
-        config > kConfigBodyMaxBytes || (!erase && (record <= kRecordHeaderBytes || record > kRecordMaxBytes)))
+        config > kConfigBodyMaxBytes || (!erase && !management && (record <= kRecordHeaderBytes || record > kRecordMaxBytes)))
         return false;
+    if (management) {
+        if (!sequence || record || flags || rgb || !Zero(p + 168, 96) || !Zero(p + 328, 32) ||
+            final_rows != rows || final_rgbs != rgbs) return false;
+        const auto backend = Get32(p + 400);
+        return op == 21 ? (id && id <= baseline_id && revision && row < rows &&
+                           backend >= 1 && backend <= 10 && backend != 8 && Get32(p + 404) <= 2) :
+                          (!id && !revision && !row && !backend && !Get32(p + 404));
+    }
     if (create) return baseline_id != UINT32_MAX && id == baseline_id + 1 && revision == 1 &&
         row == rows && final_rows == rows + 1 && final_rgbs == rgbs + flags && rgb == (flags ? rgbs + 1 : 0);
     const auto old_revision = Get32(p + 400), old_row = Get32(p + 404), old_rgb = Get32(p + 408);
@@ -131,7 +142,12 @@ bool RootValid(const RootView &r) {
     const auto count = Get16(r.prefix + 6);
     for (size_t i = 0; i < count; ++i) {
         const auto *e = Entry(r, i);
-        has_target |= Get32(e) == Get32(r.intent + 68);
+        const auto operation=Get32(r.intent + 8);
+        const bool same_id=Get32(e)==Get32(r.intent + 68);
+        const bool same_revision=Get32(e + 4)==Get32(r.intent + 72);
+        has_target |= same_id;
+        if(operation==21 && Get32(r.intent + 404)!=0 && !e[53] && same_id && same_revision)
+            intended_entry=(Get32(e + 12)==5)==(Get32(r.intent + 404)==2);
         if (e[53] > 1) return false;
         if (!e[53]) { if (e[54] || e[55]) return false; continue; }
         if (Get32(e + 12) != 5 || Get32(e + 8) || !e[54] || e[54] > 30 || e[55] > 30) return false;
@@ -140,11 +156,15 @@ bool RootValid(const RootView &r) {
         if ((rows & row) || (rgbs & rgb)) return false;
         rows |= row; rgbs |= rgb;
         intended_entry |= Get32(e) == Get32(r.intent + 68) && Get32(e + 4) == Get32(r.intent + 72) &&
-            uint32_t(e[54] - 1) == Get32(r.intent + 96) && e[55] == Get32(r.intent + 100);
+            uint32_t(e[54] - 1) == Get32(r.intent + 96) &&
+            (operation == 21 ? Get32(r.intent + 404)==0 : e[55] == Get32(r.intent + 100));
     }
     if (!Zero(r.prefix + 320 + count * 56, kRootPrefixBytes - 320 - count * 56)) return false;
     if (!Get32(r.intent + 8)) return true;
-    if ((Get32(r.intent + 8) == 20 ? has_target : !intended_entry) || Get32(r.prefix + 12) != Get32(r.intent + 64) ||
+    const uint32_t operation = Get32(r.intent + 8);
+    const bool management_history=ManagementOperation(operation)&&Get32(r.prefix+8)>Get32(r.intent+80);
+    if ((!management_history&&(operation == 20 ? has_target : operation != 22 && !intended_entry)) ||
+        Get32(r.prefix + 12) != Get32(r.intent + 64) ||
         Get32(r.prefix + 300) != Get32(r.intent + 84) || !Equal(r.prefix + 264, r.intent + 296, 32) ||
         Get32(r.prefix + 8) < Get32(r.intent + 80)) return false;
     if (Get32(r.prefix + 8) == Get32(r.intent + 80))
@@ -216,6 +236,27 @@ bool LifecycleRootChange(const uint8_t *old, const uint8_t *next, uint32_t op,
     }
     return found && out == Get16(next + 6);
 }
+bool ManagementRootChange(const uint8_t *old, const uint8_t *next, uint32_t operation) {
+    const auto count = Get16(old + 6);
+    if (Get16(next + 6) != count || Get32(next + 16) != Get32(old + 16) ||
+        Get32(next + 304) != Get32(old + 304)) return false;
+    uint32_t ranks = 0;
+    unsigned managed = 0;
+    for (unsigned index = 0; index < count; ++index) {
+        const auto *before = old + 320 + 56 * index;
+        const auto *after = next + 320 + 56 * index;
+        if (operation == 21 || !before[53]) {
+            if (!Equal(before, after, 56)) return false;
+            continue;
+        }
+        if (!Equal(before, after, 16) || !Equal(before + 20, after + 20, 36)) return false;
+        const auto rank = Get32(after + 16);
+        if (rank >= 30 || (ranks & (1u << rank))) return false;
+        ranks |= 1u << rank;
+        if (++managed > 30) return false;
+    }
+    return ranks == (1u << managed) - 1u;
+}
 bool RootPairValid(const RootView &a, const RootView &b, unsigned &selected) {
     if (!RootValid(a) || !RootValid(b) || Get32(a.prefix + 12) != Get32(b.prefix + 12)) return false;
     selected = Get32(b.prefix + 8) > Get32(a.prefix + 8) ? 1 : 0;
@@ -226,6 +267,8 @@ bool RootPairValid(const RootView &a, const RootView &b, unsigned &selected) {
     if (g == pg) return SameRoot(a, b);
     if ((Get32(a.prefix + 8) & 1u) != 0 || (Get32(b.prefix + 8) & 1u) != 1) return false;
     const auto *intent = current.intent;
+    if (ManagementOperation(Get32(intent + 8)) && g == Get32(intent + 80))
+        return ManagementRootChange(prior.prefix, current.prefix, Get32(intent + 8));
     if (LifecycleOperation(Get32(intent + 8)) && g == Get32(intent + 80))
         return LifecycleRootChange(prior.prefix, current.prefix, Get32(intent + 8), Get32(intent + 68),
                                    Get32(intent + 400), Get32(intent + 404), Get32(intent + 408), Get32(intent + 100));
@@ -330,11 +373,12 @@ bool FileCharge(uint64_t bytes, uint64_t &charged) {
 bool AdmissionNeed(const AdmissionArithmetic &v, uint64_t &needed) {
     needed = 0;
     const bool create = v.operation == 15, erase = v.operation == 20;
-    if ((!create && !LifecycleOperation(v.operation)) || v.rows > 30 || v.rgbs > 30 || v.count > 64 ||
+    const bool management = ManagementOperation(v.operation);
+    if ((!create && !management && !LifecycleOperation(v.operation)) || v.rows > 30 || v.rgbs > 30 || v.count > 64 ||
         (create && (v.rows == 30 || v.count == 64 || v.high_id == UINT32_MAX)) ||
-        (!create && (!v.rows || !v.count || !v.high_id)) || (v.with_rgb && v.rgbs == 30) || !v.generation || v.generation == UINT32_MAX || v.sequence == UINT32_MAX ||
+        (!create && !management && (!v.rows || !v.count || !v.high_id)) || (v.with_rgb && v.rgbs == 30) || !v.generation || v.generation == UINT32_MAX || v.sequence == UINT32_MAX ||
         v.token <= v.high_token || !v.config_bytes || v.config_bytes > kConfigBodyMaxBytes ||
-        (erase ? v.record_bytes != 0 : v.record_bytes <= kRecordHeaderBytes) || v.record_bytes > kRecordMaxBytes || v.namespace_files > 256 ||
+        (erase || management ? v.record_bytes != 0 : v.record_bytes <= kRecordHeaderBytes) || v.record_bytes > kRecordMaxBytes || v.namespace_files > 256 ||
         v.total != 524288 || v.used % 4096 || v.free % 4096) return false;
     uint64_t sum, record, root, config, config_file, names, metadata, staging;
     if (!Add(v.used, v.free, sum) || sum != v.total || !FileCharge(v.record_bytes, record) ||

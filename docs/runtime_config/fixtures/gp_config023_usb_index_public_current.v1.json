@@ -1,6 +1,6 @@
 {
   "schema": "glyph_gp_config023_usb_index_public_current.v1",
-  "source_contract_id": "C023_PUBLIC_CURRENT_ULTIMATE_ABI3",
+  "source_contract_id": "C023_PUBLIC_CURRENT_GUARDED_APPLY",
   "extraction_provenance": {
     "extraction_commit": "6714aca212ba8dd5bb1c655b344c80f35a582630",
     "source_tree": "de8b8385c6b68425553a94024e710adaabf1a260",
@@ -22,7 +22,7 @@
   "production_sources": [
     {
       "path": "HAL/pico/src/comms/ConfiguratorBackend.cpp",
-      "sha256": "d06cfb939a3bd5674fe0897a7fb0bd1f87ffc99f6e1942fdaaa7fe5a75e0e97a"
+      "sha256": "fbd0cfb520993eb10965ed28f5df1ab44e9d876ff7b52ce574896c6f94f2c75d"
     },
     {
       "path": "HAL/pico/src/comms/backend_init.cpp",
@@ -30,7 +30,7 @@
     },
     {
       "path": "HAL/pico/src/core/Persistence.cpp",
-      "sha256": "8727612b565922c85d51c8ed11ae6fb443a81b51051eb210c1855450df22f95d"
+      "sha256": "2ccc25e4b4ed7489162fed78895e00f86fddf7ffa7fc2215eb38a36d957018ff"
     },
     {
       "path": "config/glyph/common/src/config.cpp",
@@ -58,7 +58,7 @@
     },
     {
       "path": "include/core/ProfileStore.hpp",
-      "sha256": "d4f6afa7aa39eda6b0ce93a7b9fdb6cecc23c8ff932c3d84fef981ec391d6df2"
+      "sha256": "48a4549831e40fdca3a971058b10baf0cc99d2014ae4afb095943ed99775c8ee"
     },
     {
       "path": "include/core/ProfileStoreStorage.hpp",
@@ -266,19 +266,19 @@
     "nonclaim": "One-time generated-schema extraction correspondence; no firmware reproducible-build or hardware claim; no current external generator dependency."
   },
   "source_contract_migration": {
-    "authority": "Owner-assigned ABI3 feature candidate",
-    "source_commit": "b8160b9fb7d8b41828dc620c4c5caf09a5619993",
+    "authority": "Owner-approved GLYPH-APPLY-001 candidate, native package management scope",
+    "source_commit": "cd62d5bdaf063a256ab699789cca4cc7d3fdda88",
     "hardware_acceptance": "NOT_CLAIMED",
-    "reason": "USB index validation now links ABI3 native admission. Existing decoder cases, production fragments and expected outputs remain byte-exact."
+    "reason": "The guarded Apply candidate changes source-closure headers. The existing USB decoder cases, production fragments and expected outputs remain byte-exact."
   },
   "previous_contract": {
-    "receipt_semantic_digest": "2ddc73e443da4844d9462fe52066dea03f2fa7b5d837522842c3c42ef0e0d8fb",
+    "receipt_semantic_digest": "361bfacb2514753c68b2963d527c76553111faa676e1a59de7a8ec5deed6cc8a",
     "source_contract_migration": {
-      "authority": "Owner-assigned routed-stick candidate, design 219fe6d7a436ff0bedc778f09dc7bf6095c4c67a",
-      "source_commit": "7e65d6c1a0a38a3009a0e57e23dd0b2ab46f2af3",
+      "authority": "Owner-assigned ABI3 feature candidate",
+      "source_commit": "b8160b9fb7d8b41828dc620c4c5caf09a5619993",
       "hardware_acceptance": "NOT_CLAIMED",
-      "reason": "The host harness now compiles routed native admission alongside ABI1. USB index behavior, production fragments and expected outputs retain their prior identities."
+      "reason": "USB index validation now links ABI3 native admission. Existing decoder cases, production fragments and expected outputs remain byte-exact."
     }
   },
-  "semantic_digest": "361bfacb2514753c68b2963d527c76553111faa676e1a59de7a8ec5deed6cc8a"
+  "semantic_digest": "7c4df2d4a3c5aa3b488ff2ef3cb23cf9073d089b1759cd138bd3f6810af4db61"
 }

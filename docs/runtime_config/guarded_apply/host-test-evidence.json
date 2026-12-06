@@ -1,0 +1,39 @@
+{
+  "classification": "HOST_ONLY",
+  "source_commit": "cd62d5bdaf063a256ab699789cca4cc7d3fdda88",
+  "base_commit": "16015011f9c84a82c8c5346a08380c4117331508",
+  "harness_sha256": "a7a00a49c3398a01a586e0bf56c860a316ed98c07e684f45626c350e9f0dc2aa",
+  "harness_manifest_fingerprint": "05dc6c6c6a2a9935b3c737e83cb19971d1e08e7fa96d074b7613adaaa9131a5a",
+  "fault_model": "Before checked storage operation failure and after checked storage operation lost acknowledgement on pinned LittleFS synthetic NOR.",
+  "readback": "Actual command-9 QUERY/STATUS/LIST and command-3 GET_CONFIG, from an independently mounted raw image, with byte-exact old/new Config and complete profile rank inventory.",
+  "zero_write_reboot_reads": true,
+  "hardware_acceptance": "NOT_TESTED",
+  "operations": {
+    "default": {
+      "cuts": 1428,
+      "all_checked_boundaries": true,
+      "trace_events": 1428,
+      "outcomes": {
+        "('previous', 4, False)": 1,
+        "('previous', 4, True)": 22,
+        "('previous', 11, True)": 36,
+        "('previous', 9, True)": 1234,
+        "('new', 9, True)": 122,
+        "('new', 1, False)": 13
+      }
+    },
+    "order": {
+      "cuts": 1428,
+      "all_checked_boundaries": true,
+      "trace_events": 1428,
+      "outcomes": {
+        "('previous', 4, False)": 1,
+        "('previous', 4, True)": 22,
+        "('previous', 11, True)": 36,
+        "('previous', 9, True)": 1234,
+        "('new', 9, True)": 122,
+        "('new', 1, False)": 13
+      }
+    }
+  }
+}

@@ -399,6 +399,8 @@ def run_package(temp):
     abi3_cross_version(temp, binary)
     subprocess.run([sys.executable, str(ROOT / "tools/fixtures/glyph_authoring_metadata/regressions.py"),
                     "--binary", str(binary), "--out", str(temp / "authoring-metadata")], check=True)
+    subprocess.run([sys.executable, str(TRANSACTION / "management_regressions.py"),
+                    "--binary", str(binary), "--out", str(temp / "guarded-apply")], check=True)
     print("Current package wire, historical Config fault injection, startup/STATUS and intact LittleFS recovery passed")
 
 

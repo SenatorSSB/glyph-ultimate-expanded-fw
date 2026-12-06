@@ -67,6 +67,7 @@ struct IntentFacts {
         config_bytes = 0, baseline_sequence = 0, baseline_rows = 0, final_rows = 0,
         baseline_rgbs = 0, final_rgbs = 0, baseline_high_id = 0;
     uint32_t old_revision = 0, old_row = 0, old_rgb = 0;
+    uint32_t connection_backend = 0, default_binding = 0;
     uint64_t token = 0, baseline_token = 0;
     uint8_t digest[32]{}, baseline_config[32]{}, final_config[32]{}, record[32]{},
         row_sha[32]{}, rgb_sha[32]{}, baseline_root[32]{}, aggregate[32]{}, receipt[32]{}, immutable[32]{};
@@ -85,6 +86,9 @@ struct Classification {
     uint32_t incarnation = 0, generation = 0, package_sequence = 0;
     uint64_t high_token = 0;
     const char *diagnostic = "unclassified";
+    // A validated management snapshot remains readable even with a write fence.
+    bool management_snapshot = false;
+    bool use_prior_config = false;
 };
 // Place this object IN existing publication_readback4128 after exclusive lease.
 // It may not coexist there with any publication readback or READ owner.
@@ -113,6 +117,7 @@ struct ClassificationWorkspace {
     uint64_t logical_bytes = 0;
     size_t namespace_files = 0;
     bool managed_observed = false, unsupported = false, corrupt = false;
+    bool management_temporary = false;
 };
 static_assert(sizeof(ClassificationWorkspace) <= 4128, "classification borrows existing publication readback");
 struct ClassifierOwners {

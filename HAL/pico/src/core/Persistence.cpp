@@ -108,7 +108,11 @@ struct PackageSaveState {
     const Persistence::PackageConfigFacts *baseline=nullptr,*expected=nullptr;
     const void *owner=nullptr;
     uint64_t token=0;
+    const char *temporary=save_temporary_filename;
 } package_save{};
+const char *SaveTemporaryPath() { return package_save.temporary; }
+#else
+const char *SaveTemporaryPath() { return save_temporary_filename; }
 #endif
 struct PackageObservationReset {
     ~PackageObservationReset() { package_observation = {}; }
@@ -334,7 +338,7 @@ __attribute__((noinline)) bool Persistence::RemoveSaveTemporary() {
 }
 
 __attribute__((noinline)) bool Persistence::StageSaveConfig() {
-    SynchronousFileScope<true> scope(save_temporary_filename);
+    SynchronousFileScope<true> scope(SaveTemporaryPath());
     if(!InitializeStagedConfig())return FailStagedConfig();
     InitializeStagedStream();
     const bool encoded=EncodeStagedConfig();
@@ -386,7 +390,7 @@ __attribute__((noinline)) bool Persistence::InitializeStagedConfig() {
     return file.write(reinterpret_cast<const uint8_t *>(&save_phase.header),sizeof(save_phase.header))==sizeof(save_phase.header);
 }
 __attribute__((noinline)) bool Persistence::VerifyStagedConfig(Config &config) {
-    SynchronousFileScope<false> scope(save_temporary_filename);
+    SynchronousFileScope<false> scope(SaveTemporaryPath());
     auto &staged = scope.File();
     bool verified = staged && CheckSavedConfig(staged) && staged.seek(config_offset);
     // Compare independently reopened bytes with a second deterministic encode.
@@ -1101,7 +1105,7 @@ __attribute__((noinline)) bool Persistence::VerifyPackagePrior() {
 }
 __attribute__((noinline)) bool Persistence::RotatePackageFinal() {
     auto &operation=save_phase.temporary.publication.operation;
-    ::new (&operation) CheckedStorage::Result(CheckedStorage::Rename(save_temporary_filename,config_filename,CheckedStorage::Kind::Config));
+    ::new (&operation) CheckedStorage::Result(CheckedStorage::Rename(package_save.temporary,config_filename,CheckedStorage::Kind::Config));
     return bool(operation);
 }
 __attribute__((noinline)) bool Persistence::PublishPackageStaged() {
@@ -1111,16 +1115,16 @@ __attribute__((noinline)) bool Persistence::PublishPackageStaged() {
 
 __attribute__((noinline)) bool Persistence::PreparePackageConfig(
     Config &config,const PackageConfigFacts &baseline,const PackageConfigFacts &expected,
-    const void *package_owner,uint64_t token) {
+    const void *package_owner,uint64_t token,const char *temporary) {
     if(package_save.persistence||package_observation.live||!IsAvailable()||_mutation_fenced||PackageStorageFence::MutationFenced()||
        !PackageStorageFence::IsPackageWriter(package_owner,token))return false;
-    package_save={this,&baseline,&expected,package_owner,token};
+    package_save={this,&baseline,&expected,package_owner,token,temporary?temporary:save_temporary_filename};
     InitializeSaveContext(this,&config);save_context.package=true;
     return true;
 }
 __attribute__((noinline)) bool Persistence::PreparePackageSave() {
     auto &operation=save_phase.temporary.publication.operation;
-    ::new (&operation) CheckedStorage::Result(CheckedStorage::Stat(save_temporary_filename,nullptr,CheckedStorage::Kind::Config));
+    ::new (&operation) CheckedStorage::Result(CheckedStorage::Stat(package_save.temporary,nullptr,CheckedStorage::Kind::Config));
     return operation.outcome==CheckedStorage::Outcome::NotFound&&
         package_save.persistence->MatchPackageConfig(config_filename,*package_save.baseline)&&
         package_save.persistence->PrepareSaveConfig(*save_context.config)&&
@@ -1129,7 +1133,7 @@ __attribute__((noinline)) bool Persistence::PreparePackageSave() {
 __attribute__((noinline)) bool Persistence::VerifyPackageSave() {
     return save_phase.header.config_crc==package_save.expected->crc&&
         package_save.persistence->VerifyStagedConfig(*save_context.config)&&
-        package_save.persistence->MatchPackageConfig(save_temporary_filename,*package_save.expected);
+        package_save.persistence->MatchPackageConfig(package_save.temporary,*package_save.expected);
 }
 __attribute__((noinline)) bool Persistence::VerifyPackageBaseline() {
     return package_save.persistence->MatchPackageConfig(config_filename,*package_save.baseline);
@@ -1137,7 +1141,7 @@ __attribute__((noinline)) bool Persistence::VerifyPackageBaseline() {
 __attribute__((noinline)) bool Persistence::VerifyPackagePublished() {
     if(!package_save.persistence->MatchPackageConfig(config_filename,*package_save.expected))return false;
     auto &operation=save_phase.temporary.publication.operation;
-    ::new (&operation) CheckedStorage::Result(CheckedStorage::Stat(save_temporary_filename,nullptr,CheckedStorage::Kind::Config));
+    ::new (&operation) CheckedStorage::Result(CheckedStorage::Stat(package_save.temporary,nullptr,CheckedStorage::Kind::Config));
     return operation.outcome==CheckedStorage::Outcome::NotFound&&
         PackageStorageFence::IsPackageWriter(package_save.owner,package_save.token);
 }

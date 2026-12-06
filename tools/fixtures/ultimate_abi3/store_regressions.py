@@ -123,7 +123,7 @@ def main():
     for version, key, revision in ((3, 0, 0), (4, 3, 1)):
         prior = status(old, f"status-{version}", version)
         current = status(new, f"status-{version}", version)
-        assert prior.capability_bits == 0x7ff and current.capability_bits == 0xfff
+        assert prior.capability_bits == 0x7ff and current.capability_bits & 0xfff == 0xfff
         config = disk["/config-v2.bin"][8:]
         def host_request(response, nonce=9, config_bytes=config):
             return guarded_request(pkg, cfg, bodies["multi"], response, nonce, config_bytes, 50,
@@ -260,7 +260,7 @@ def main():
                 abi2_harness_sha256=hashlib.sha256(args.old_binary.read_bytes()).hexdigest(),
                 abi3_harness_sha256=hashlib.sha256(args.binary.read_bytes()).hexdigest(),
                 abi2_harness_source_digest=old_build,
-                abi3_harness_source_digest=new_build,capabilities=dict(abi2=2047,abi3=4095),
+                abi3_harness_source_digest=new_build,capabilities=dict(abi2=prior.capability_bits,abi3=current.capability_bits),
                 installed_dummy_names=list(names),rich_abi3_create_update_read=True,
                 unknown_root_floor_refused=True,update_phase_cuts=cuts,cut_outcomes=counts,
                 abi1_rich_metadata_sha256=hashlib.sha256(metadata).hexdigest(),

@@ -48,6 +48,11 @@ struct RecordIdentity {
     uint32_t revision = 1, receipt_format = 1, operation = 15;
 };
 constexpr bool LifecycleOperation(uint32_t operation) { return operation >= 17 && operation <= 20; }
+constexpr bool ManagementOperation(uint32_t operation) { return operation == 21 || operation == 22; }
+constexpr const char *kManagementControlTemp = "/ultmeta-ctrl.stage";
+constexpr const char *kManagementConfigTemp = "/ultmeta-config.stage";
+constexpr const char *kManagementRootTemp[2] = {"/ultmeta-0.stage", "/ultmeta-1.stage"};
+bool ManagementRootChange(const uint8_t *baseline, const uint8_t *next, uint32_t operation);
 bool LifecycleRootChange(const uint8_t *baseline, const uint8_t *next, uint32_t operation,
                          uint32_t id, uint32_t old_revision, uint32_t old_row,
                          uint32_t old_rgb, uint32_t new_rgb);

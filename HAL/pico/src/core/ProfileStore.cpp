@@ -1,3 +1,4 @@
+#include "core/ProfileSelection.hpp"
 #include "core/ProfileStoreReadTrace.hpp"
 #include "core/ProfileStore.hpp"
 
@@ -1102,9 +1103,15 @@ uint64_t ProfileStore::LastTransactionToken() const {
     return _directory ? _directory->last_identity.token : 0;
 }
 
+#if defined(GLYPH_PACKAGE_V1) && GLYPH_PACKAGE_V1
+bool ProfileStore::ManagedInventoryVisible() const {
+    return _management_snapshot_readable || (_package_visible && !PackageStorageFence::MutationFenced());
+}
+#endif
+
 size_t ProfileStore::Count() const {
 #if defined(GLYPH_PACKAGE_V1) && GLYPH_PACKAGE_V1
-    if(_directory&&(!_package_visible||PackageStorageFence::MutationFenced())) {
+    if(_directory&&!ManagedInventoryVisible()) {
         size_t count=0; for(size_t i=0;i<_directory->count;++i)count+=!_directory->entries[i].managed_format;
         return count;
     }
@@ -1117,7 +1124,7 @@ const ProfileStore::Entry *ProfileStore::EntryAt(size_t i) const {
 #if defined(GLYPH_PACKAGE_V1) && GLYPH_PACKAGE_V1
     for(size_t slot=0;slot<_directory->count;++slot) {
         const auto &entry=_directory->entries[slot];
-        if((!_package_visible||PackageStorageFence::MutationFenced())&&entry.managed_format)continue;
+        if(!ManagedInventoryVisible()&&entry.managed_format)continue;
         if(!i--)return &entry;
     }
     return nullptr;
